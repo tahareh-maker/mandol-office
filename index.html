@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0F12">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="비서실">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="description" content="일정·시황·보관함을 한눈에 보는 프라이빗 오피스 대시보드">
+<meta property="og:title" content="MANDOL OFFICE · 비서실">
+<meta property="og:description" content="오늘의 지휘실 · 투자 현황판 · 장소·문화 보관함 · 업무 메모">
+<meta property="og:type" content="website">
+<title>MANDOL OFFICE · 비서실</title>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#0D0F12;
+  --bg-2:#11141A;
+  --card:#161920;
+  --card-2:#1B1F28;
+  --line:rgba(255,255,255,.08);
+  --line-soft:rgba(255,255,255,.045);
+  --text:#F3F1EC;
+  --text-2:#C9CCD3;
+  --muted:#8B919C;
+  --gold:#C8A96A;
+  --gold-soft:#E6D4AC;
+  --rose:#D7A0A6;
+  --emerald:#6FBF9B;
+  --violet:#A9A3D9;
+  --radius:18px;
+  --shadow:0 24px 60px -40px rgba(0,0,0,.95);
+  --pad:clamp(18px,5vw,40px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  letter-spacing:-.01em;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(900px 520px at 8% -12%,rgba(200,169,106,.13),transparent 62%),
+    radial-gradient(760px 480px at 104% 4%,rgba(111,191,155,.07),transparent 58%),
+    radial-gradient(900px 700px at 50% 118%,rgba(169,163,217,.055),transparent 62%);
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:100% 4px;
+  mix-blend-mode:overlay;
+}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:rgba(200,169,106,.28);color:#fff}
+
+/* ── layout ─────────────────────────────── */
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+header.top{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  background:linear-gradient(180deg,rgba(13,15,18,.92),rgba(13,15,18,.62));
+  border-bottom:1px solid var(--line-soft);
+}
+.top-in{
+  max-width:1180px;margin:0 auto;padding:14px var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{
+  width:36px;height:36px;flex:none;display:grid;place-items:center;
+  border-radius:11px;
+  background:linear-gradient(145deg,rgba(200,169,106,.20),rgba(200,169,106,.04));
+  border:1px solid rgba(200,169,106,.42);
+  box-shadow:0 0 0 1px rgba(0,0,0,.4) inset,0 8px 22px -14px rgba(200,169,106,.8);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:17px;color:var(--gold-soft);letter-spacing:.02em;
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-name{font-size:12.5px;font-weight:600;letter-spacing:.22em;color:var(--text)}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.02em;margin-top:2px}
+.date-chip{
+  display:flex;align-items:center;gap:8px;flex:none;
+  padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+  font-size:11.5px;color:var(--text-2);background:rgba(22,25,32,.6);
+}
+.date-chip b{color:var(--gold-soft);font-weight:600}
+.dot-live{width:5px;height:5px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(111,191,155,.14)}
+
+/* ── nav ────────────────────────────────── */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:0 10px calc(8px + env(safe-area-inset-bottom))}
+.tabbar-in{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  padding:7px 6px;
+  background:rgba(17,20,26,.92);
+  border:1px solid var(--line);
+  border-radius:20px;
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9);
+}
+.tab{
+  appearance:none;background:none;border:0;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:8px 4px;border-radius:14px;
+  font-size:10.5px;font-weight:500;color:var(--muted);
+  letter-spacing:-.02em;transition:color .2s,background .2s;
+}
+.tab svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.tab.active{color:var(--gold-soft);background:rgba(200,169,106,.09)}
+.tab:focus-visible{outline:2px solid rgba(200,169,106,.6);outline-offset:2px}
+
+main{padding:clamp(22px,4vw,38px) 0 calc(112px + env(safe-area-inset-bottom))}
+.panel{display:none}
+.panel.on{display:block;animation:rise .42s cubic-bezier(.22,.75,.25,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── type ───────────────────────────────── */
+.eyebrow{
+  margin:0 0 10px;font-size:10.5px;font-weight:600;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gold);
+}
+h1{font-size:clamp(26px,5.6vw,40px);line-height:1.18;letter-spacing:-.035em;font-weight:650;margin:0}
+h2{font-size:clamp(18px,2.6vw,21px);line-height:1.3;letter-spacing:-.02em;font-weight:620;margin:0}
+h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
+.lede{color:var(--text-2);font-size:14.5px;margin:12px 0 0;max-width:60ch}
+.lede .hl{color:var(--gold-soft);border-bottom:1px solid rgba(200,169,106,.35);padding-bottom:1px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:34px 0 14px}
+.sec-head:first-child{margin-top:0}
+.sec-head .num{font-size:10.5px;letter-spacing:.2em;color:var(--muted);font-variant-numeric:tabular-nums}
+.sec-sub{font-size:12px;color:var(--muted);margin:4px 0 0}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+/* ── hero ───────────────────────────────── */
+.hero{padding:6px 0 4px}
+.hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(22,25,32,.55);font-size:11.5px;color:var(--text-2);
+}
+.pill.gold{border-color:rgba(200,169,106,.34);color:var(--gold-soft);background:rgba(200,169,106,.08)}
+.pill.emerald{border-color:rgba(111,191,155,.3);color:var(--emerald);background:rgba(111,191,155,.07)}
+.pill.rose{border-color:rgba(215,160,166,.3);color:var(--rose);background:rgba(215,160,166,.07)}
+.pill i{width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block;opacity:.9}
+
+/* ── cards ──────────────────────────────── */
+.card{
+  position:relative;
+  background:linear-gradient(180deg,var(--card),#14171E);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:clamp(16px,2.4vw,22px);
+  box-shadow:var(--shadow);
+}
+.card.soft{background:linear-gradient(180deg,rgba(27,31,40,.72),rgba(20,23,30,.72))}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.card-title::before{content:"";width:14px;height:1px;background:var(--gold);opacity:.8}
+.card-note{font-size:11px;color:var(--muted)}
+
+.grid-dash{display:grid;gap:16px}
+@media(min-width:920px){.grid-dash{grid-template-columns:1.12fr .88fr;align-items:start}}
+.stack{display:grid;gap:16px}
+
+/* ── timeline ───────────────────────────── */
+.tl{list-style:none;margin:0;padding:0}
+.tl-item{display:grid;grid-template-columns:58px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:74px;top:17px;bottom:-1px;width:1px;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+}
+.tl-item:last-child::before{display:none}
+.tl-time{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em;padding-top:2px;text-align:right}
+.tl-body{position:relative;padding-left:20px;min-width:0}
+.tl-body::before{
+  content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg-2);border:1.5px solid rgba(255,255,255,.28);
+}
+.tl-item.done .tl-body::before{background:var(--emerald);border-color:var(--emerald);box-shadow:0 0 0 4px rgba(111,191,155,.12)}
+.tl-item.now .tl-body::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,169,106,.14)}
+.tl-item.dead .tl-body::before{background:var(--rose);border-color:var(--rose);box-shadow:0 0 0 4px rgba(215,160,166,.12)}
+.tl-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:550;letter-spacing:-.02em}
+.tl-meta{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.tl-item.done .tl-title{color:var(--text-2)}
+
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.02em;
+  border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03);
+  white-space:nowrap;
+}
+.chip.done{border-color:rgba(111,191,155,.32);color:var(--emerald);background:rgba(111,191,155,.08)}
+.chip.work{border-color:rgba(169,163,217,.3);color:var(--violet);background:rgba(169,163,217,.07)}
+.chip.culture{border-color:rgba(215,160,166,.3);color:var(--rose);background:rgba(215,160,166,.07)}
+.chip.deadline{border-color:rgba(215,160,166,.36);color:var(--rose);background:rgba(215,160,166,.1)}
+.chip.decision{border-color:rgba(200,169,106,.36);color:var(--gold-soft);background:rgba(200,169,106,.1)}
+.chip.health{border-color:rgba(111,191,155,.3);color:var(--emerald);background:rgba(111,191,155,.07)}
+.chip.gold{border-color:rgba(200,169,106,.4);color:var(--gold-soft);background:rgba(200,169,106,.1)}
+
+/* ── upcoming ───────────────────────────── */
+.up{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.up-item{
+  display:grid;grid-template-columns:66px 1fr auto;gap:12px;align-items:center;
+  padding:11px 2px;border-bottom:1px solid var(--line-soft);
+}
+.up-item:last-child{border-bottom:0}
+.up-date{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.up-date b{font-size:13px;font-weight:600;color:var(--text)}
+.up-date span{font-size:10.5px;color:var(--muted)}
+.up-main{min-width:0}
+.up-title{font-size:13.5px;font-weight:520;letter-spacing:-.015em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.up-meta{font-size:11.5px;color:var(--muted);margin-top:1px}
+.up-time{font-size:11.5px;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.up-item.dead .up-title{color:var(--rose)}
+
+/* ── brief ──────────────────────────────── */
+.brief{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.brief li{display:grid;grid-template-columns:74px 1fr;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.brief li:last-child{border-bottom:0;padding-bottom:0}
+.brief .k{font-size:10.5px;letter-spacing:.1em;color:var(--gold);font-weight:600;padding-top:3px}
+.brief .v{font-size:13.5px;color:var(--text-2);line-height:1.55}
+.brief .v b{color:var(--text);font-weight:600}
+.brief .v em{font-style:normal;color:var(--gold-soft)}
+.brief-foot{margin:14px 0 0;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.brief-foot::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.7}
+
+/* ── checklist ──────────────────────────── */
+.progress{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bar{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.progress span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.check-item{
+  display:grid;grid-template-columns:24px 1fr auto;gap:11px;align-items:start;
+  padding:11px 0;border-bottom:1px solid var(--line-soft);cursor:pointer;
+}
+.check-item:last-child{border-bottom:0}
+.check-item input{position:absolute;opacity:0;pointer-events:none}
+.box{
+  width:20px;height:20px;margin-top:2px;border-radius:7px;
+  border:1.3px solid rgba(255,255,255,.2);
+  display:grid;place-items:center;transition:.2s;background:rgba(255,255,255,.02);
+}
+.box svg{width:11px;height:11px;stroke:#0D0F12;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:.2s}
+.check-item input:checked + .box{background:var(--gold);border-color:var(--gold)}
+.check-item input:checked + .box svg{opacity:1;transform:none}
+.check-item input:focus-visible + .box{outline:2px solid rgba(200,169,106,.55);outline-offset:2px}
+.check-main{min-width:0}
+.check-title{font-size:13.5px;font-weight:520;letter-spacing:-.015em;line-height:1.45}
+.check-note{font-size:11.5px;color:var(--muted);margin-top:2px}
+.check-due{font-size:10px;color:var(--rose);border:1px solid rgba(215,160,166,.28);border-radius:999px;padding:1px 7px;white-space:nowrap;margin-top:2px}
+.check-item.done .check-title{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(139,145,156,.5)}
+.check-item.done .check-note,.check-item.done .check-due{opacity:.5}
+.reset{
+  margin:12px 0 0;background:none;border:0;padding:0;font-size:11px;color:var(--muted);
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+.reset:hover{color:var(--text-2)}
+
+/* ── market tiles ───────────────────────── */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(5,1fr)}}
+.tile{
+  border:1px solid var(--line);border-radius:14px;padding:13px 14px;
+  background:linear-gradient(160deg,rgba(27,31,40,.85),rgba(19,22,28,.7));
+}
+.tile .k{font-size:10px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.tile .v{font-size:clamp(17px,3.4vw,21px);font-weight:600;letter-spacing:-.03em;margin:5px 0 2px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:10.5px;color:var(--muted);line-height:1.4}
+.tile.hot{border-color:rgba(200,169,106,.28);background:linear-gradient(160deg,rgba(200,169,106,.1),rgba(200,169,106,.02))}
+.tile.hot .v{color:var(--gold-soft)}
+
+/* ── stocks ─────────────────────────────── */
+.stocks{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}
+.stock{
+  border:1px solid var(--line);border-radius:16px;padding:16px;
+  background:linear-gradient(175deg,var(--card-2),#14171E);
+  transition:transform .22s,border-color .22s;
+}
+.stock:hover{transform:translateY(-2px);border-color:rgba(200,169,106,.26)}
+.stock-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sym{font-size:10.5px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.sname{font-size:14.5px;font-weight:600;letter-spacing:-.02em;margin-top:1px}
+.px{font-size:19px;font-weight:600;letter-spacing:-.03em;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.snote{font-size:11.5px;color:var(--muted);line-height:1.55;margin:0}
+.badge{font-size:9.5px;font-weight:600;letter-spacing:.03em;padding:2px 7px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.b-hold{color:var(--emerald);border-color:rgba(111,191,155,.3);background:rgba(111,191,155,.07)}
+.b-watch{color:var(--gold-soft);border-color:rgba(200,169,106,.34);background:rgba(200,169,106,.08)}
+.b-wait{color:var(--rose);border-color:rgba(215,160,166,.3);background:rgba(215,160,166,.07)}
+.b-cash{color:var(--text-2);border-color:var(--line);background:rgba(255,255,255,.03)}
+
+/* ── memo list ──────────────────────────── */
+.memos{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.memos li{display:grid;grid-template-columns:6px 1fr;gap:12px;font-size:12.5px;color:var(--text-2);line-height:1.6}
+.memos li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.65;margin-top:8px}
+.memos b{color:var(--text);font-weight:600}
+.memos .warn{color:var(--rose)}
+
+/* ── wine ───────────────────────────────── */
+.wine{
+  border:1px solid rgba(200,169,106,.22);border-radius:var(--radius);
+  padding:clamp(16px,2.4vw,22px);
+  background:
+    radial-gradient(600px 200px at 100% 0%,rgba(215,160,166,.08),transparent 70%),
+    linear-gradient(180deg,rgba(30,26,24,.75),rgba(18,20,25,.9));
+}
+.wine-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.wine h3{font-size:16px}
+.wine .sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+.taste{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.wine-grid{display:grid;gap:12px;margin-top:16px}
+@media(min-width:640px){.wine-grid{grid-template-columns:1fr 1fr}}
+.wine-b{
+  border:1px solid var(--line-soft);border-radius:12px;padding:11px 12px;
+  background:rgba(255,255,255,.018);
+}
+.wine-b .n{font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+.wine-b .d{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
+.tip{margin:14px 0 0;font-size:11.5px;color:var(--gold-soft);display:flex;gap:8px;align-items:flex-start}
+.tip svg{width:14px;height:14px;flex:none;margin-top:2px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* ── places ─────────────────────────────── */
+.tools{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+@media(min-width:720px){.tools{flex-direction:row;align-items:center;justify-content:space-between}}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.filter{
+  appearance:none;border:1px solid var(--line);background:rgba(22,25,32,.6);
+  color:var(--muted);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:500;
+  cursor:pointer;white-space:nowrap;transition:.2s;
+}
+.filter:hover{color:var(--text-2);border-color:rgba(255,255,255,.16)}
+.filter.on{color:#14171E;background:var(--gold-soft);border-color:var(--gold-soft);font-weight:600}
+.search{position:relative;flex:none;min-width:0}
+@media(min-width:720px){.search{width:250px}}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:1.6}
+.search input{
+  width:100%;padding:10px 13px 10px 37px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(22,25,32,.7);color:var(--text);
+  font-size:13px;outline:none;transition:.2s;
+}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:rgba(200,169,106,.45);box-shadow:0 0 0 3px rgba(200,169,106,.08)}
+.count{font-size:11px;color:var(--muted);margin:0 0 10px}
+
+.places{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
+.place{
+  display:flex;flex-direction:column;gap:0;
+  border:1px solid var(--line);border-radius:16px;padding:16px;
+  background:linear-gradient(175deg,var(--card-2),#14171E);
+  transition:transform .22s,border-color .22s;
+}
+.place:hover{transform:translateY(-2px);border-color:rgba(200,169,106,.26)}
+.place .cat{font-size:9.5px;letter-spacing:.14em;color:var(--gold);font-weight:600;text-transform:uppercase}
+.place .nm{font-size:14.5px;font-weight:600;letter-spacing:-.02em;margin:5px 0 2px}
+.place .area{font-size:11px;color:var(--muted)}
+.place .desc{font-size:11.5px;color:var(--text-2);line-height:1.55;margin:9px 0 14px;flex:1}
+.map{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 11px;border-radius:10px;border:1px solid rgba(111,191,155,.24);
+  background:rgba(111,191,155,.06);color:#9FD8BF;font-size:11.5px;font-weight:600;
+  text-decoration:none;transition:.2s;
+}
+.map:hover{background:rgba(111,191,155,.13);border-color:rgba(111,191,155,.4)}
+.map svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
+.empty{padding:30px 16px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:12.5px}
+.empty b{display:block;color:var(--text-2);font-size:13.5px;margin-bottom:4px}
+
+/* ── work ───────────────────────────────── */
+.work-grid{display:grid;gap:14px}
+@media(min-width:880px){.work-grid{grid-template-columns:1fr 1fr}}
+.work{display:flex;flex-direction:column}
+.work-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.work-title{font-size:15px;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+.work-cat{font-size:9.5px;letter-spacing:.14em;color:var(--gold);font-weight:600;text-transform:uppercase;margin-bottom:4px}
+.work ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.work li{display:grid;grid-template-columns:14px 1fr;gap:8px;font-size:12.5px;color:var(--text-2);line-height:1.55}
+.work li::before{content:"";width:5px;height:5px;border-radius:1.5px;background:rgba(255,255,255,.22);margin-top:7px}
+.work .next{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);
+  font-size:11.5px;color:var(--gold-soft);display:flex;gap:8px;align-items:flex-start;line-height:1.55;
+}
+.work .next::before{content:"→";color:var(--gold);flex:none}
+
+/* ── footer / install ───────────────────── */
+.note-card{border:1px dashed rgba(255,255,255,.12);border-radius:16px;padding:16px;background:rgba(255,255,255,.015)}
+.note-card h3{font-size:13px;margin-bottom:6px}
+.note-card p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.65}
+details.install{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:rgba(22,25,32,.5);overflow:hidden}
+details.install summary{
+  cursor:pointer;list-style:none;padding:14px 16px;font-size:12.5px;color:var(--text-2);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+details.install summary::-webkit-details-marker{display:none}
+details.install summary::after{content:"+";color:var(--gold);font-size:16px;line-height:1}
+details.install[open] summary::after{content:"−"}
+details.install .body{padding:0 16px 16px;font-size:12px;color:var(--muted);line-height:1.7}
+details.install b{color:var(--gold-soft);font-weight:600}
+footer{
+  padding:26px 0 10px;border-top:1px solid var(--line-soft);margin-top:34px;
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;
+  font-size:10.5px;color:var(--muted);letter-spacing:.02em;
+}
+footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media(min-width:900px){
+  .tabbar{position:relative;left:auto;right:auto;bottom:auto;padding:22px 0 0;z-index:40}
+  .tabbar-in{
+    display:flex;width:fit-content;margin:0 auto;gap:3px;padding:6px;border-radius:999px;
+    background:rgba(22,25,32,.66);
+  }
+  .tab{flex-direction:row;gap:8px;padding:9px 17px;border-radius:999px;font-size:12.5px}
+  .tab svg{width:15px;height:15px}
+  .tab .tnum{font-size:9px;color:var(--gold);opacity:.75;letter-spacing:.08em}
+  main{padding-bottom:70px}
+}
+@media(max-width:899px){.tab .tnum{display:none}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="mark">M</div>
+      <div class="brand-txt">
+        <div class="brand-name">MANDOL OFFICE</div>
+        <div class="brand-sub">영주 님의 프라이빗 비서실</div>
+      </div>
+    </div>
+    <div class="date-chip"><span class="dot-live"></span><b>11.27</b> 금 · 스냅샷</div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="비서실 탭">
+  <div class="tabbar-in" role="tablist">
+    <button class="tab active" role="tab" id="tab-command" aria-controls="panel-command" aria-selected="true" data-tab="command">
+      <svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><span>지휘실</span><span class="tnum">01</span>
+    </button>
+    <button class="tab" role="tab" id="tab-invest" aria-controls="panel-invest" aria-selected="false" data-tab="invest">
+      <svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg><span>투자</span><span class="tnum">02</span>
+    </button>
+    <button class="tab" role="tab" id="tab-places" aria-controls="panel-places" aria-selected="false" data-tab="places">
+      <svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>보관함</span><span class="tnum">03</span>
+    </button>
+    <button class="tab" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="false" data-tab="work">
+      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M3 12h18"/></svg><span>업무</span><span class="tnum">04</span>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ══════════ 01 지휘실 ══════════ -->
+  <section class="panel on" id="panel-command" role="tabpanel" aria-labelledby="tab-command">
+    <div class="hero">
+      <div class="hero-row">
+        <div>
+          <p class="eyebrow">Friday · 27 Nov 2026</p>
+          <h1>오늘의 지휘실</h1>
+          <p class="lede" id="greeting">연가로 비운 하루. 11시 필라테스는 이미 채웠고, 남은 것은 <span class="hl">미뤄둔 결정 여섯 개</span>입니다.</p>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <span class="pill emerald"><i></i>연가 · 청사 오프</span>
+        <span class="pill gold"><i></i>수필라테스 30회권 등록</span>
+        <span class="pill rose"><i></i>결정 대기 6</span>
+      </div>
+    </div>
+
+    <div class="grid-dash" style="margin-top:26px">
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">오늘의 타임라인</div>
+            <span class="card-note">11.27 금</span>
+          </div>
+          <ul class="tl" id="todayList"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">이번 주 · 다음 일정</div>
+            <span class="card-note">11.30 — 01.08</span>
+          </div>
+          <ul class="up" id="upcomingList"></ul>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card soft">
+          <div class="card-head">
+            <div class="card-title">모닝 브리프</div>
+            <span class="card-note">11.27 08:00</span>
+          </div>
+          <ul class="brief" id="briefList"></ul>
+          <p class="brief-foot">미장은 추수감사절 휴장, 오늘 밤은 새벽 3시 단축장.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">결정 대기</div>
+            <span class="card-note" id="decCount">0 / 6</span>
+          </div>
+          <div class="progress"><div class="bar"><i id="decBar"></i></div><span id="decPct">0%</span></div>
+          <ul class="check" id="decisionList"></ul>
+          <button class="reset" id="resetDec" type="button">체크 상태 초기화</button>
+          <p class="card-note" style="margin-top:8px">체크 상태는 이 브라우저에만 저장됩니다.</p>
+        </section>
+
+        <details class="install">
+          <summary>아이폰 홈 화면에 앱처럼 추가하기</summary>
+          <div class="body">
+            사파리에서 이 페이지를 연 뒤 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누르면 주소창 없이 앱처럼 열립니다.
+            상단 상태바는 다크로 맞춰 두었습니다.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 02 투자 ══════════ -->
+  <section class="panel" id="panel-invest" role="tabpanel" aria-labelledby="tab-invest">
+    <p class="eyebrow">Portfolio · Market</p>
+    <h1>투자 현황판</h1>
+    <p class="lede">공개 시장 기준가와 체크포인트만 담았습니다. 수량·평단·계좌 정보는 이 페이지에 두지 않습니다.</p>
+
+    <div class="sec-head" style="margin-top:28px">
+      <div><h2>시장 체크포인트</h2><p class="sec-sub">11.26 국장 종가 · 11.25 미장 종가 · BTC 11.27 08:00</p></div>
+    </div>
+    <div class="tiles" id="marketTiles"></div>
+
+    <div class="sec-head">
+      <div><h2>핵심 종목</h2><p class="sec-sub">홀딩 · 관망 · 연말 정리 트랙</p></div>
+      <span class="num">02 / 04</span>
+    </div>
+    <div class="stocks" id="stockGrid"></div>
+
+    <div class="grid-dash" style="margin-top:26px">
+      <section class="card">
+        <div class="card-head"><div class="card-title">2027 관심 섹터</div><span class="card-note">조건부 진입</span></div>
+        <ul class="memos">
+          <li><span><b>2차전지</b> — 북미 ESS 수요, 중국산 배제 흐름. 대표주는 삼성SDI·LG에너지솔루션.</span></li>
+          <li><span><b>전력기기·기판</b> — AI 데이터센터 전력 수요와 기판 사이클이 겹치는 축.</span></li>
+          <li><span><b>자동차·로봇 부품</b> — 로봇 밸류체인 재평가 구간. 낙폭과대 부품주 위주.</span></li>
+          <li><span><b>바이오</b> — 코스피 대형주만 소액. 셀트리온 20만 · 삼성바이오 115~125만 이하 조건부.</span></li>
+          <li><span class="warn">현금 사수 구간에서는 네 종목 모두 관찰만.</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div class="card-title">운용 원칙</div><span class="card-note">11월 조정장 기준</span></div>
+        <ul class="memos">
+          <li><span><b>마이너스 손절 금지</b> — 전 종목 수면 모드, 펀더멘털만 감시.</span></li>
+          <li><span><b>QLD 물타기 금지</b> — 2배 레버리지의 음의 복리 방지.</span></li>
+          <li><span><b>완제용 현금 사수</b> — 대출 완제 재원은 어떤 매수에도 쓰지 않음.</span></li>
+          <li><span><b>연말 손익통산</b> — 12/31 전 양도세 가계산 확인 후 매도·재매수 실행.</span></li>
+          <li><span><b>추격 매수 없음</b> — 지정가·눌림목만, 신규는 1주 정찰병부터.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="card-note" style="margin-top:16px">※ 공개 시장 가격 스냅샷이며 투자 권유가 아닙니다. 값은 2026-11-27 기준입니다.</p>
+  </section>
+
+  <!-- ══════════ 03 보관함 ══════════ -->
+  <section class="panel" id="panel-places" role="tabpanel" aria-labelledby="tab-places">
+    <p class="eyebrow">Places · Wine · Culture</p>
+    <h1>장소 · 문화 보관함</h1>
+    <p class="lede">저장해 둔 맛집·카페·와인·공연·전시를 한곳에. 카드를 누르면 네이버 지도로 바로 이어집니다.</p>
+
+    <section class="wine" style="margin-top:26px" id="wineCard">
+      <div class="wine-top">
+        <div>
+          <p class="eyebrow" style="margin-bottom:6px">Taste Note</p>
+          <h3>영주 님의 와인 취향</h3>
+          <p class="sub">달지 않은 드라이 · 알코올 냄새 없음 · 향긋한 과실향</p>
+        </div>
+        <span class="pill gold"><i></i>아로마틱 품종</span>
+      </div>
+      <div class="taste">
+        <span class="chip">리치</span><span class="chip">장미</span><span class="chip">복숭아</span><span class="chip">청사과</span><span class="chip">자몽·라임</span>
+      </div>
+      <div class="wine-grid">
+        <div class="wine-b"><div class="n">울프베르거 게뷔르츠트라미너</div><div class="d">유일한 인생 와인. 잔을 따르자마자 터지는 리치·장미 향.</div></div>
+        <div class="wine-b"><div class="n">쌩 클레어 버블스</div><div class="d">청량한 기포와 청사과. 냉장고 상시 대기용.</div></div>
+        <div class="wine-b"><div class="n">배비치 블랙라벨 소비뇽 블랑</div><div class="d">생자몽·라임 과즙. 데일리 화이트 1픽.</div></div>
+        <div class="wine-b"><div class="n">덕혼 디코이 멜롯</div><div class="d">타닌 거의 없는 비단결 레드. 고기 요리와.</div></div>
+        <div class="wine-b"><div class="n">코노수르 피노누아</div><div class="d">맑은 체리·딸기 향의 편안한 데일리 레드.</div></div>
+        <div class="wine-b"><div class="n">피할 스타일</div><div class="d">오크·가죽·흙내음 강한 레드, 미네랄 쌉싸름한 화이트.</div></div>
+      </div>
+      <p class="tip">
+        <svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2"/><circle cx="12" cy="12" r="4"/></svg>
+        화이트·스파클링은 7~10°C로 1~2시간 칠링하면 알코올 기운이 닫히고 과일 향만 남습니다.
+      </p>
+    </section>
+
+    <div class="sec-head">
+      <div><h2>저장한 장소</h2><p class="sec-sub">안양·평촌 · 서울 · 나들이</p></div>
+      <span class="num">03 / 04</span>
+    </div>
+
+    <div class="tools">
+      <div class="chips" role="group" aria-label="카테고리 필터">
+        <button class="filter on" data-cat="all" type="button">전체</button>
+        <button class="filter" data-cat="food" type="button">맛집·카페</button>
+        <button class="filter" data-cat="wine" type="button">와인</button>
+        <button class="filter" data-cat="culture" type="button">공연·전시</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input type="search" id="placeSearch" placeholder="이름·동네·메뉴로 검색" aria-label="장소 검색" autocomplete="off">
+      </div>
+    </div>
+    <p class="count" id="placeCount"></p>
+    <div class="places" id="placeGrid"></div>
+  </section>
+
+  <!-- ══════════ 04 업무 ══════════ -->
+  <section class="panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+    <p class="eyebrow">Work · 2026 Q4</p>
+    <h1>업무 메모</h1>
+    <p class="lede">진행 중인 사업의 상태와 다음 한 걸음만. 사람 이름과 연락처는 이 페이지에 남기지 않습니다.</p>
+
+    <div class="sec-head" style="margin-top:28px">
+      <div><h2>진행 현황</h2><p class="sec-sub">2026년 11월 27일 기준</p></div>
+      <span class="num">04 / 04</span>
+    </div>
+
+    <div class="work-grid" id="workGrid"></div>
+
+    <div class="grid-dash" style="margin-top:26px">
+      <section class="card">
+        <div class="card-head"><div class="card-title">12월 체크리스트</div><span class="card-note">예정</span></div>
+        <ul class="memos">
+          <li><span><b>연말정산</b> — 12월 1주차에 항목별 체크리스트 작성 예정.</span></li>
+          <li><span><b>폰프리 설문 마감</b> — 51개 실천학교 회신 취합 후 차년도 예산 근거로 정리.</span></li>
+          <li><span><b>AI교육센터 TF</b> — 폐교·지자체 매칭 회신 오면 1페이지 기본구상 초안.</span></li>
+          <li><span><b>독서토론</b> — 교재·시간 확정되면 8조 파트 배정표와 활동지.</span></li>
+        </ul>
+      </section>
+
+      <section class="card soft">
+        <div class="card-head"><div class="card-title">업무 메모 원칙</div></div>
+        <ul class="memos">
+          <li><span>공문·통계는 <b>에듀파인 건수</b>처럼 조작 불가능한 팩트로 말한다.</span></li>
+          <li><span>호의는 <b>한 번까지</b>. 자동화·자료는 조용히 혼자 쓰고 먼저 나서지 않는다.</span></li>
+          <li><span>업무 텐션은 <b>70%</b>. 남는 에너지는 내 삶으로 돌린다.</span></li>
+          <li><span>공유 문서에는 학교명·개인정보를 가려서 쓴다.</span></li>
+        </ul>
+        <p class="card-note" style="margin-top:14px">이 페이지는 공개 주소이므로 내부 문서 링크·실명·연락처를 싣지 않습니다.</p>
+      </section>
+    </div>
+  </section>
+
+  <footer>
+    <span class="fmono">MANDOL OFFICE</span>
+    <span>2026.11.27 스냅샷 · 공개 정보 기준 · v1.0</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ───────── data ───────── */
+  const TODAY = [
+    {time:"08:00", title:"아침 브리핑 · 실버피크 체크", meta:"시황 3줄 · SOXX 131 / QQQ 633 확인", state:"done", chip:["완료","done"]},
+    {time:"종일", title:"연가", meta:"청사 오프 · 일정 비우고 재충전", state:"off", chip:["연가",""]},
+    {time:"11:00", title:"수필라테스 범계점 체험", meta:"체험 완료 · 주 1회 30회권 등록 (12/4 시작)", state:"done", chip:["완료","done"]},
+    {time:"13:00~", title:"구하우스 미술관", meta:"13:00 오픈 · 시간 되면 가볍게", state:"now", chip:["선택",""]},
+    {time:"23:30", title:"미장 개장", meta:"추수감사절 다음날 단축장 · 새벽 3시 마감", state:"", chip:["시장",""]}
+  ];
+
+  const UPCOMING = [
+    {d:"11.30", w:"월", time:"13:30", title:"학폭심의 제202회", meta:"간사 · 청사", chip:["업무","work"]},
+    {d:"12.01", w:"화", time:"13:00", title:"AI 연수", meta:"오후 일정", chip:["업무","work"]},
+    {d:"12.04", w:"금", time:"09:30", title:"학폭심의 제208회", meta:"간사 · 청사", chip:["업무","work"]},
+    {d:"12.04", w:"금", time:"18:00", title:"수필라테스 1회차", meta:"30회권 시작 · 매주 금 18:00", chip:["건강","health"]},
+    {d:"12.05", w:"토", time:"10:00", title:"KICE 미래교육 혁신 포럼", meta:"SETEC · 16:40까지", chip:["교육","work"]},
+    {d:"12.08", w:"화", time:"", title:"〈라 보엠〉 1매 취소 마감", meta:"취소 수수료 4,000원 · 동행 확정 필요", chip:["마감","deadline"], dead:true},
+    {d:"12.18", w:"금", time:"19:30", title:"국립오페라단 〈라 보엠〉", meta:"군포문화예술회관 · 2매", chip:["문화","culture"]},
+    {d:"12.20", w:"토", time:"17:00", title:"고상지 〈크리스마스 지브리 탱고〉", meta:"롯데콘서트홀 · 예매 결정 대기", chip:["결정","decision"]},
+    {d:"12.20", w:"토", time:"", title:"안양페이 독서포인트 소멸", meta:"5만 원 · 그린문고에서 사용", chip:["마감","deadline"], dead:true},
+    {d:"01.08", w:"금", time:"11:30", title:"의왕 백운호수 자연콩 회식", meta:"2027년 · 연초 일정", chip:["업무","work"]}
+  ];
+
+  const BRIEF = [
+    {k:"실버피크", v:"옵션 공포가 과열돼 반등 여지는 있지만, <em>SOXX 131 · QQQ 633</em>을 넘어야 ‘찐반’. 밀리면 115 재하락. 금요일 캔들 보고 대응."},
+    {k:"국장", v:"코스피 <b>4,711.21 (+0.29%)</b>, 삼성전자 171,300원 · 하이닉스 1,053,000원. 한은 기준금리 <b>3.25%</b>로 0.25%p 인상."},
+    {k:"코인", v:"BTC <b>$60,761</b>(약 8,223만 원), ETH $1,704. 공포탐욕지수 <em>11</em> — 물타기 없이 관망."}
+  ];
+
+  const DECISIONS = [
+    {id:"boheme", title:"〈라 보엠〉 동행 확정 또는 1매 취소", note:"12/08까지 취소 수수료 4,000원", due:"12/08"},
+    {id:"pompidou", title:"퐁피두센터 한화 Duo 결제", note:"2인권 15만 원 · 날짜 정하고 결제", due:""},
+    {id:"coat", title:"캐시미어 코트(보엔 블랙) 주문", note:"사이즈·배송지 확인 후 주문", due:""},
+    {id:"ghibli", title:"고상지 지브리 탱고 예매", note:"12/20 17:00 · 롯데콘서트홀", due:"12/20"},
+    {id:"anyangpay", title:"안양페이 독서포인트 5만 원 사용", note:"12/20 소멸 · 그린문고", due:"12/20"},
+    {id:"pilates", title:"수필라테스 12/18 시간 조정", note:"공휴일 운영 여부 함께 확인", due:"12/18"}
+  ];
+
+  const MARKET = [
+    {k:"SOXX", v:"131", s:"‘찐반’ 기준선 · 돌파 확인", hot:true},
+    {k:"QQQ", v:"633", s:"동시 돌파가 확인 조건", hot:true},
+    {k:"KOSPI", v:"4,711.21", s:"+0.29% · 11/26 종가"},
+    {k:"기준금리", v:"3.25%", s:"한은 0.25%p 인상"},
+    {k:"BTC", v:"$60.7K", s:"공포탐욕 11 · 관망"}
+  ];
+
+  const STOCKS = [
+    {sym:"TSLA", name:"테슬라", px:"$380.14", tag:"홀딩", tone:"hold", note:"$380 지지 · $400 저항. FSD·Cybercab 소식 추적, 추격 매수 없음."},
+    {sym:"NVDA", name:"엔비디아", px:"$149.30", tag:"홀딩", tone:"hold", note:"CEO 복귀 이슈 뒤 변동성. $163 회복 전까지 수면 모드."},
+    {sym:"000660", name:"SK하이닉스", px:"1,053,000", tag:"홀딩", tone:"hold", note:"HBM 사이클 유효. 국장 반도체 수급만 확인."},
+    {sym:"QLD", name:"QLD (나스닥 2배)", px:"$68.16", tag:"물타기 금지", tone:"wait", note:"레버리지 음의 복리 방지. 추가 매수 없이 홀딩."},
+    {sym:"GOOGL", name:"알파벳 A", px:"$273.10", tag:"관망", tone:"watch", note:"$268~271 눌림만 관찰. 현금 사수 구간이라 신규 없음."},
+    {sym:"SNDK", name:"샌디스크", px:"$73.61", tag:"손익통산", tone:"watch", note:"연말 손실 상계 카드. 12/31 전 양도세 가계산 확인."},
+    {sym:"005930", name:"삼성전자", px:"171,300", tag:"홀딩", tone:"hold", note:"배당 지급일. 반도체 회복 전까지 물타기 자제."},
+    {sym:"009150", name:"삼성전기", px:"755,000", tag:"홀딩", tone:"hold", note:"자사주 소각 12/02. 52주 고점 대비 낙폭, 본전 기준만."},
+    {sym:"WATCH", name:"2027 관심주", px:"—", tag:"관찰", tone:"cash", note:"셀트리온·삼성SDI·LG엔솔·삼성바이오. 조건부 진입가 대기."}
+  ];
+
+  const PLACES = [
+    {n:"98% 커피", cats:["food"], area:"범계 · 안양", note:"치즈케이크·에그타르트·두바이 쫀득쿠키. 월 휴무, 일 12:00~21:00. 센터프라자 주차.", q:"98퍼센트 커피 범계"},
+    {n:"오펠르랑", cats:["food"], area:"명학역 · 안양", note:"르 꼬르동 블루 파티시에의 수제 디저트. 정오 12시 출품, 화·수 휴무.", q:"안양 오펠르랑"},
+    {n:"쁘띠렌 케이크", cats:["food"], area:"댕리단길 · 안양", note:"수제 레터링 케이크와 마카롱. 매일 13:00~21:00.", q:"안양 쁘띠렌 케이크"},
+    {n:"멜바 melba", cats:["food"], area:"금정역 · 군포", note:"프랑스식 쁘띠갸또·구움과자. 11:00~18:00, 수 휴무.", q:"군포 멜바"},
+    {n:"까까집", cats:["food"], area:"갈산동 · 평촌", note:"겉바속촉 수제 스콘. 09:00~18:00, 월·화 휴무.", q:"안양 까까집"},
+    {n:"겐츠 베이커리", cats:["food"], area:"광교 · 수원", note:"부산 3대 빵집. 새우 바질페스토 치아바타, 몽블랑, 밤식빵.", q:"겐츠베이커리 갤러리아 광교"},
+    {n:"스티머스커피하우스", cats:["food"], area:"과천동 · 과천", note:"스페셜티 로스터리 신상 매장. 수~일 09:00~17:00, 방문 전 재확인.", q:"스티머스커피하우스 과천"},
+    {n:"블럭제빵소 평촌점", cats:["food"], area:"평촌 · 안양", note:"식빵 맛집. 귀인중 근처 네 곳 중 한 곳.", q:"블럭제빵소 안양평촌점"},
+    {n:"다온베이커리", cats:["food"], area:"평촌 · 안양", note:"갓 구운 식빵으로 알려진 동네 베이커리.", q:"다온베이커리 안양"},
+    {n:"갓식빵 평촌학원가점", cats:["food"], area:"평촌학원가 · 안양", note:"당일 구운 식빵 전문. 학원가 사이 위치.", q:"갓식빵 평촌학원가점"},
+    {n:"만들다블랑제리 안양점", cats:["food"], area:"안양", note:"식빵·구움과자 라인. 귀인중 근처 식빵 4곳 중 한 곳.", q:"만들다블랑제리 안양점"},
+    {n:"우화", cats:["food"], area:"댕리단길 · 안양", note:"참나물 새우 파스타, 한우육회 묵은지 감태말이. 17:00~02:00.", q:"안양 우화 요리주점"},
+    {n:"평촌수제비", cats:["food"], area:"평촌 · 안양", note:"멸치 국물 손수제비·칼국수. 점심 피크엔 3~4팀 웨이팅.", q:"평촌수제비"},
+    {n:"정이네칼국수", cats:["food"], area:"평촌 · 안양", note:"조개 들어간 얼큰 김치칼국수. 회전 빨라 혼밥에 좋음.", q:"정이네칼국수"},
+    {n:"한탄강", cats:["food"], area:"평촌 · 안양", note:"점심 참게 손수제비 매운탕. 뚝배기에 시래기 가득.", q:"평촌 한탄강"},
+    {n:"한소반밀숲 평촌점", cats:["food"], area:"평촌 · 안양", note:"사골칼국수·얼큰칼제비·찐만두. 키오스크 주문.", q:"한소반밀숲 평촌점"},
+    {n:"평촌바지락손칼국수", cats:["food"], area:"평촌 · 안양", note:"부추 갈아 넣은 초록 생면과 맑은 바지락 국물.", q:"평촌바지락손칼국수"},
+    {n:"모담다이닝 그랜드센트럴", cats:["food"], area:"서울역 · 중구", note:"정갈한 솥밥·한정식 코스. 룸 있고 주차 2시간 무료.", q:"모담다이닝 그랜드센트럴점"},
+    {n:"서울로인 서울스퀘어점", cats:["food"], area:"서울역 · 중구", note:"1++ 한우 불고기, 육회 감태, 밀면. 평일 18시 이후 2시간 무료.", q:"서울로인 서울스퀘어점"},
+    {n:"독립밀방 서울역점", cats:["food"], area:"서울역 · 용산", note:"신라호텔 출신 셰프의 파스타·부채살 스테이크.", q:"독립밀방 서울역점"},
+    {n:"활어왕", cats:["food"], area:"한림 · 제주", note:"가성비 활어회 포장과 해녀카세. 화요일 휴무, 방문 전 재확인.", q:"제주 한림 활어왕"},
+    {n:"만가타 Mångata", cats:["food","wine"], area:"북촌 · 종로", note:"한옥 스웨덴 파인다이닝. 테이스팅 77,000원, 테이블당 1병 콜키지 프리.", q:"만가타 소격동"},
+    {n:"더바냐", cats:["food","wine"], area:"양재천 · 서초", note:"뽈뽀, 한우 채끝 카르파치오. 와인과 크리스마스 분위기.", q:"양재천 더바냐"},
+    {n:"한국순대", cats:["food"], area:"양재동 · 서초", note:"더바냐 뒤 2차로 묶어 가는 오래된 순대 맛집.", q:"양재동 한국순대"},
+    {n:"나무사이로", cats:["food"], area:"광화문 · 종로", note:"한옥 마당에서 마시는 싱글오리진 핸드드립. 스페셜티 성지.", q:"나무사이로 광화문"},
+    {n:"커피스트", cats:["food"], area:"신문로 · 종로", note:"서울 3대 비엔나 커피 명소. 미스홍 한 잔.", q:"커피스트 신문로"},
+    {n:"펠트커피 서촌점", cats:["food"], area:"서촌 · 종로", note:"스페셜티 로스터리. 수~일 11:00~18:00, 월·화 휴무.", q:"펠트커피 서촌점"},
+    {n:"이마트 평촌점 와인장터", cats:["wine"], area:"평촌 · 안양", note:"행사카드 30% 할인 라인업. 23:00까지 영업.", q:"이마트 평촌점"},
+    {n:"군포문화예술회관", cats:["culture"], area:"산본 · 군포", note:"국립오페라단 〈라 보엠〉 12/18 19:30. 2매 예매 완료.", q:"군포문화예술회관"},
+    {n:"세종문화회관 미술관", cats:["culture"], area:"광화문 · 종로", note:"〈툴루즈 로트렉 & 수잔 발라동〉. 10:00~19:00, 입장 마감 18:00.", q:"세종문화회관 미술관"},
+    {n:"덕수궁", cats:["culture"], area:"시청 · 중구", note:"석조전·정관헌·중화전 품계석, 야간 돌담길 산책.", q:"덕수궁"},
+    {n:"대구간송미술관", cats:["culture"], area:"수성구 · 대구", note:"국보 신윤복 〈미인도〉 상설전, 겸재 정선 특별전.", q:"대구간송미술관"},
+    {n:"압구정 풍월당", cats:["culture"], area:"압구정 · 강남", note:"클래식 음반·서점과 아카데미. 말러 강좌.", q:"풍월당"}
+  ];
+
+  const WORK = [
+    {
+      cat:"PHONE-FREE · 2027",
+      title:"폰프리 홍보영상",
+      tag:"진행", tone:"gold",
+      items:[
+        "120초 큐시트와 SRT 대본 완성.",
+        "구글 드라이브 업로드 완료.",
+        "1차·2차 현장 촬영본 확보 대기 중."
+      ],
+      next:"촬영본 들어오면 컷 편집 → 1차 시안 검토."
+    },
+    {
+      cat:"PHONE-FREE · EVENT",
+      title:"2차 성과공유회 (90분)",
+      tag:"설계 완료", tone:"gold",
+      items:[
+        "외부 강연 없이 90분 구성 확정.",
+        "오프닝 숏폼 5분 → 성과 인포그래픽 7분 → 3개교 사례 13분.",
+        "학생 RUSH 무대 20분 → 학부모 3자 토크 20분.",
+        "2쪽 계획서(HWPX·PDF) 제작 완료."
+      ],
+      next:"에듀파인 상신 여부 확인 후 참석자 명단 정리."
+    },
+    {
+      cat:"PHONE-FREE · SURVEY",
+      title:"실천학교 설문 (51개교)",
+      tag:"진행", tone:"gold",
+      items:[
+        "공문에 설문 링크를 합쳐 1타 2피로 진행.",
+        "첫머리에 예상 소요 5~7분 명시.",
+        "차년도 예산 지원 근거라는 명분 문구 반영."
+      ],
+      next:"회신 취합 후 차년도 폰프리 예산 근거로 정리."
+    },
+    {
+      cat:"AI EDU CENTER · TF",
+      title:"폐교 AI교육센터 리모델링",
+      tag:"자료 완료", tone:"hold",
+      items:[
+        "R&R: 교육모델·운영 TO(장학) vs 안전·발주(행정·시설).",
+        "해외 3모델 정리 — 싱가포르 EdTech 2030, 핀란드·에스토니아, MIT RAISE·오하이오 CETE.",
+        "국내 폐교 사례와 재원 루트 정리.",
+        "‘Pedagogy first’ · 대면·아날로그 균형을 축으로."
+      ],
+      next:"대상 폐교와 지자체 매칭 회신 오면 1페이지 기본구상 초안."
+    },
+    {
+      cat:"OECD · READING",
+      title:"티칭 나침반 독서토론 (48명)",
+      tag:"설계", tone:"hold",
+      items:[
+        "6명 × 8조, 교사·장학사·관리자 혼합.",
+        "직소형: 조별 1장 해부 40분 → 갤러리 워크 40분 → 마무리 10분.",
+        "전용 웹앱은 로그인 제한으로 내부 확인 불가."
+      ],
+      next:"전체 시간과 교재(해설서/원문) 확정되면 8조 배정표·활동지."
+    },
+    {
+      cat:"YEAR-END · ADMIN",
+      title:"12월 연말정산 체크리스트",
+      tag:"예정", tone:"wait",
+      items:[
+        "12월 1주차에 항목별 체크리스트 작성 예정.",
+        "연금저축·보험·의료·교육비 증빙 순으로 정리.",
+        "공무원연금·공제회 자료는 연말에 한 번에."
+      ],
+      next:"12월 첫 주에 초안 만들어 두기."
+    }
+  ];
+
+  /* ───────── render ───────── */
+  const el = (id) => document.getElementById(id);
+
+  function chip(label, tone){
+    return '<span class="chip ' + (tone || "") + '">' + label + "</span>";
+  }
+
+  function renderToday(){
+    el("todayList").innerHTML = TODAY.map(function(it){
+      return '<li class="tl-item ' + (it.state || "") + '">' +
+        '<div class="tl-time">' + it.time + '</div>' +
+        '<div class="tl-body"><div class="tl-title">' + it.title + " " + chip(it.chip[0], it.chip[1]) + '</div>' +
+        '<p class="tl-meta">' + it.meta + '</p></div></li>';
+    }).join("");
+  }
+
+  function renderUpcoming(){
+    el("upcomingList").innerHTML = UPCOMING.map(function(it){
+      return '<li class="up-item' + (it.dead ? " dead" : "") + '">' +
+        '<div class="up-date"><b>' + it.d + '</b><span>' + it.w + "</span></div>" +
+        '<div class="up-main"><div class="up-title">' + it.title + " " + chip(it.chip[0], it.chip[1]) + '</div>' +
+        '<div class="up-meta">' + it.meta + '</div></div>' +
+        '<div class="up-time">' + (it.time || "") + '</div></li>';
+    }).join("");
+  }
+
+  function renderBrief(){
+    el("briefList").innerHTML = BRIEF.map(function(b){
+      return '<li><div class="k">' + b.k + '</div><div class="v">' + b.v + '</div></li>';
+    }).join("");
+  }
+
+  const KEY = "mandol.office.decisions.v1";
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ done = {}; }
+
+  function renderDecisions(){
+    el("decisionList").innerHTML = DECISIONS.map(function(d){
+      const on = !!done[d.id];
+      return '<li><label class="check-item' + (on ? " done" : "") + '">' +
+        '<input type="checkbox" data-id="' + d.id + '"' + (on ? " checked" : "") + '>' +
+        '<span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>' +
+        '<span class="check-main"><span class="check-title">' + d.title + '</span>' +
+        '<span class="check-note">' + d.note + '</span></span>' +
+        (d.due ? '<span class="check-due">' + d.due + '</span>' : '<span></span>') +
+        "</label></li>";
+    }).join("");
+    updateProgress();
+  }
+
+  function updateProgress(){
+    const n = DECISIONS.filter(function(d){ return !!done[d.id]; }).length;
+    const total = DECISIONS.length;
+    const pct = Math.round(n / total * 100);
+    el("decCount").textContent = n + " / " + total;
+    el("decBar").style.width = pct + "%";
+    el("decPct").textContent = pct + "%";
+  }
+
+  el("decisionList").addEventListener("change", function(e){
+    const box = e.target.closest("input[data-id]");
+    if(!box) return;
+    if(box.checked) done[box.dataset.id] = true; else delete done[box.dataset.id];
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(err){}
+    box.closest(".check-item").classList.toggle("done", box.checked);
+    updateProgress();
+  });
+
+  el("resetDec").addEventListener("click", function(){
+    done = {};
+    try { localStorage.removeItem(KEY); } catch(e){}
+    renderDecisions();
+  });
+
+  function renderMarket(){
+    el("marketTiles").innerHTML = MARKET.map(function(m){
+      return '<div class="tile' + (m.hot ? " hot" : "") + '"><div class="k">' + m.k + '</div>' +
+        '<div class="v">' + m.v + '</div><div class="s">' + m.s + "</div></div>";
+    }).join("");
+  }
+
+  function renderStocks(){
+    el("stockGrid").innerHTML = STOCKS.map(function(s){
+      return '<article class="stock">' +
+        '<div class="stock-top"><div><div class="sym">' + s.sym + '</div><div class="sname">' + s.name + '</div></div>' +
+        '<span class="badge b-' + s.tone + '">' + s.tag + "</span></div>" +
+        '<div class="px">' + s.px + '</div><p class="snote">' + s.note + "</p></article>";
+    }).join("");
+  }
+
+  /* places */
+  const state = {cat:"all", q:""};
+  const CATNAME = {food:"맛집·카페", wine:"와인", culture:"공연·전시"};
+
+  function mapURL(p){
+    return "https://map.naver.com/p/search/" + encodeURIComponent(p.q || p.n);
+  }
+
+  function renderPlaces(){
+    const q = state.q.trim().toLowerCase();
+    const list = PLACES.filter(function(p){
+      const inCat = state.cat === "all" || p.cats.indexOf(state.cat) !== -1;
+      const hay = (p.n + " " + p.area + " " + p.note).toLowerCase();
+      return inCat && (!q || hay.indexOf(q) !== -1);
+    });
+    el("placeCount").textContent = list.length + "곳";
+    el("wineCard").style.display = (state.cat === "all" || state.cat === "wine") ? "" : "none";
+
+    if(!list.length){
+      el("placeGrid").innerHTML = '<div class="empty" style="grid-column:1/-1"><b>검색 결과가 없습니다</b>다른 동네 이름이나 메뉴로 찾아보세요.</div>';
+      return;
+    }
+    el("placeGrid").innerHTML = list.map(function(p){
+      const cat = CATNAME[p.cats[0]] || "장소";
+      return '<article class="place">' +
+        '<div class="cat">' + cat + '</div>' +
+        '<div class="nm">' + p.n + '</div>' +
+        '<div class="area">' + p.area + '</div>' +
+        '<p class="desc">' + p.note + '</p>' +
+        '<a class="map" href="' + mapURL(p) + '" target="_blank" rel="noopener noreferrer">' +
+        '<svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>' +
+        '네이버 지도</a></article>';
+    }).join("");
+  }
+
+  document.querySelectorAll(".filter").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".filter").forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      state.cat = btn.dataset.cat;
+      renderPlaces();
+    });
+  });
+  el("placeSearch").addEventListener("input", function(e){
+    state.q = e.target.value;
+    renderPlaces();
+  });
+
+  function renderWork(){
+    el("workGrid").innerHTML = WORK.map(function(w){
+      const tone = w.tone === "gold" ? "gold" : (w.tone === "hold" ? "done" : (w.tone === "wait" ? "deadline" : ""));
+      return '<article class="card work">' +
+        '<div class="work-head"><div><div class="work-cat">' + w.cat + '</div><div class="work-title">' + w.title + '</div></div>' +
+        chip(w.tag, tone) + '</div>' +
+        "<ul>" + w.items.map(function(i){ return "<li><span>" + i + "</span></li>"; }).join("") + "</ul>" +
+        '<div class="next">' + w.next + "</div></article>";
+    }).join("");
+  }
+
+  /* ───────── tabs ───────── */
+  const tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  const panels = {command:el("panel-command"), invest:el("panel-invest"), places:el("panel-places"), work:el("panel-work")};
+
+  function activate(name, push){
+    if(!panels[name]) name = "command";
+    tabs.forEach(function(t){
+      const on = t.dataset.tab === name;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Object.keys(panels).forEach(function(k){ panels[k].classList.toggle("on", k === name); });
+    if(push && history.replaceState){ history.replaceState(null, "", "#" + name); }
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ activate(t.dataset.tab, true); });
+    t.addEventListener("keydown", function(e){
+      const i = tabs.indexOf(t);
+      if(e.key === "ArrowRight" || e.key === "ArrowLeft"){
+        e.preventDefault();
+        const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus(); activate(next.dataset.tab, true);
+      }
+    });
+  });
+
+  /* greeting by hour */
+  (function(){
+    const h = new Date().getHours();
+    const g = h < 5 ? "늦은 밤" : h < 11 ? "좋은 아침" : h < 17 ? "좋은 오후" : "좋은 저녁";
+    el("greeting").insertAdjacentHTML("afterbegin", '<span style="color:var(--gold-soft)">' + g + ', 영주 님.</span> ');
+  })();
+
+  renderToday();
+  renderUpcoming();
+  renderBrief();
+  renderDecisions();
+  renderMarket();
+  renderStocks();
+  renderPlaces();
+  renderWork();
+
+  const hash = (location.hash || "").replace("#", "");
+  if(hash) activate(hash, false);
+})();
+</script>
+</body>
+</html>
