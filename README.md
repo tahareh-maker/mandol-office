@@ -1,0 +1,25 @@
+# MANDOL OFFICE · 비서실
+
+영주 님의 개인 대시보드. 순수 HTML/CSS/JS 한 파일로 동작하며 빌드가 필요 없습니다.
+
+## 구성
+- `index.html` — 앱 본체 (4탭: 지휘실 · 투자 · 보관함 · 업무)
+- `icon.png` — 아이폰 홈 화면 아이콘
+- 데이터는 `index.html` 안의 `TODAY`, `UPCOMING`, `BRIEF`, `DECISIONS`, `STOCKS`, `PLACES`, `WORK` 배열에서 수정합니다.
+- 결정 대기 체크 상태는 브라우저 `localStorage`(`mandol.office.decisions.v1`)에만 저장됩니다.
+
+## 배포 (GitHub Pages)
+```bash
+cd work/mandol-office
+./deploy.sh            # 저장소 생성 + push + Pages 활성화 시도
+```
+권한 때문에 저장소 생성이 거부되면, GitHub에서 빈 공개 저장소 `mandol-office`를 만든 뒤:
+```bash
+git remote add origin https://github.com/tahareh-maker/mandol-office.git
+git push -u origin main
+```
+그리고 저장소 **Settings → Pages → Source: Deploy from a branch → main / (root)** 를 선택합니다.
+주소: `https://tahareh-maker.github.io/mandol-office/`
+
+## 공개 페이지 주의
+이 페이지는 공개 주소입니다. 집 주소·전화번호·생년월일·계좌·정확한 자산/부채 총액·보유 수량/평단·사적 관계 내용·내부 문서 링크는 넣지 않습니다.
