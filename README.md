@@ -11,14 +11,18 @@
 ## 배포 (GitHub Pages)
 ```bash
 cd work/mandol-office
-./deploy.sh            # 저장소 생성 + push + Pages 활성화 시도
+./deploy.sh            # main push + gh-pages 갱신 (Pages 게시 브랜치)
 ```
 권한 때문에 저장소 생성이 거부되면, GitHub에서 빈 공개 저장소 `mandol-office`를 만든 뒤:
 ```bash
 git remote add origin https://github.com/tahareh-maker/mandol-office.git
 git push -u origin main
+git push origin main:gh-pages
 ```
-그리고 저장소 **Settings → Pages → Source: Deploy from a branch → main / (root)** 를 선택합니다.
+**게시 소스는 `gh-pages` 브랜치 / (root).** Pickle의 GitHub App에는 Pages 관리 권한이 없어
+API로 Pages를 켜거나 소스를 바꿀 수 없다(403 Resource not accessible by integration).
+`gh-pages` 브랜치 push로 Pages가 자동 활성화되었으므로, 내용을 고칠 때는
+`main` push 후 반드시 `git push origin main:gh-pages`까지 해야 사이트에 반영된다.
 주소: `https://tahareh-maker.github.io/mandol-office/`
 
 ## 공개 페이지 주의

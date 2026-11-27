@@ -31,11 +31,15 @@ if ! git push -u origin main; then
   git push -u origin main
 fi
 
+# 이 저장소의 Pages는 'gh-pages' 브랜치에서 게시된다.
+# (Pickle의 GitHub App에는 Pages 관리 권한이 없어 API 활성화가 403으로 막혔고,
+#  gh-pages 브랜치 push로 Pages가 자동 켜졌다. main push만으로는 사이트가 갱신되지 않는다.)
+git push origin main:gh-pages && echo "gh-pages 갱신 완료"
+
 if ! gh api -X POST "repos/$OWNER/$REPO/pages" \
-  -F build_type=legacy -f 'source[branch]=main' -f 'source[path]=/'; then
-  echo
-  echo "!! Pages 자동 활성화가 거부되었습니다."
-  echo "   저장소 Settings → Pages → Source: Deploy from a branch → main / (root) 를 선택하세요."
+  -F build_type=legacy -f 'source[branch]=gh-pages' -f 'source[path]=/' >/dev/null 2>&1; then
+  echo "Pages 게시 소스: gh-pages / (root) · 활성화는 이미 되어 있으면 그대로 둔다."
+  echo "꺼져 있다면 저장소 Settings → Pages → Deploy from a branch → gh-pages / (root) 를 선택."
 fi
 
 echo "URL: https://$OWNER.github.io/$REPO/"
