@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="비서실">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <meta name="description" content="일정·시황·보관함을 한눈에 보는 프라이빗 오피스 대시보드">
@@ -1063,6 +1063,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     const btn = el("themeToggle");
     const label = el("themeLabel");
     const meta = document.querySelector('meta[name="theme-color"]');
+    const statusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     function current(){ return root.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
     function sync(){
       const dark = current() === "dark";
@@ -1071,6 +1072,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       btn.setAttribute("title", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
       label.textContent = dark ? "라이트" : "다크";
       if(meta) meta.setAttribute("content", dark ? "#0D0F12" : "#f6f6f3");
+      if(statusMeta) statusMeta.setAttribute("content", dark ? "black-translucent" : "default");
     }
     function set(mode){
       if(mode === "dark") root.setAttribute("data-theme", "dark");

@@ -3,10 +3,12 @@
 영주 님의 개인 대시보드. 순수 HTML/CSS/JS 한 파일로 동작하며 빌드가 필요 없습니다.
 
 ## 구성
-- `index.html` — 앱 본체 (4탭: 지휘실 · 투자 · 보관함 · 업무)
+- `index.html` — 앱 본체 (5탭: 지휘실 · 투자 · 보관함 · 업무 · 영어 노트)
 - `icon.png` — 아이폰 홈 화면 아이콘
-- 데이터는 `index.html` 안의 `TODAY`, `UPCOMING`, `BRIEF`, `DECISIONS`, `STOCKS`, `PLACES`, `WORK` 배열에서 수정합니다.
+- 데이터는 `index.html` 안의 `TODAY`, `UPCOMING`, `BRIEF`, `DECISIONS`, `STOCKS`, `PLACES`, `WORK`, `EN` 배열에서 수정합니다.
 - 결정 대기 체크 상태는 브라우저 `localStorage`(`mandol.office.decisions.v1`)에만 저장됩니다.
+- 테마: 기본은 라이트 모드. 헤더 우측 토글(다크/라이트)로 전환하고 선택은 `localStorage`(`mandol.office.theme`)에 저장됩니다. 미설정 시 라이트.
+  색은 `:root`(라이트)와 `[data-theme="dark"]` 두 블록의 CSS 변수만 고치면 전체에 반영됩니다.
 
 ## 배포 (GitHub Pages)
 ```bash
