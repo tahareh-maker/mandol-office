@@ -1191,12 +1191,14 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     el("engHint").textContent = (total && n === total)
       ? "오늘 몫은 끝났습니다. 내일 새 표현으로 다시 만나요."
       : "카드의 ‘3번 소리 내어 읽기’를 체크하면 진행률이 올라갑니다. 체크는 이 브라우저에만 저장됩니다.";
+    const g0 = document.getElementById("engG0");
+    if(g0) g0.textContent = total + "개 표현 · 복습 " + n + "/" + total;
   }
 
   function renderEnglish(){
     const q = enState.q.trim().toLowerCase();
     let shown = 0;
-    const html = EN.map(function(g){
+    const html = EN.map(function(g, gi){
       const items = g.items.filter(function(it){
         const inType = enState.type === "all" || TYPECLASS[it.type] === enState.type;
         const hay = (it.mine + " " + it.better + " " + it.point + " " + it.type + " " + g.topic + " " + g.date).toLowerCase();
@@ -1209,7 +1211,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
         '<div class="eng-group-head"><div>' +
           '<div class="eng-date">' + g.date + ' (' + g.dow + ')</div>' +
           '<h2 class="eng-topic">' + g.topic + '</h2>' +
-        '</div><span class="card-note">' + g.items.length + '개 표현 · 복습 ' + gDone + '/' + g.items.length + '</span></div>' +
+        '</div><span class="card-note"' + (gi === 0 ? ' id="engG0"' : '') + '>' + g.items.length + '개 표현 · 복습 ' + gDone + '/' + g.items.length + '</span></div>' +
         '<div class="eng-items">' + items.map(enItemHTML).join("") + '</div></section>';
     }).join("");
     el("engList").innerHTML = html || '<div class="empty"><b>해당하는 표현이 없습니다</b>다른 유형이나 단어로 찾아보세요.</div>';
