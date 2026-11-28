@@ -1048,7 +1048,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
   const WATCH = [
     {sym:"GOOGL", name:"알파벳 A", mkt:"us", tag:"추매 고민", px:"$274.96", chg:0.68, tgt:"$268 ~ $271", gap:"+1.5% 위", gcls:"up", note:"보유 중 · 지정가 대기"},
     {sym:"ANT", name:"앤트로픽", mkt:"us", tag:"신규 정찰", px:"$91.88", chg:10.98, tgt:"$84 ~ $88", gap:"+4.4% 위", gcls:"up", note:"공모 $83 · 급등 직후 눌림 대기"},
-    {sym:"SPCX", name:"스페이스X", mkt:"us", tag:"신규 정찰", px:"$133.59", chg:4.83, tgt:"12/08 락업 해제", gap:"공모 -1.0%", gcls:"near", note:"공모가 $135 · 해제 후 1주"},
+    {sym:"SPCX", name:"스페이스X", mkt:"us", lab:"타점", tag:"신규 정찰", px:"$133.59", chg:4.83, tgt:"12/08 락업 해제", gap:"공모 -1.0%", gcls:"near", note:"공모가 $135 · 해제 후 1주"},
     {sym:"068270", name:"셀트리온", mkt:"kr", y2027:true, tag:"2027 1순위", px:"221,000", chg:2.55, tgt:"20만 이하", gap:"+10.5% 위", gcls:"up", note:"바이오 대형주만 소액"},
     {sym:"006400", name:"삼성SDI", mkt:"kr", y2027:true, tag:"2027 ESS", px:"452,500", chg:8.25, tgt:"42만 이하", gap:"+7.7% 위", gcls:"up", note:"북미 ESS · 중국산 배제"},
     {sym:"373220", name:"LG에너지솔루션", mkt:"kr", y2027:true, tag:"2027 ESS", px:"316,500", chg:4.80, tgt:"30만 이하", gap:"+5.5% 위", gcls:"up", note:"조건 충족 전 관찰"},
@@ -1318,7 +1318,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
         '<div class="wtop"><div><div class="wname">' + w.name + '</div><div class="wsym">' + w.sym + "</div></div>" +
         '<span class="wtag">' + w.tag + "</span></div>" +
         '<div class="wpx-row"><span class="wpx">' + w.px + "</span>" + chgTag(w.chg) + "</div>" +
-        '<div class="wtgt"><span class="lab">목표</span><span class="val">' + w.tgt + "</span>" +
+        '<div class="wtgt"><span class="lab">' + (w.lab || "목표") + '</span><span class="val">' + w.tgt + "</span>" +
         '<span class="wgap ' + w.gcls + '">' + w.gap + "</span></div>" +
         '<div class="wnote">' + w.note + "</div></article>";
     }).join("");
