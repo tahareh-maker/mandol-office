@@ -115,7 +115,7 @@ header.top{
 /* ── nav ────────────────────────────────── */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:0 10px calc(8px + env(safe-area-inset-bottom))}
 .tabbar-in{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
   padding:7px 6px;
   background:rgba(17,20,26,.92);
   border:1px solid var(--line);
@@ -412,6 +412,46 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 }
 .work .next::before{content:"→";color:var(--gold);flex:none}
 
+/* ── english note ───────────────────────── */
+.chip.grammar{border-color:rgba(169,163,217,.34);color:var(--violet);background:rgba(169,163,217,.08)}
+.chip.vocab{border-color:rgba(200,169,106,.38);color:var(--gold-soft);background:rgba(200,169,106,.09)}
+.chip.kong{border-color:rgba(215,160,166,.34);color:var(--rose);background:rgba(215,160,166,.08)}
+.eng-today{margin-top:26px}
+.eng-group{margin-top:24px}
+.eng-group-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+.eng-date{font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.eng-topic{font-size:15.5px;font-weight:600;letter-spacing:-.02em;margin:5px 0 0}
+.eng-items{display:grid;gap:12px;margin-top:14px}
+@media(min-width:940px){.eng-items{grid-template-columns:1fr 1fr;align-items:start}}
+.eng-item{
+  border:1px solid var(--line);border-radius:16px;padding:15px 16px;
+  background:linear-gradient(175deg,var(--card-2),#14171E);
+  transition:transform .22s,border-color .22s,background .22s;
+}
+.eng-item:hover{transform:translateY(-2px);border-color:rgba(200,169,106,.26)}
+.eng-item.done{border-color:rgba(111,191,155,.26);background:linear-gradient(175deg,rgba(23,33,29,.86),#14171E)}
+.eng-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.eng-lbl{display:block;font-size:9.5px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.eng-mine{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.6;word-break:break-word}
+.eng-mine s{text-decoration-color:rgba(139,145,156,.5);text-decoration-thickness:1px}
+.eng-better{font-size:14px;font-weight:600;color:var(--gold-soft);line-height:1.55;margin:0 0 10px;letter-spacing:-.01em;word-break:break-word}
+.eng-point{font-size:11.5px;color:var(--text-2);line-height:1.65;margin:0 0 12px;padding-left:10px;border-left:1px solid rgba(200,169,106,.3)}
+.eng-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line-soft);padding-top:10px}
+.eng-check{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-2);cursor:pointer;position:relative}
+.eng-check input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+.eng-check .box{width:18px;height:18px;margin-top:0;border-radius:6px}
+.eng-check input:checked + .box{background:var(--emerald);border-color:var(--emerald)}
+.eng-check input:checked + .box svg{opacity:1;transform:none}
+.eng-check input:checked ~ .tx{color:var(--emerald)}
+.eng-check input:focus-visible + .box{outline:2px solid rgba(111,191,155,.5);outline-offset:2px}
+.say{
+  appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  color:var(--muted);border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:4px;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.say:hover{color:var(--gold-soft);border-color:rgba(200,169,106,.36);background:rgba(200,169,106,.08)}
+.say svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
 /* ── footer / install ───────────────────── */
 .note-card{border:1px dashed rgba(255,255,255,.12);border-radius:16px;padding:16px;background:rgba(255,255,255,.015)}
 .note-card h3{font-size:13px;margin-bottom:6px}
@@ -445,7 +485,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
   .tab .tnum{font-size:9px;color:var(--gold);opacity:.75;letter-spacing:.08em}
   main{padding-bottom:70px}
 }
-@media(max-width:899px){.tab .tnum{display:none}}
+@media(max-width:899px){.tab .tnum{display:none} .tab{font-size:10px;padding:8px 2px;white-space:nowrap;letter-spacing:-.03em}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
@@ -480,6 +520,9 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     </button>
     <button class="tab" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="false" data-tab="work">
       <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M3 12h18"/></svg><span>업무</span><span class="tnum">04</span>
+    </button>
+    <button class="tab" role="tab" id="tab-english" aria-controls="panel-english" aria-selected="false" data-tab="english">
+      <svg viewBox="0 0 24 24"><path d="M12 6.6C10.4 5 8.4 4.5 4 4.5v12.9c4.4 0 6.4.5 8 2.1 1.6-1.6 3.6-2.1 8-2.1V4.5c-4.4 0-6.4.5-8 2.1z"/><path d="M12 6.6v12.9"/></svg><span>영어 노트</span><span class="tnum">05</span>
     </button>
   </div>
 </nav>
@@ -636,7 +679,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     </div>
 
     <div class="tools">
-      <div class="chips" role="group" aria-label="카테고리 필터">
+      <div class="chips" id="placeFilters" role="group" aria-label="카테고리 필터">
         <button class="filter on" data-cat="all" type="button">전체</button>
         <button class="filter" data-cat="food" type="button">맛집·카페</button>
         <button class="filter" data-cat="wine" type="button">와인</button>
@@ -686,6 +729,48 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
         <p class="card-note" style="margin-top:14px">이 페이지는 공개 주소이므로 내부 문서 링크·실명·연락처를 싣지 않습니다.</p>
       </section>
     </div>
+  </section>
+
+  <!-- ══════════ 05 영어 노트 ══════════ -->
+  <section class="panel" id="panel-english" role="tabpanel" aria-labelledby="tab-english">
+    <p class="eyebrow">English · Review Note</p>
+    <h1>영어 노트</h1>
+    <p class="lede">5분 영어 대화에서 <span class="hl">내가 쓰려다 막힌 표현</span>만 모아 둡니다. 날짜별로 쌓이고, 카드마다 소리 내어 3번 읽으면 그날 몫은 끝.</p>
+
+    <section class="card eng-today">
+      <div class="card-head">
+        <div class="card-title">오늘 복습</div>
+        <span class="card-note" id="engCount">0 / 0</span>
+      </div>
+      <div class="progress"><div class="bar"><i id="engBar"></i></div><span id="engPct">0%</span></div>
+      <p class="card-note" style="margin:8px 0 0" id="engHint">카드의 ‘3번 소리 내어 읽기’를 체크하면 진행률이 올라갑니다. 체크는 이 브라우저에만 저장됩니다.</p>
+    </section>
+
+    <div class="tools" style="margin-top:20px">
+      <div class="chips" id="engFilters" role="group" aria-label="표현 유형 필터">
+        <button class="filter on" data-type="all" type="button">전체</button>
+        <button class="filter" data-type="grammar" type="button">문법·시제</button>
+        <button class="filter" data-type="vocab" type="button">표현·어휘</button>
+        <button class="filter" data-type="kong" type="button">콩글리시</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input type="search" id="engSearch" placeholder="표현·단어로 검색" aria-label="표현 검색" autocomplete="off">
+      </div>
+    </div>
+    <p class="count" id="engCounter"></p>
+
+    <div id="engList"></div>
+
+    <section class="card soft" style="margin-top:22px">
+      <div class="card-head"><div class="card-title">복습 방법</div><span class="card-note">1분 × 3</span></div>
+      <ul class="memos">
+        <li><span>대화 끝나면 <b>3문장만</b> 남깁니다. 많으면 며칠 못 가서 안 보게 돼요.</span></li>
+        <li><span>눈으로 읽지 않고 <b>소리 내어 3번</b> — 입 근육이 기억해야 다음 대화에서 퇴어나와요.</span></li>
+        <li><span>다음 대화에서 <b>강제 재활용</b> — 어제 표현을 쓰게 되는 질문을 던집니다.</span></li>
+      </ul>
+      <p class="card-note" style="margin-top:12px">공개 주소이므로 이름·연락처·사적 일정은 싣지 않습니다.</p>
+    </section>
   </section>
 
   <footer>
@@ -987,9 +1072,9 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     }).join("");
   }
 
-  document.querySelectorAll(".filter").forEach(function(btn){
+  document.querySelectorAll("#placeFilters .filter").forEach(function(btn){
     btn.addEventListener("click", function(){
-      document.querySelectorAll(".filter").forEach(function(b){ b.classList.remove("on"); });
+      document.querySelectorAll("#placeFilters .filter").forEach(function(b){ b.classList.remove("on"); });
       btn.classList.add("on");
       state.cat = btn.dataset.cat;
       renderPlaces();
@@ -1011,9 +1096,158 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     }).join("");
   }
 
+  /* ───────── english note ───────── */
+  const EN = [
+    {
+      date:"2026-11-28", dow:"토", topic:"딸기크레페 · 지브리 영화 · AI 교육",
+      items:[
+        {
+          id:"en-20261128-1", type:"문법·시제",
+          mine:"the taste was wonderful / And I add sugar-free sauce instead of honey and sugar",
+          better:"It tasted wonderful! And I added sugar-free sauce instead of honey and sugar.",
+          point:"이미 먹은 일이니 `add` → `added`. `The taste was wonderful`보다 `It tasted wonderful`이 훨씬 가볍고 자연스러워요."
+        },
+        {
+          id:"en-20261128-2", type:"문법·시제",
+          mine:"I was watched Japanese movies at the club room with elder 선배s",
+          better:"I used to watch Japanese movies in the club room with older students.",
+          point:"`was watched`는 ‘감시당했다’는 수동태가 돼요. 과거의 습관은 `used to + 동사원형`으로 씁니다."
+        },
+        {
+          id:"en-20261128-3", type:"표현·어휘",
+          mine:"the Whitch Kiki / 토토로 오브 네이버 / 동아리방 · 선배",
+          better:"Kiki's Delivery Service / My Neighbor Totoro / club room · older students (seniors)",
+          say:"Kiki's Delivery Service. My Neighbor Totoro. The club room. Older students. Seniors.",
+          point:"지브리 작품의 공식 영문명과 대학 생활 어휘를 함께 익혀 둡니다. `senior`는 ‘선배’, `club room`은 ‘동아리방’."
+        },
+        {
+          id:"en-20261128-4", type:"콩글리시",
+          mine:"At the time 1980s, there are no handphones",
+          better:"Back in the 1980s, there were no cell phones (smartphones).",
+          point:"`handphone`은 콩글리시. 영어권에서는 `cell phone`·`smartphone`을 씁니다. 과거 시제는 `there were`, 시점은 `Back in the ~s`."
+        },
+        {
+          id:"en-20261128-5", type:"문법·시제",
+          mine:"in the education",
+          better:"in education",
+          point:"학문·분야를 뜻하는 추상명사 앞에는 `the`를 붙이지 않아요. `the`를 붙이면 특정 교육기관·사업을 가리키는 말이 됩니다."
+        },
+        {
+          id:"en-20261128-6", type:"표현·어휘",
+          mine:"grow the teachers / grow students right",
+          better:"empower teachers to guide students in the right direction",
+          point:"사람을 키울 때는 `grow` 대신 `empower`·`train`·`guide`·`raise`를 씁니다. `grow`는 작물·사업·규모에 씁니다."
+        }
+      ]
+    }
+  ];
+
+  const ENKEY = "mandol.office.english.v1";
+  const TYPECLASS = {"문법·시제":"grammar", "표현·어휘":"vocab", "콩글리시":"kong"};
+  const CAN_SPEAK = (typeof window !== "undefined") && ("speechSynthesis" in window);
+  const SPEAKER = '<svg viewBox="0 0 24 24"><path d="M4 9.5h3L12 5v14l-5-4.5H4z"/><path d="M16 9a4 4 0 010 6"/></svg>';
+  const enState = {type:"all", q:""};
+  const ENBYID = {};
+  EN.forEach(function(g){ g.items.forEach(function(it){ ENBYID[it.id] = it; }); });
+
+  let enDone = {};
+  try { enDone = JSON.parse(localStorage.getItem(ENKEY) || "{}") || {}; } catch(e){ enDone = {}; }
+
+  function enSpeak(text){
+    if(!CAN_SPEAK || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    } catch(e){}
+  }
+
+  function enItemHTML(it){
+    const on = !!enDone[it.id];
+    return '<article class="eng-item' + (on ? " done" : "") + '">' +
+      '<div class="eng-top">' + chip(it.type, TYPECLASS[it.type] || "") +
+        (CAN_SPEAK ? '<button class="say" type="button" data-say="' + it.id + '">' + SPEAKER + '듣기</button>' : '') +
+      '</div>' +
+      '<div><span class="eng-lbl">내가 쓴 말</span><p class="eng-mine"><s>' + it.mine + '</s></p></div>' +
+      '<div><span class="eng-lbl">자연스러운 표현</span><p class="eng-better"><b>' + it.better + '</b></p></div>' +
+      '<p class="eng-point">' + it.point + '</p>' +
+      '<div class="eng-foot"><label class="eng-check">' +
+        '<input type="checkbox" data-eid="' + it.id + '"' + (on ? " checked" : "") + '>' +
+        '<span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>' +
+        '<span class="tx">3번 소리 내어 읽기</span>' +
+      '</label></div></article>';
+  }
+
+  function enProgress(){
+    const g = EN[0];
+    const total = g.items.length;
+    const n = g.items.filter(function(it){ return !!enDone[it.id]; }).length;
+    const pct = total ? Math.round(n / total * 100) : 0;
+    el("engCount").textContent = n + " / " + total + " 완료";
+    el("engBar").style.width = pct + "%";
+    el("engPct").textContent = pct + "%";
+    el("engHint").textContent = (total && n === total)
+      ? "오늘 몫은 끝났습니다. 내일 새 표현으로 다시 만나요."
+      : "카드의 ‘3번 소리 내어 읽기’를 체크하면 진행률이 올라갑니다. 체크는 이 브라우저에만 저장됩니다.";
+  }
+
+  function renderEnglish(){
+    const q = enState.q.trim().toLowerCase();
+    let shown = 0;
+    const html = EN.map(function(g){
+      const items = g.items.filter(function(it){
+        const inType = enState.type === "all" || TYPECLASS[it.type] === enState.type;
+        const hay = (it.mine + " " + it.better + " " + it.point + " " + it.type + " " + g.topic + " " + g.date).toLowerCase();
+        return inType && (!q || hay.indexOf(q) !== -1);
+      });
+      if(!items.length) return "";
+      shown += items.length;
+      const gDone = g.items.filter(function(it){ return !!enDone[it.id]; }).length;
+      return '<section class="eng-group">' +
+        '<div class="eng-group-head"><div>' +
+          '<div class="eng-date">' + g.date + ' (' + g.dow + ')</div>' +
+          '<h2 class="eng-topic">' + g.topic + '</h2>' +
+        '</div><span class="card-note">' + g.items.length + '개 표현 · 복습 ' + gDone + '/' + g.items.length + '</span></div>' +
+        '<div class="eng-items">' + items.map(enItemHTML).join("") + '</div></section>';
+    }).join("");
+    el("engList").innerHTML = html || '<div class="empty"><b>해당하는 표현이 없습니다</b>다른 유형이나 단어로 찾아보세요.</div>';
+    const total = EN.reduce(function(n, g){ return n + g.items.length; }, 0);
+    el("engCounter").textContent = (shown === total) ? (total + "개 표현 · 날짜별 누적") : (shown + "개 표시 / 전체 " + total + "개");
+    enProgress();
+  }
+
+  document.querySelectorAll("#engFilters .filter").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#engFilters .filter").forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      enState.type = btn.dataset.type;
+      renderEnglish();
+    });
+  });
+  el("engSearch").addEventListener("input", function(e){
+    enState.q = e.target.value;
+    renderEnglish();
+  });
+  el("engList").addEventListener("change", function(e){
+    const box = e.target.closest("input[data-eid]");
+    if(!box) return;
+    if(box.checked) enDone[box.dataset.eid] = true; else delete enDone[box.dataset.eid];
+    try { localStorage.setItem(ENKEY, JSON.stringify(enDone)); } catch(err){}
+    box.closest(".eng-item").classList.toggle("done", box.checked);
+    enProgress();
+  });
+  el("engList").addEventListener("click", function(e){
+    const btn = e.target.closest(".say");
+    if(!btn) return;
+    const it = ENBYID[btn.dataset.say];
+    if(it) enSpeak(it.say || it.better);
+  });
+
   /* ───────── tabs ───────── */
   const tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  const panels = {command:el("panel-command"), invest:el("panel-invest"), places:el("panel-places"), work:el("panel-work")};
+  const panels = {command:el("panel-command"), invest:el("panel-invest"), places:el("panel-places"), work:el("panel-work"), english:el("panel-english")};
 
   function activate(name, push){
     if(!panels[name]) name = "command";
@@ -1054,6 +1288,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
   renderStocks();
   renderPlaces();
   renderWork();
+  renderEnglish();
 
   const hash = (location.hash || "").replace("#", "");
   if(hash) activate(hash, false);
