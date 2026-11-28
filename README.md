@@ -5,7 +5,9 @@
 ## 구성
 - `index.html` — 앱 본체 (5탭: 지휘실 · 투자 · 보관함 · 업무 · 영어 노트)
 - `icon.png` — 아이폰 홈 화면 아이콘
-- 데이터는 `index.html` 안의 `TODAY`, `UPCOMING`, `BRIEF`, `DECISIONS`, `STOCKS`, `PLACES`, `WORK`, `EN` 배열에서 수정합니다.
+- 데이터는 `index.html` 안의 `TODAY`, `UPCOMING`, `BRIEF`, `DECISIONS`, `ACTIONS`, `MARKET`, `STOCKS`, `WATCH`, `PLACES`, `WORK`, `EN` 배열에서 수정합니다.
+- 투자 탭: `ACTIONS`(맨 위 신호등 3개) · `MARKET`(시장 타일, `chg`는 전일 대비 %) · `STOCKS`(보유 종목, `pl`=손익 상태 라벨) · `WATCH`(추매·신규 고민, 현재가 vs `tgt` 목표 타점).
+  `pl.label`은 ‘수익권 / 본전 부근 / 손실 -OO% / 큰 손실 -OO% / 수면 모드’처럼 상태와 대략적 %만 쓰고, 평단 금액·보유 수량은 절대 넣지 않습니다.
 - 결정 대기 체크 상태는 브라우저 `localStorage`(`mandol.office.decisions.v1`)에만 저장됩니다.
 - 테마: 기본은 라이트 모드. 헤더 우측 토글(다크/라이트)로 전환하고 선택은 `localStorage`(`mandol.office.theme`)에 저장됩니다. 미설정 시 라이트.
   색은 `:root`(라이트)와 `[data-theme="dark"]` 두 블록의 CSS 변수만 고치면 전체에 반영됩니다.
