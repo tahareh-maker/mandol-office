@@ -1293,7 +1293,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     if(k === "all") return true;
     if(k === "us") return s.mkt === "us";
     if(k === "kr") return s.mkt === "kr";
-    if(k === "loss") return s.pl.cls === "loss" || s.pl.cls === "deep";
+    if(k === "loss") return !!(s.pl && (s.pl.cls === "loss" || s.pl.cls === "deep"));
     if(k === "y2027") return !!s.y2027;
     return true;
   }
