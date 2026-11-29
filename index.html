@@ -941,7 +941,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       </section>
 
       <section class="card">
-        <div class="card-head"><div class="card-title">운용 원칙</div><span class="card-note">11.28 기준</span></div>
+        <div class="card-head"><div class="card-title">운용 원칙</div><span class="card-note">11.29 기준</span></div>
         <ul class="memos">
           <li><span><b>마이너스 손절 금지</b> — 전 종목 수면 모드, 펀더멘털만 감시.</span></li>
           <li><span><b>QLD 물타기 금지</b> — 2배 레버리지의 음의 복리 방지.</span></li>
@@ -1161,7 +1161,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     {sym:"GOOGL", name:"알파벳 A", mkt:"us", px:"$274.96", chg:0.68, plPct:-1.09,
       z:-0.97, maTxt:"$282.61", sdTxt:"$7.88", n:20,
       tag:"조건부 대기", tone:"watch", basis:"추매 타점 $268~271 대기"},
-    {sym:"QLD", name:"QLD · 나스닥 2배", mkt:"us", px:"$71.75", chg:5.28, plPct:-24.43,
+    {sym:"QLD", name:"QLD · 나스닥 2배", short:"QLD", mkt:"us", px:"$71.75", chg:5.28, plPct:-24.43,
       z:-0.73, maTxt:"$75.62", sdTxt:"$5.33", n:20, noAvg:true, whyNoAvg:"레버리지 2배 물타기",
       tag:"물타기 금지", tone:"wait", basis:"음의 복리 · 추가 매수 금지"},
     {sym:"SNDK", name:"샌디스크", mkt:"us", px:"$85.36", chg:16.12, plPct:-67.64,
@@ -1452,29 +1452,29 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
   function verdictOf(s){
     const p = s.plPct, z = s.z, st = sigState(z).label;
     if(p === null || p === undefined){
-      let why = "평단 미입력 — σ " + fmtZ(z) + "(" + st + "), 수면 모드로 관찰만.";
+      let why = "평단 미입력 — " + fmtZ(z) + "(" + st + "), 수면 모드로 관찰만.";
       if(z <= -1.5) why = "평단 미입력 — σ 과매도권이나 새 매수는 보류, 관찰만.";
       if(z >= 1.5) why = "평단 미입력 — σ 과열권, 추격 금지.";
       return {cls:"v-hold", badge:"수면 모드", cat:"hold", why:why};
     }
     if(p > 0){
       if(z >= 1.5) return {cls:"v-sell", badge:"일부 익절", cat:"sell",
-        why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " 과열 — <b>일부 익절·연말 절세</b> 검토."};
+        why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + " 과열 — <b>일부 익절·연말 절세</b> 검토."};
       return {cls:"v-hold", badge:"홀딩 유지", cat:"hold",
-        why:"평단 " + fmtPct(p) + " 수익권 & σ " + fmtZ(z) + "(" + st + ") — 추격 매수 없이 보유."};
+        why:"평단 " + fmtPct(p) + " 수익권 & " + fmtZ(z) + "(" + st + ") — 추격 매수 없이 보유."};
     }
-    if(s.noAvg) return {cls:"v-warn", badge:"물타기 금지", cat:"hold",
-      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " — " + (s.whyNoAvg || "물타기") + "는 금지, 관망만."};
-    if(s.tax) return {cls:"v-warn", badge:"세금 상계", cat:"hold",
-      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " — <b>12/31 전 손실 상계</b> 카드, 추가 매수 금지."};
+    if(s.noAvg) return {cls:"v-warn", badge:"관망 유지", cat:"hold",
+      why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + " — " + (s.whyNoAvg || "물타기") + "는 금지, 관망만."};
+    if(s.tax) return {cls:"v-warn", badge:"매수 금지", cat:"hold",
+      why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + " — <b>12/31 전 손실 상계</b> 카드, 추가 매수 금지."};
     if(z <= -1.0) return {cls:"v-buy", badge:"추매 검토", cat:"buy",
-      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " (−1σ 이탈) — <b>지정가 추매</b>, 체결되면 1주부터."};
+      why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + " (−1σ 이탈) — <b>지정가 추매</b>, 체결되면 1주부터."};
     if(z < -0.8) return {cls:"v-hold", badge:"임계 근접", cat:"hold",
-      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " — −1σ까지 " + Math.abs(z + 1).toFixed(2) + "σ. 지정가 걸고 대기."};
+      why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + " — −1σ까지 " + Math.abs(z + 1).toFixed(2) + "σ. 지정가 걸고 대기."};
     if(z >= 1.5) return {cls:"v-hold", badge:"홀딩 · 상단", cat:"hold",
-      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " — 반등 상단, 추격 금지."};
+      why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + " — 반등 상단, 추격 금지."};
     return {cls:"v-hold", badge:"수면 모드", cat:"hold",
-      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + "(" + st + ") — 홀딩, 추격 금지."};
+      why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + "(" + st + ") — 홀딩, 추격 금지."};
   }
 
   function avgGauge(s){
@@ -1525,7 +1525,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     const cat = {sell:[], buy:[], hold:[]};
     STOCKS.forEach(function(s){
       const v = verdictOf(s);
-      (cat[v.cat] || cat.hold).push(s.name);
+      (cat[v.cat] || cat.hold).push(s.short || s.name);
     });
     const near = STOCKS.filter(function(s){ return s.plPct !== null && s.plPct < 0 && s.z > -1.0 && s.z < -0.8; });
     const dist = {cold:0, cool:0, mid:0, warm:0, hot:0};
