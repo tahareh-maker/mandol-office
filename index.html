@@ -592,7 +592,7 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 .rrow .tag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;white-space:nowrap;flex:none;margin-top:1px}
 .rrow .body{min-width:0}
 .rrow .cond{font-size:10px;color:var(--muted);letter-spacing:-.005em;font-variant-numeric:tabular-nums}
-.rrow .act{font-size:11.5px;font-weight:700;color:var(--text);letter-spacing:-.015em;line-height:1.4}
+.rrow .ract{font-size:11.5px;font-weight:700;color:var(--text);letter-spacing:-.015em;line-height:1.4}
 .rrow .now{font-size:10.5px;color:var(--text-2);line-height:1.45;margin-top:1px}
 .rrow .now b{color:var(--gold-soft);font-weight:700}
 .rrow.sell{border-left:3px solid var(--gold)}
@@ -967,7 +967,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       <h3>단기 반등은 나왔지만 추세 전환은 미확정 — 현금 사수 + 눌림목 선별</h3>
       <p class="rflow">
         11월 말장은 반도체·AI <b>저가 매수세로 단기 반등</b>했지만, 코스피는 20일선 <b>5,154</b> 아래(<b>−4.6%</b>)에 머물고 <b>12월 금리 이벤트</b>가 남아 아직 추세 전환이 아닙니다.
-        지수·급등 종목 추격보다 <em>현금 사수 + 눌림목 선별</em> — 신규는 1주 정찰별부터.
+        지수·급등 종목 추격보다 <em>현금 사수 + 눌림목 선별</em> — 신규는 1주 정찰병부터.
       </p>
       <div class="rstem">
         <span class="dn">코스피 20일선 −4.6%</span>
@@ -989,8 +989,8 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
           <p>기대감 테마주 대신 <b>현금흐름이 찍히는 대형주만</b>. 셀트리온은 RSI 63·<b>+1.53σ 과열</b>(20만 대기), 삼바는 <b>−0.88σ 하단</b>(115~125만)으로 온도가 다릅니다.</p>
         </div>
         <div class="rsec">
-          <div class="rsec-top"><span class="rsec-no">4</span><span class="rsec-n">실물 안전자산(금) · 현금</span><span class="rsec-tag cash">핵지</span></div>
-          <p>변동성 핵지용 <b>KRX 금현물 157,350원/g</b>(국제 금은 20일선 −5.5%). 공제회 상환용 <b>현금 400만 원</b>은 어떤 매수에도 쓰지 않습니다.</p>
+          <div class="rsec-top"><span class="rsec-no">4</span><span class="rsec-n">실물 안전자산(금) · 현금</span><span class="rsec-tag cash">헤지</span></div>
+          <p>변동성 헤지용 <b>KRX 금현물 157,350원/g</b>(국제 금은 20일선 −5.5%). 공제회 상환용 <b>현금 400만 원</b>은 어떤 매수에도 쓰지 않습니다.</p>
         </div>
       </div>
       <p class="tip" style="margin-top:11px;font-size:10.5px">
@@ -1278,7 +1278,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       tag:"홀딩 유지", tone:"hold", basis:"12/02 자사주 소각 · 본전 기준"},
     {sym:"BTC", name:"비트코인", mkt:"coin", px:"8,065만", chg:-0.18, plPct:-57,
       z:-0.98, dev:-7.06, rsi:22.1, fng:11, maTxt:"8,677만", sdTxt:"622만", n:20, noAvg:true, whyNoAvg:"코인 물타기",
-      read:"20일선 −7%·RSI 22 극단 과다·공포탐욕 11로 하단(−0.98σ). 반등 신호 전엔 물타기 금지, −57% 손실은 관망.",
+      read:"20일선 −7%·RSI 22 극단 과매도·공포탐욕 11로 하단(−0.98σ). 반등 신호 전엔 물타기 금지, −57% 손실은 관망.",
       tag:"관망", tone:"wait", basis:"공포탐욕 11 · 물타기 금지"}
   ];
 
@@ -1608,8 +1608,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     const head = '<div class="g-head"><span class="g-lab">평단 대비</span>';
     if(s.plPct === null || s.plPct === undefined){
       return '<div class="gauge">' + head + '<span class="g-val flat">평단 미입력</span></div>' +
-        '<div class="g-track na"><span>평단 미입력 · 수면 모드</span></div>' +
-        '<div class="g-ticks"><span class="z" style="left:70%">본전 0%</span></div></div>';
+        '<div class="g-track na" style="margin-bottom:12px"><span>평단 미입력 — 수면 모드</span></div></div>';
     }
     const p = s.plPct, tone = plTone(p), pos = posPct(p, P_SCALE), zero = posPct(0, P_SCALE);
     const a = Math.min(pos, zero), b = Math.max(pos, zero);
@@ -1667,15 +1666,15 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       '<div class="rule-rows">' +
         '<div class="rrow sell"><span class="tag">익절</span><div class="body">' +
           '<div class="cond">평단 위(+) &amp; +1.5σ 이상</div>' +
-          '<div class="act">일부 익절 · 연말 절세 검토</div>' +
+          '<div class="ract">일부 익절 · 연말 절세 검토</div>' +
           '<div class="now">지금 <b>' + nowSell + '</b></div></div></div>' +
         '<div class="rrow buy"><span class="tag">추매</span><div class="body">' +
           '<div class="cond">평단 아래(−) &amp; −1.0σ 이하 · QLD·BTC(물타기 금지)·SNDK(상계) 제외</div>' +
-          '<div class="act">지정가 추매 대기 · 체결 시 1주부터</div>' +
+          '<div class="ract">지정가 추매 대기 · 체결 시 1주부터</div>' +
           '<div class="now">지금 <b>' + nowBuy + '</b></div></div></div>' +
         '<div class="rrow hold"><span class="tag">홀딩</span><div class="body">' +
           '<div class="cond">그 밖의 전 구간 · 레버리지·코인·상계 대상은 원칙 우선</div>' +
-          '<div class="act">수면 모드 · 추격 금지</div>' +
+          '<div class="ract">수면 모드 · 추격 금지</div>' +
           '<div class="now">지금 <b>' + nowHold + '</b></div></div></div>' +
       '</div>' +
       '<div class="sig-dist"><span class="d">σ 과매도 <b>' + dist.cold + '</b></span>' +
