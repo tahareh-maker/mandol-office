@@ -61,6 +61,16 @@
   --on-gold:#ffffff;
   --scan:rgba(24,24,27,.05);
   --scan-op:.55;
+  --pl-up:#15803d;
+  --pl-flat:#71717a;
+  --pl-warn:#b45309;
+  --pl-bad:#b91c1c;
+  --track:#e7e6df;
+  --band-a:rgba(21,128,61,.30);
+  --band-b:rgba(21,128,61,.12);
+  --band-c:rgba(24,24,27,.05);
+  --band-d:rgba(185,28,28,.11);
+  --band-e:rgba(185,28,28,.28);
   --glow-a:rgba(154,119,50,.11);
   --glow-b:rgba(21,128,61,.06);
   --glow-c:rgba(91,75,196,.05);
@@ -109,6 +119,16 @@
   --on-gold:#14171E;
   --scan:rgba(255,255,255,.022);
   --scan-op:.35;
+  --pl-up:#6FBF9B;
+  --pl-flat:#9aa0aa;
+  --pl-warn:#e0a24a;
+  --pl-bad:#ef8b8b;
+  --track:rgba(255,255,255,.08);
+  --band-a:rgba(111,191,155,.34);
+  --band-b:rgba(111,191,155,.14);
+  --band-c:rgba(255,255,255,.05);
+  --band-d:rgba(239,139,139,.13);
+  --band-e:rgba(239,139,139,.30);
   --glow-a:rgba(200,169,106,.13);
   --glow-b:rgba(111,191,155,.07);
   --glow-c:rgba(169,163,217,.055);
@@ -452,6 +472,102 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 .b-wait{color:var(--rose);border-color:rgba(215,160,166,.3);background:rgba(215,160,166,.07)}
 .b-cash{color:var(--text-2);border-color:var(--line);background:var(--fill)}
 
+/* ── 행동 판단 배지 + 근거 ──────────────── */
+.verdict{
+  display:flex;align-items:flex-start;gap:7px;padding:6px 9px 7px;border-radius:9px;
+  border:1px solid var(--line-soft);border-left:3px solid var(--line-strong);
+  background:var(--fill-2);
+}
+.verdict .vb{
+  font-size:9.5px;font-weight:800;letter-spacing:-.01em;padding:2px 6px;border-radius:5px;
+  white-space:nowrap;flex:none;background:var(--fill);color:var(--text-2);line-height:1.5;
+}
+.verdict .vt{font-size:10.5px;line-height:1.45;color:var(--text-2);letter-spacing:-.01em;min-width:0}
+.verdict .vt b{color:var(--text);font-weight:700}
+.v-sell{border-left-color:var(--gold);background:rgba(200,169,106,.08)}
+.v-sell .vb{color:var(--gold-soft);background:rgba(200,169,106,.16)}
+.v-buy{border-left-color:var(--emerald);background:rgba(21,128,61,.06)}
+.v-buy .vb{color:var(--emerald);background:rgba(21,128,61,.13)}
+.v-warn{border-left-color:var(--amber);background:rgba(180,83,9,.055)}
+.v-warn .vb{color:var(--amber);background:rgba(180,83,9,.12)}
+.v-hold{border-left-color:var(--line-strong)}
+
+/* ── 미니 게이지 (평단 · 시그마) ─────────── */
+.gauge{margin-top:2px}
+.g-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.g-lab{font-size:9px;font-weight:700;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;flex:none}
+.g-val{font-size:11px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}
+.g-val.up{color:var(--pl-up)}
+.g-val.flat{color:var(--pl-flat)}
+.g-val.warn{color:var(--pl-warn)}
+.g-val.bad{color:var(--pl-bad)}
+.g-val.cold{color:var(--emerald)}
+.g-val.cool{color:var(--text-2)}
+.g-val.mid{color:var(--text)}
+.g-val.warm{color:var(--amber)}
+.g-val.hot{color:var(--pl-bad)}
+.g-track{
+  position:relative;height:7px;border-radius:999px;margin-top:5px;
+  background:var(--track);
+}
+.g-track.na{
+  background:repeating-linear-gradient(90deg,var(--track) 0 5px,transparent 5px 10px);
+  box-shadow:inset 0 0 0 1px var(--line);
+  display:flex;align-items:center;justify-content:center;
+}
+.g-track.na span{font-size:8.5px;font-weight:700;letter-spacing:.02em;color:var(--muted);transform:translateY(-.5px)}
+.g-fill{position:absolute;top:0;bottom:0;border-radius:999px}
+.g-zero{position:absolute;top:-1px;bottom:-1px;width:1.5px;margin-left:-.75px;background:var(--line-strong);z-index:2}
+.g-mid{position:absolute;top:0;bottom:0;width:1px;margin-left:-.5px;background:var(--line-strong);opacity:.85;z-index:1}
+.g-band{position:absolute;top:0;bottom:0}
+.g-mark{
+  position:absolute;top:50%;width:9px;height:9px;border-radius:50%;z-index:3;
+  transform:translate(-50%,-50%);background:var(--gold-soft);
+  box-shadow:0 0 0 2px var(--raise),0 0 0 3px rgba(140,109,47,.22);
+}
+.g-ticks{position:relative;height:12px;margin-top:3px;font-size:8.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:0}
+.g-ticks span{position:absolute;top:0;white-space:nowrap;transform:translateX(-50%)}
+.g-ticks .l{left:0;transform:none}
+.g-ticks .r{right:0;left:auto;transform:none}
+.g-ticks .z{color:var(--gold-soft);font-weight:700}
+
+/* ── 행동 기준 요약 (3줄) ───────────────── */
+.rules{
+  margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;
+  background:linear-gradient(170deg,var(--soft-a),var(--soft-b));
+}
+.rules-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rules-head .t{font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.rules-head .n{font-size:10px;color:var(--muted);letter-spacing:.01em}
+.rule-rows{display:grid;gap:7px;margin-top:10px}
+.rrow{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;padding:7px 9px;border-radius:9px;border:1px solid var(--line-soft);background:var(--fill-2)}
+.rrow .tag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;white-space:nowrap;flex:none;margin-top:1px}
+.rrow .body{min-width:0}
+.rrow .cond{font-size:10px;color:var(--muted);letter-spacing:-.005em;font-variant-numeric:tabular-nums}
+.rrow .act{font-size:11.5px;font-weight:700;color:var(--text);letter-spacing:-.015em;line-height:1.4}
+.rrow .now{font-size:10.5px;color:var(--text-2);line-height:1.45;margin-top:1px}
+.rrow .now b{color:var(--gold-soft);font-weight:700}
+.rrow.sell{border-left:3px solid var(--gold)}
+.rrow.sell .tag{color:var(--gold-soft);background:rgba(200,169,106,.16)}
+.rrow.buy{border-left:3px solid var(--emerald)}
+.rrow.buy .tag{color:var(--emerald);background:rgba(21,128,61,.13)}
+.rrow.hold{border-left:3px solid var(--line-strong)}
+.rrow.hold .tag{color:var(--text-2);background:var(--fill)}
+.sig-dist{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.sig-dist .d{font-size:9.5px;font-weight:600;color:var(--muted);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--fill-2);font-variant-numeric:tabular-nums}
+.sig-dist .d b{color:var(--text);font-weight:800}
+
+/* ── 관심 종목 σ 미니바 ─────────────────── */
+.wsig{display:flex;flex-direction:column;gap:0;padding-top:7px;border-top:1px solid var(--line-soft)}
+.wsig .wst{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:9px;font-weight:700;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+.wsig .wsv{font-size:10.5px;font-weight:800;color:var(--text);letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-transform:none}
+.wsig .g-track{height:5px;margin-top:4px}
+.wsig .g-mark{width:8px;height:8px}
+.wdo{font-size:10.5px;font-weight:700;letter-spacing:-.01em;line-height:1.4}
+.wdo.buy{color:var(--emerald)}
+.wdo.wait{color:var(--text-2)}
+.wdo.hot{color:var(--pl-bad)}
+
 /* ── 추매 · 신규 고민 ───────────────────── */
 .watch{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(238px,1fr))}
 .wcard{
@@ -671,7 +787,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       </div>
     </div>
     <div class="head-right">
-      <div class="date-chip"><span class="dot-live"></span><b>11.28</b> 토<span class="chip-x"> · 스냅샷</span></div>
+      <div class="date-chip"><span class="dot-live"></span><b>11.29</b> 일<span class="chip-x"> · 스냅샷</span></div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="다크 모드로 전환" title="다크 모드로 전환">
         <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 019.4 3.6a8.6 8.6 0 1011 11z"/></svg>
         <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
@@ -775,22 +891,24 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
   <section class="panel" id="panel-invest" role="tabpanel" aria-labelledby="tab-invest">
     <p class="eyebrow">Portfolio · Market</p>
     <h1>투자 현황판</h1>
-    <p class="lede">공개 시장 시세와 기준선만 담았습니다. 수량·평단·계좌 정보는 이 페이지에 두지 않습니다.</p>
+    <p class="lede">공개 시장 시세만 담았습니다. 수량·평단 금액·계좌 정보는 두지 않고, 내 평단은 %로·주가는 20일 σ로 위치를 재서 살지·기다릴지·줄일지 판단합니다.</p>
 
     <div class="sec-head" style="margin-top:26px">
-      <div><h2>지금 할 일 · 신호등</h2><p class="sec-sub">11.28 토 13:50 확인 · 국장·미장 11.27 종가</p></div>
+      <div><h2>지금 할 일 · 신호등</h2><p class="sec-sub">11.29 일 11:42 확인 · 국장·미장 11.27 종가</p></div>
       <span class="num">01 / 04</span>
     </div>
     <div class="acts" id="actionStrip"></div>
 
+    <div class="rules" id="ruleCard"></div>
+
     <div class="sec-head">
-      <div><h2>시장 체크포인트</h2><p class="sec-sub">11.27 국장·미장 종가 · BTC 11.28 13:49</p></div>
+      <div><h2>시장 체크포인트</h2><p class="sec-sub">11.27 국장·미장 종가 · BTC 11.29 11:41</p></div>
       <span class="num">02 / 04</span>
     </div>
     <div class="tiles" id="marketTiles"></div>
 
     <div class="sec-head">
-      <div><h2>보유 종목</h2><p class="sec-sub">전일 등락률 · 포지션 상태 · 한 줄 기준</p></div>
+      <div><h2>보유 종목</h2><p class="sec-sub">평단 대비 % · 20일 σ 위치 · 행동 판단</p></div>
       <span class="num">03 / 04</span>
     </div>
     <div class="chips stock-filters" id="stockFilters" role="group" aria-label="종목 필터">
@@ -834,7 +952,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       </section>
     </div>
 
-    <p class="card-note" style="margin-top:16px">※ 공개 시장 가격 스냅샷이며 투자 권유가 아닙니다. 국장·미장은 2026-11-27 종가, BTC는 11-28 13:49 시세입니다.</p>
+    <p class="card-note" style="margin-top:16px">※ 공개 시장 가격 스냅샷이며 투자 권유가 아닙니다. 국장·미장은 2026-11-27 종가, BTC는 11-29 11:41 시세입니다. 평단은 금액 없이 %만, σ는 최근 20거래일 종가의 모표준편차로 계산했습니다.</p>
   </section>
 
   <!-- ══════════ 03 보관함 ══════════ -->
@@ -971,7 +1089,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
 
   <footer>
     <span class="fmono">MANDOL OFFICE</span>
-    <span>2026.11.28 스냅샷 · 공개 정보 기준 · v1.1</span>
+    <span>2026.11.29 스냅샷 · 공개 정보 기준 · v1.2</span>
   </footer>
 </main>
 
@@ -1004,7 +1122,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
   const BRIEF = [
     {k:"실버피크", v:"간밤 미장 반도체·메모리 <b>급반등</b> — SOXX <b>134.07 (+4.76%)</b>·QQQ <b>650.99 (+2.69%)</b>가 기준선(131·633)을 넘었습니다. 단축장 급등이라 <em>추격 없이 눌림 확인</em>."},
     {k:"국장", v:"코스피 <b>4,915.68 (+4.34%)</b>·코스닥 <b>708.99 (+8.13%)</b>. 삼성전자 <b>179,100</b>원(+4.55%)·하이닉스 <b>1,110,000</b>원(+5.41%). 외국인 1.1조 순매수."},
-    {k:"코인", v:"BTC <b>8,146만 원</b> 보합, 공포탐욕지수 <b>10</b>(극단적 공포). 물타기 없이 관망."}
+    {k:"코인", v:"BTC <b>7,898만 원</b>(−1.1%), 공포탐욕지수 <b>10</b>(11.28, 극단적 공포). 물타기 없이 관망."}
   ];
 
   const DECISIONS = [
@@ -1028,31 +1146,50 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     {k:"KOSDAQ", v:"708.99", chg:8.13, s:"11.27 종가 · 매수 사이드카"},
     {k:"NASDAQ", v:"24,129.50", chg:2.31, s:"11.27 단축장 마감"},
     {k:"SOX 반도체", v:"9,186.71", chg:4.69, s:"샌디스크 +16% · 메모리 반등", hot:true},
-    {k:"BTC", v:"8,146만", chg:0.27, s:"업비트 11.28 13:49 · 공포탐욕 10"}
+    {k:"BTC", v:"7,898만", chg:-1.07, s:"업비트 11.29 11:41 · 공포탐욕 10(11.28)"}
   ];
 
-  /* 보유 종목 — 수량·평단 금액은 쓰지 않고 상태와 기준선만 */
+  /* 보유 종목 — 수량·평단 금액은 넣지 않는다. 평단은 %, σ는 최근 20거래일 종가로 계산
+     z = (현재가 − 20일 단순평균) / 20일 모표준편차 */
   const STOCKS = [
-    {sym:"TSLA", name:"테슬라", mkt:"us", px:"$400.00", chg:5.22, tag:"홀딩 유지", tone:"hold", pl:{cls:"gain", label:"수익권"}, basis:"기준선 $400 · 추격 없이 절세 검토"},
-    {sym:"NVDA", name:"엔비디아", mkt:"us", px:"$150.49", chg:0.80, tag:"홀딩 유지", tone:"hold", pl:{cls:"loss", label:"약손실 -8%"}, basis:"$163 회복 시 본전 · 추격 없음"},
-    {sym:"GOOGL", name:"알파벳 A", mkt:"us", px:"$274.96", chg:0.68, tag:"조건부 대기", tone:"watch", pl:{cls:"flat", label:"본전 부근"}, basis:"추매 타점 $268~271 대기"},
-    {sym:"QLD", name:"QLD · 나스닥 2배", mkt:"us", px:"$71.75", chg:5.28, tag:"물타기 금지", tone:"wait", pl:{cls:"loss", label:"손실 -24%"}, basis:"레버리지 음의 복리 · 추가 매수 금지"},
-    {sym:"SNDK", name:"샌디스크", mkt:"us", px:"$85.36", chg:15.96, tag:"세금 상계", tone:"watch", pl:{cls:"deep", label:"큰 손실 -68%"}, basis:"연말 손실 상계 · 12/31 전 가계산"},
-    {sym:"000660", name:"SK하이닉스", mkt:"kr", px:"1,110,000", chg:5.41, tag:"홀딩 유지", tone:"hold", pl:{cls:"sleep", label:"수면 모드"}, basis:"배당락 통과 · HBM 홀딩 유지"},
-    {sym:"005930", name:"삼성전자", mkt:"kr", px:"179,100", chg:4.55, tag:"홀딩 유지", tone:"hold", pl:{cls:"sleep", label:"수면 모드"}, basis:"3분기 배당 4,601원 지급 · 추매 자제"},
-    {sym:"009150", name:"삼성전기", mkt:"kr", px:"821,000", chg:4.72, tag:"홀딩 유지", tone:"hold", pl:{cls:"sleep", label:"수면 모드"}, basis:"12/02 자사주 소각 · 본전 기준"},
-    {sym:"BTC", name:"비트코인", mkt:"coin", px:"8,146만", chg:0.27, tag:"관망", tone:"wait", pl:{cls:"deep", label:"큰 손실 -57%"}, basis:"공포탐욕 10 · 물타기 금지"}
+    {sym:"TSLA", name:"테슬라", mkt:"us", px:"$400.00", chg:5.22, plPct:null,
+      z:1.11, maTxt:"$381.98", sdTxt:"$16.18", n:20,
+      tag:"홀딩 유지", tone:"hold", basis:"기준선 $400 · 추격 없이 절세 검토"},
+    {sym:"NVDA", name:"엔비디아", mkt:"us", px:"$150.49", chg:0.80, plPct:-7.83,
+      z:-0.87, maTxt:"$169.32", sdTxt:"$21.69", n:20,
+      tag:"홀딩 유지", tone:"hold", basis:"$163 회복 시 본전 · 추격 없음"},
+    {sym:"GOOGL", name:"알파벳 A", mkt:"us", px:"$274.96", chg:0.68, plPct:-1.09,
+      z:-0.97, maTxt:"$282.61", sdTxt:"$7.88", n:20,
+      tag:"조건부 대기", tone:"watch", basis:"추매 타점 $268~271 대기"},
+    {sym:"QLD", name:"QLD · 나스닥 2배", mkt:"us", px:"$71.75", chg:5.28, plPct:-24.43,
+      z:-0.73, maTxt:"$75.62", sdTxt:"$5.33", n:20, noAvg:true, whyNoAvg:"레버리지 2배 물타기",
+      tag:"물타기 금지", tone:"wait", basis:"음의 복리 · 추가 매수 금지"},
+    {sym:"SNDK", name:"샌디스크", mkt:"us", px:"$85.36", chg:16.12, plPct:-67.64,
+      z:-1.02, maTxt:"$105.90", sdTxt:"$20.11", n:20, tax:true,
+      tag:"세금 상계", tone:"watch", basis:"연말 손실 상계 · 12/31 전 가계산"},
+    {sym:"000660", name:"SK하이닉스", mkt:"kr", px:"1,110,000", chg:5.41, plPct:null,
+      z:-0.71, maTxt:"119만", sdTxt:"11.7만", n:20,
+      tag:"홀딩 유지", tone:"hold", basis:"배당락 통과 · HBM 홀딩 유지"},
+    {sym:"005930", name:"삼성전자", mkt:"kr", px:"179,100", chg:4.55, plPct:null,
+      z:-1.08, maTxt:"19.6만", sdTxt:"1.5만", n:20,
+      tag:"홀딩 유지", tone:"hold", basis:"3분기 배당 4,601원 지급 · 추매 자제"},
+    {sym:"009150", name:"삼성전기", mkt:"kr", px:"821,000", chg:4.72, plPct:null,
+      z:-0.50, maTxt:"88.1만", sdTxt:"12.1만", n:20,
+      tag:"홀딩 유지", tone:"hold", basis:"12/02 자사주 소각 · 본전 기준"},
+    {sym:"BTC", name:"비트코인", mkt:"coin", px:"7,898만", chg:-1.07, plPct:-57,
+      z:-1.04, maTxt:"8,619만", sdTxt:"692만", n:20, noAvg:true, whyNoAvg:"코인 물타기",
+      tag:"관망", tone:"wait", basis:"공포탐욕 10 · 물타기 금지"}
   ];
 
-  /* 추매·신규 진입 고민 — 현재가 vs 목표 타점 */
+  /* 추매·신규 진입 고민 — 현재가 vs 목표 타점 + 20일 σ */
   const WATCH = [
-    {sym:"GOOGL", name:"알파벳 A", mkt:"us", tag:"추매 고민", px:"$274.96", chg:0.68, tgt:"$268 ~ $271", gap:"+1.5% 위", gcls:"up", note:"보유 중 · 지정가 대기"},
-    {sym:"ANT", name:"앤트로픽", mkt:"us", tag:"신규 정찰", px:"$91.88", chg:10.98, tgt:"$84 ~ $88", gap:"+4.4% 위", gcls:"up", note:"공모 $83 · 급등 직후 눌림 대기"},
-    {sym:"SPCX", name:"스페이스X", mkt:"us", lab:"타점", tag:"신규 정찰", px:"$133.59", chg:4.83, tgt:"12/08 락업 해제", gap:"공모 -1.0%", gcls:"near", note:"공모가 $135 · 해제 후 1주"},
-    {sym:"068270", name:"셀트리온", mkt:"kr", y2027:true, tag:"2027 1순위", px:"221,000", chg:2.55, tgt:"20만 이하", gap:"+10.5% 위", gcls:"up", note:"바이오 대형주만 소액"},
-    {sym:"006400", name:"삼성SDI", mkt:"kr", y2027:true, tag:"2027 ESS", px:"452,500", chg:8.25, tgt:"42만 이하", gap:"+7.7% 위", gcls:"up", note:"북미 ESS · 중국산 배제"},
-    {sym:"373220", name:"LG에너지솔루션", mkt:"kr", y2027:true, tag:"2027 ESS", px:"316,500", chg:4.80, tgt:"30만 이하", gap:"+5.5% 위", gcls:"up", note:"조건 충족 전 관찰"},
-    {sym:"207940", name:"삼성바이오로직스", mkt:"kr", y2027:true, tag:"2027 바이오", px:"1,351,000", chg:1.05, tgt:"115~125만 이하", gap:"+8.1% 위", gcls:"up", note:"CDMO · 대형주만 소액"}
+    {sym:"GOOGL", name:"알파벳 A", mkt:"us", tag:"추매 고민", px:"$274.96", chg:0.68, tgt:"$268 ~ $271", gap:"+1.5% 위", gcls:"up", z:-0.97, n:20, note:"보유 중 · 지정가 대기"},
+    {sym:"ANT", name:"앤트로픽", mkt:"us", tag:"신규 정찰", px:"$91.88", chg:10.98, tgt:"$84 ~ $88", gap:"+4.4% 위", gcls:"up", z:0.67, n:6, note:"공모 $83 · 급등 직후 눌림 대기"},
+    {sym:"SPCX", name:"스페이스X", mkt:"us", lab:"타점", tag:"신규 정찰", px:"$133.59", chg:4.83, tgt:"12/08 락업 해제", gap:"공모 -1.0%", gcls:"near", z:-0.41, n:20, note:"공모가 $135 · 해제 후 1주"},
+    {sym:"068270", name:"셀트리온", mkt:"kr", y2027:true, tag:"2027 1순위", px:"221,000", chg:2.55, tgt:"20만 이하", gap:"+10.5% 위", gcls:"up", z:1.53, n:20, note:"바이오 대형주만 소액"},
+    {sym:"006400", name:"삼성SDI", mkt:"kr", y2027:true, tag:"2027 ESS", px:"452,500", chg:8.25, tgt:"42만 이하", gap:"+7.7% 위", gcls:"up", z:-0.13, n:20, note:"북미 ESS · 중국산 배제"},
+    {sym:"373220", name:"LG에너지솔루션", mkt:"kr", y2027:true, tag:"2027 ESS", px:"316,500", chg:4.80, tgt:"30만 이하", gap:"+5.5% 위", gcls:"up", z:-0.28, n:20, note:"조건 충족 전 관찰"},
+    {sym:"207940", name:"삼성바이오로직스", mkt:"kr", y2027:true, tag:"2027 바이오", px:"1,351,000", chg:1.05, tgt:"115~125만 이하", gap:"+8.1% 위", gcls:"up", z:-0.88, n:20, note:"CDMO · 대형주만 소액"}
   ];
 
   const PLACES = [
@@ -1288,12 +1425,145 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
 
   const stockState = {key:"all"};
 
+  /* ── 평단 % · 20일 σ 판단 엔진 ─────────────────────────
+     입력: plPct(평단 대비 %) , z(20일 σ 배수). 금액·수량은 쓰지 않는다. */
+  const P_SCALE = {min:-70, max:30};
+  const Z_SCALE = {min:-2, max:2};
+
+  function fmtPct(p){ return (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(p).toFixed(1) + "%"; }
+  function fmtZ(z){ return (z > 0 ? "+" : z < 0 ? "−" : "±") + Math.abs(z).toFixed(2) + "σ"; }
+  function posPct(v, sc){ return Math.max(0, Math.min(100, (v - sc.min) / (sc.max - sc.min) * 100)); }
+  function plTone(p){
+    if(p >= 2) return "up";
+    if(p > -2) return "flat";
+    if(p > -20) return "warn";
+    return "bad";
+  }
+  function sigState(z){
+    if(z <= -1.5) return {k:"cold", label:"과매도"};
+    if(z <= -0.5) return {k:"cool", label:"하단"};
+    if(z < 0.5) return {k:"mid", label:"평균 부근"};
+    if(z < 1.5) return {k:"warm", label:"상단"};
+    return {k:"hot", label:"과열"};
+  }
+  function sigTone(z){ return sigState(z).k; }
+
+  /* 행동 판단 = 평단 위치 × σ 구간 + 종목별 원칙 */
+  function verdictOf(s){
+    const p = s.plPct, z = s.z, st = sigState(z).label;
+    if(p === null || p === undefined){
+      let why = "평단 미입력 — σ " + fmtZ(z) + "(" + st + "), 수면 모드로 관찰만.";
+      if(z <= -1.5) why = "평단 미입력 — σ 과매도권이나 새 매수는 보류, 관찰만.";
+      if(z >= 1.5) why = "평단 미입력 — σ 과열권, 추격 금지.";
+      return {cls:"v-hold", badge:"수면 모드", cat:"hold", why:why};
+    }
+    if(p > 0){
+      if(z >= 1.5) return {cls:"v-sell", badge:"일부 익절", cat:"sell",
+        why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " 과열 — <b>일부 익절·연말 절세</b> 검토."};
+      return {cls:"v-hold", badge:"홀딩 유지", cat:"hold",
+        why:"평단 " + fmtPct(p) + " 수익권 & σ " + fmtZ(z) + "(" + st + ") — 추격 매수 없이 보유."};
+    }
+    if(s.noAvg) return {cls:"v-warn", badge:"물타기 금지", cat:"hold",
+      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " — " + (s.whyNoAvg || "물타기") + "는 금지, 관망만."};
+    if(s.tax) return {cls:"v-warn", badge:"세금 상계", cat:"hold",
+      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " — <b>12/31 전 손실 상계</b> 카드, 추가 매수 금지."};
+    if(z <= -1.0) return {cls:"v-buy", badge:"추매 검토", cat:"buy",
+      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " (−1σ 이탈) — <b>지정가 추매</b>, 체결되면 1주부터."};
+    if(z < -0.8) return {cls:"v-hold", badge:"임계 근접", cat:"hold",
+      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " — −1σ까지 " + Math.abs(z + 1).toFixed(2) + "σ. 지정가 걸고 대기."};
+    if(z >= 1.5) return {cls:"v-hold", badge:"홀딩 · 상단", cat:"hold",
+      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + " — 반등 상단, 추격 금지."};
+    return {cls:"v-hold", badge:"수면 모드", cat:"hold",
+      why:"평단 " + fmtPct(p) + " & σ " + fmtZ(z) + "(" + st + ") — 홀딩, 추격 금지."};
+  }
+
+  function avgGauge(s){
+    const head = '<div class="g-head"><span class="g-lab">평단 대비</span>';
+    if(s.plPct === null || s.plPct === undefined){
+      return '<div class="gauge">' + head + '<span class="g-val flat">평단 미입력</span></div>' +
+        '<div class="g-track na"><span>평단 미입력 · 수면 모드</span></div>' +
+        '<div class="g-ticks"><span class="z" style="left:70%">본전 0%</span></div></div>';
+    }
+    const p = s.plPct, tone = plTone(p), pos = posPct(p, P_SCALE), zero = posPct(0, P_SCALE);
+    const a = Math.min(pos, zero), b = Math.max(pos, zero);
+    return '<div class="gauge">' + head +
+      '<span class="g-val ' + tone + '">' + fmtPct(p) + '</span></div>' +
+      '<div class="g-track">' +
+        '<span class="g-zero" style="left:' + zero + '%"></span>' +
+        '<span class="g-fill" style="left:' + a + '%;width:' + Math.max(1, b - a) + '%;background:var(--pl-' + tone + ')"></span>' +
+        '<span class="g-mark" style="left:' + pos + '%"></span>' +
+      '</div>' +
+      '<div class="g-ticks"><span class="l">−70%</span><span class="z" style="left:70%">본전</span><span class="r">+30%</span></div></div>';
+  }
+
+  function sigBands(){
+    return '<span class="g-band" style="left:0;width:12.5%;background:var(--band-a);border-radius:999px 0 0 999px"></span>' +
+      '<span class="g-band" style="left:12.5%;width:25%;background:var(--band-b)"></span>' +
+      '<span class="g-band" style="left:37.5%;width:25%;background:var(--band-c)"></span>' +
+      '<span class="g-band" style="left:62.5%;width:25%;background:var(--band-d)"></span>' +
+      '<span class="g-band" style="left:87.5%;width:12.5%;background:var(--band-e);border-radius:0 999px 999px 0"></span>' +
+      '<span class="g-mid" style="left:25%"></span><span class="g-mid" style="left:50%"></span><span class="g-mid" style="left:75%"></span>';
+  }
+
+  function sigGauge(s){
+    const z = s.z, st = sigState(z), tone = sigTone(z), pos = posPct(z, Z_SCALE);
+    return '<div class="gauge"><div class="g-head"><span class="g-lab">20일 σ</span>' +
+      '<span class="g-val ' + tone + '">' + fmtZ(z) + ' · ' + st.label + '</span></div>' +
+      '<div class="g-track">' + sigBands() + '<span class="g-mark" style="left:' + pos + '%"></span></div>' +
+      '<div class="g-ticks"><span class="l">−2σ</span><span class="z" style="left:50%">20일선 ' + s.maTxt + '</span><span class="r">+2σ</span></div></div>';
+  }
+
+  function watchDo(w){
+    if(w.gcls === "near") return {cls:"buy", txt:"타점 근접 — 1주 정찰 검토"};
+    if(w.z >= 1.5) return {cls:"hot", txt:"타점 " + w.gap + " · σ 과열 — 기다림"};
+    if(w.z <= -1.0) return {cls:"buy", txt:"타점 " + w.gap + " · σ 과매도 — 분할 접근"};
+    return {cls:"wait", txt:"타점 " + w.gap + " · σ " + sigState(w.z).label + " — 지정가 대기"};
+  }
+
+  /* 상단 3줄 행동 기준 */
+  function renderRules(){
+    const cat = {sell:[], buy:[], hold:[]};
+    STOCKS.forEach(function(s){
+      const v = verdictOf(s);
+      (cat[v.cat] || cat.hold).push(s.name);
+    });
+    const near = STOCKS.filter(function(s){ return s.plPct !== null && s.plPct < 0 && s.z > -1.0 && s.z < -0.8; });
+    const dist = {cold:0, cool:0, mid:0, warm:0, hot:0};
+    STOCKS.forEach(function(s){ dist[sigState(s.z).k]++; });
+    const nowSell = cat.sell.length ? cat.sell.join(" · ") : "해당 없음";
+    const nowBuy = cat.buy.length ? cat.buy.join(" · ")
+      : "해당 없음" + (near.length ? " · " + near.map(function(s){ return s.name + " " + fmtZ(s.z); }).join(", ") + " 임계 근접" : "");
+    const nowHold = cat.hold.length + "종목 — " + cat.hold.join(" · ");
+    el("ruleCard").innerHTML =
+      '<div class="rules-head"><span class="t">내 평단 × 시그마(σ) 행동 기준</span>' +
+        '<span class="n">11.29 11:42 · 20일 종가 기준</span></div>' +
+      '<div class="rule-rows">' +
+        '<div class="rrow sell"><span class="tag">익절</span><div class="body">' +
+          '<div class="cond">평단 위(+) &amp; +1.5σ 이상</div>' +
+          '<div class="act">일부 익절 · 연말 절세 검토</div>' +
+          '<div class="now">지금 <b>' + nowSell + '</b></div></div></div>' +
+        '<div class="rrow buy"><span class="tag">추매</span><div class="body">' +
+          '<div class="cond">평단 아래(−) &amp; −1.0σ 이하 · QLD·BTC(물타기 금지)·SNDK(상계) 제외</div>' +
+          '<div class="act">지정가 추매 대기 · 체결 시 1주부터</div>' +
+          '<div class="now">지금 <b>' + nowBuy + '</b></div></div></div>' +
+        '<div class="rrow hold"><span class="tag">홀딩</span><div class="body">' +
+          '<div class="cond">그 밖의 전 구간 · 레버리지·코인·상계 대상은 원칙 우선</div>' +
+          '<div class="act">수면 모드 · 추격 금지</div>' +
+          '<div class="now">지금 <b>' + nowHold + '</b></div></div></div>' +
+      '</div>' +
+      '<div class="sig-dist"><span class="d">σ 과매도 <b>' + dist.cold + '</b></span>' +
+        '<span class="d">하단 <b>' + dist.cool + '</b></span>' +
+        '<span class="d">평균 부근 <b>' + dist.mid + '</b></span>' +
+        '<span class="d">상단 <b>' + dist.warm + '</b></span>' +
+        '<span class="d">과열 <b>' + dist.hot + '</b></span></div>';
+  }
+
   function stockMatch(s){
     const k = stockState.key;
     if(k === "all") return true;
     if(k === "us") return s.mkt === "us";
     if(k === "kr") return s.mkt === "kr";
-    if(k === "loss") return !!(s.pl && (s.pl.cls === "loss" || s.pl.cls === "deep"));
+    if(k === "loss") return s.plPct !== null && s.plPct < -5;
     if(k === "y2027") return !!s.y2027;
     return true;
   }
@@ -1302,24 +1572,31 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     /* 보유 종목 */
     const list = STOCKS.filter(stockMatch);
     el("stockGrid").innerHTML = list.length ? list.map(function(s){
+      const v = verdictOf(s);
       return '<article class="stock">' +
         '<div class="stock-head"><div><div class="sname">' + s.name + '</div><div class="sym">' + s.sym + "</div></div>" +
         '<span class="badge b-' + s.tone + '">' + s.tag + "</span></div>" +
         '<div class="px-row"><span class="px">' + s.px + "</span>" + chgTag(s.chg) + "</div>" +
-        '<div class="pnl-row"><span class="pl pl-' + s.pl.cls + '">' + s.pl.label + "</span>" +
-        '<span class="basis">' + s.basis + "</span></div></article>";
+        '<div class="verdict ' + v.cls + '"><span class="vb">' + v.badge + '</span><span class="vt">' + v.why + "</span></div>" +
+        avgGauge(s) + sigGauge(s) +
+        '<div class="pnl-row"><span class="basis">' + s.basis + "</span></div></article>";
     }).join("")
       : '<div class="empty" style="grid-column:1/-1"><b>조건에 맞는 보유 종목이 없습니다</b>필터를 ‘전체’로 돌리면 9종목을 모두 봅니다.</div>';
 
     /* 추매·신규 고민 */
     const wlist = WATCH.filter(stockMatch);
     el("watchGrid").innerHTML = wlist.map(function(w){
+      const d = watchDo(w);
       return '<article class="wcard">' +
         '<div class="wtop"><div><div class="wname">' + w.name + '</div><div class="wsym">' + w.sym + "</div></div>" +
         '<span class="wtag">' + w.tag + "</span></div>" +
         '<div class="wpx-row"><span class="wpx">' + w.px + "</span>" + chgTag(w.chg) + "</div>" +
         '<div class="wtgt"><span class="lab">' + (w.lab || "목표") + '</span><span class="val">' + w.tgt + "</span>" +
         '<span class="wgap ' + w.gcls + '">' + w.gap + "</span></div>" +
+        '<div class="wsig"><div class="wst"><span>20일 σ</span><span class="wsv">' + fmtZ(w.z) + ' · ' + sigState(w.z).label +
+          (w.n < 20 ? ' · ' + w.n + '일' : '') + '</span></div>' +
+          '<div class="g-track">' + sigBands() + '<span class="g-mark" style="left:' + posPct(w.z, Z_SCALE) + '%"></span></div></div>' +
+        '<div class="wdo ' + d.cls + '">' + d.txt + "</div>" +
         '<div class="wnote">' + w.note + "</div></article>";
     }).join("");
     el("watchBlock").style.display = wlist.length ? "" : "none";
@@ -1584,6 +1861,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
   renderBrief();
   renderDecisions();
   renderActions();
+  renderRules();
   renderMarket();
   renderStocks();
   renderPlaces();
