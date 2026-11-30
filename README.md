@@ -3,7 +3,7 @@
 영주 님의 개인 대시보드. 순수 HTML/CSS/JS 한 파일로 동작하며 빌드가 필요 없습니다.
 
 ## 구성
-- `index.html` — 앱 본체 (5탭: 지휘실 · 투자 · 보관함 · 업무 · 영어 노트)
+- `index.html` — 앱 본체 (5탭: 빛나는 오늘 · 투자 · 보관함 · 업무 · 영어 노트). 첫 탭 라벨은 600px 미만에서 `오늘`로 줄어든다.
 - `icon.png` — 아이폰 홈 화면 아이콘
 - 데이터는 `index.html` 안의 `TODAY`, `UPCOMING`, `BRIEF`, `DECISIONS`, `ACTIONS`, `MARKET`, `STOCKS`, `WATCH`, `PLACES`, `WORK`, `EN` 배열에서 수정합니다.
 - 투자 탭: `ACTIONS`(맨 위 신호등 3개) · `MARKET`(시장 타일, `chg`는 전일 대비 %) · `STOCKS`(보유 종목, `pl`=손익 상태 라벨) · `WATCH`(추매·신규 고민, 현재가 vs `tgt` 목표 타점).
