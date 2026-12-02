@@ -828,6 +828,8 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 }
 .saju-src{font-size:10.5px;color:var(--muted);line-height:1.5;flex:1 1 auto;min-width:0}
 .saju-note{margin-top:22px}
+/* 6번째 탭 추가로 필터 칩이 한 줄에 다 들어가지 않는 좁은 화면에서는 잘리지 않고 두 줄로 접힌다 */
+@media(max-width:560px){#sajuFilters{flex-wrap:wrap;overflow:visible;row-gap:6px}}
 
 /* ── footer / install ───────────────────── */
 .note-card{border:1px dashed var(--line-strong);border-radius:16px;padding:16px;background:var(--fill-2)}
