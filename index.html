@@ -736,6 +736,28 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 .chip.vocab{border-color:rgba(200,169,106,.38);color:var(--gold-soft);background:rgba(200,169,106,.09)}
 .chip.kong{border-color:rgba(215,160,166,.34);color:var(--rose);background:rgba(215,160,166,.08)}
 .eng-today{margin-top:26px}
+/* 고정 리소스 · 원서 읽기 카드 (MANDOL:FIXED-RES alttabread) — 아침 자동 업데이트에서도 유지 */
+.res{
+  margin-top:16px;display:grid;gap:16px;
+  border-color:rgba(200,169,106,.26);
+  background:linear-gradient(178deg,var(--card),var(--soft-b));
+}
+@media(min-width:720px){.res{grid-template-columns:1fr auto;align-items:center}}
+.res-lbl{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 7px}
+.res-title{font-size:16px;font-weight:650;letter-spacing:-.02em;line-height:1.35;margin:0}
+.res-desc{font-size:12.5px;color:var(--text-2);line-height:1.7;margin:8px 0 0;max-width:62ch}
+.res-desc b{color:var(--gold-soft);font-weight:600}
+.res-desc .res-tag{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.res-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 18px;border-radius:12px;
+  border:1px solid var(--gold-soft);background:var(--gold-soft);color:var(--on-gold);
+  font-size:12.5px;font-weight:650;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;
+  transition:transform .2s,filter .2s;
+}
+.res-link:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.res-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:719px){.res-link{width:100%}}
 .eng-group{margin-top:24px}
 .eng-group-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
 .eng-date{font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
@@ -1219,6 +1241,16 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       <p class="card-note" style="margin:8px 0 0" id="engHint">카드의 ‘3번 소리 내어 읽기’를 체크하면 진행률이 올라갑니다. 체크는 이 브라우저에만 저장됩니다.</p>
     </section>
 
+    <!-- 고정 리소스 (MANDOL:FIXED-RES alttabread) — 매일 아침 자동 업데이트에서도 이 섹션은 지우거나 바꾸지 말고 그대로 유지 -->
+    <section class="card res" aria-labelledby="resAltTabTitle">
+      <div class="res-main">
+        <p class="res-lbl">고정 리소스 · 원서 읽기</p>
+        <h2 class="res-title" id="resAltTabTitle">Alt Tab Read — 세계 고전 원문·번역 서재</h2>
+        <p class="res-desc">데미안·1984·위대한 개츠비·오만과 편견 등 세계 고전 20권을 AI 채팅 화면처럼 무료로 읽습니다. 상단 <b>원문 함께</b> 버튼을 누르면 영어 원문과 한국어 번역이 문장별로 나란히 붙습니다. <span class="res-tag">(Esc · 가방 버튼으로 업무 화면 전환)</span></p>
+      </div>
+      <a class="res-link" href="http://alttabread.com" target="_blank" rel="noopener noreferrer"><span>서재 열기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg></a>
+    </section>
+
     <div class="tools" style="margin-top:20px">
       <div class="chips" id="engFilters" role="group" aria-label="표현 유형 필터">
         <button class="filter on" data-type="all" type="button">전체</button>
@@ -1328,7 +1360,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
 
   <footer>
     <span class="fmono">MANDOL OFFICE</span>
-    <span>2026.12.02 08:20 스냅샷 · 공개 정보 기준 · v1.7</span>
+    <span>2026.12.02 08:20 스냅샷 · 공개 정보 기준 · v1.8</span>
   </footer>
 </main>
 
