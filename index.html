@@ -2225,10 +2225,10 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
   let sajuDone = {};
   try { sajuDone = JSON.parse(localStorage.getItem(SAJUKEY) || "{}") || {}; } catch(e){ sajuDone = {}; }
 
-  function sajuItemHTML(it){
+  function sajuItemHTML(it, grp){
     const on = !!sajuDone[it.id];
     return '<article class="saju-item' + (on ? " done" : "") + '">' +
-      '<div class="saju-top">' + chip(it.stage, SAJUTONE[it.grp] || "st-basic") +
+      '<div class="saju-top">' + chip(it.stage, SAJUTONE[grp] || "st-basic") +
         '<span class="saju-date">' + it.date + '</span></div>' +
       '<h3 class="saju-title">' + it.title + '</h3>' +
       '<p class="saju-body">' + it.body + '</p>' +
@@ -2257,7 +2257,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     let shown = 0;
     const html = SAJU.map(function(g){
       const items = g.items.filter(function(it){
-        const inGrp = sajuState.grp === "all" || it.grp === sajuState.grp;
+        const inGrp = sajuState.grp === "all" || g.grp === sajuState.grp;
         const hay = (it.title + " " + sajuStrip(it.body) + " " + sajuStrip(it.key) + " " + it.stage + " " + it.src + " " + g.topic).toLowerCase();
         return inGrp && (!q || hay.indexOf(q) !== -1);
       });
@@ -2269,7 +2269,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
           '<div class="eng-date">' + g.step + '</div>' +
           '<h2 class="eng-topic">' + g.topic + '</h2>' +
         '</div><span class="card-note" data-grp-note="' + g.grp + '">' + g.items.length + '개 · 익힘 ' + gDone + '/' + g.items.length + '</span></div>' +
-        '<div class="saju-items">' + items.map(sajuItemHTML).join("") + '</div></section>';
+        '<div class="saju-items">' + items.map(function(it){ return sajuItemHTML(it, g.grp); }).join("") + '</div></section>';
     }).join("");
     el("sajuList").innerHTML = html || '<div class="empty"><b>해당하는 노트가 없습니다</b>다른 단계나 글자로 찾아보세요.</div>';
     el("sajuCounter").textContent = (shown === SAJU_TOTAL)
@@ -2296,9 +2296,10 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     if(box.checked) sajuDone[box.dataset.sid] = true; else delete sajuDone[box.dataset.sid];
     try { localStorage.setItem(SAJUKEY, JSON.stringify(sajuDone)); } catch(err){}
     box.closest(".saju-item").classList.toggle("done", box.checked);
-    const grp = (SAJUBYID[box.dataset.sid] || {}).grp;
-    const g = SAJU.filter(function(x){ return x.grp === grp; })[0];
-    const note = document.querySelector('[data-grp-note="' + grp + '"]');
+    const sid = box.dataset.sid;
+    const g = SAJU.filter(function(x){ return x.items.some(function(it){ return it.id === sid; }); })[0];
+    const grp = g ? g.grp : "";
+    const note = grp ? document.querySelector('[data-grp-note="' + grp + '"]') : null;
     if(g && note){
       const n = g.items.filter(function(it){ return !!sajuDone[it.id]; }).length;
       note.textContent = g.items.length + "개 · 익힘 " + n + "/" + g.items.length;
