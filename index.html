@@ -234,7 +234,7 @@ header.top{
 /* ── nav ────────────────────────────────── */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:0 10px calc(8px + env(safe-area-inset-bottom))}
 .tabbar-in{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
   padding:7px 6px;
   background:var(--nav-bg);
   border:1px solid var(--line);
@@ -771,6 +771,64 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 .say:hover{color:var(--gold-soft);border-color:rgba(200,169,106,.36);background:rgba(200,169,106,.08)}
 .say svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
+/* ── saju note ──────────────────────────── */
+.chip.st-basic{border-color:rgba(200,169,106,.4);color:var(--gold-soft);background:rgba(200,169,106,.1)}
+.chip.st-sip{border-color:rgba(169,163,217,.34);color:var(--violet);background:rgba(169,163,217,.08)}
+.chip.st-un{border-color:rgba(111,191,155,.32);color:var(--emerald);background:rgba(111,191,155,.08)}
+.chip.st-spice{border-color:rgba(215,160,166,.34);color:var(--rose);background:rgba(215,160,166,.08)}
+.road{margin-top:26px}
+.road-grid{display:grid;gap:8px;margin-top:14px}
+@media(min-width:760px){.road-grid{grid-template-columns:1fr 1fr}}
+.road-step{
+  display:grid;grid-template-columns:27px 1fr;gap:11px;
+  padding:11px 13px;border:1px solid var(--line-soft);border-radius:13px;background:var(--fill-2);
+}
+.road-step .rn{
+  width:25px;height:25px;border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;font-weight:700;color:var(--gold-soft);border:1px solid rgba(200,169,106,.35);
+  font-variant-numeric:tabular-nums;
+}
+.road-step h4{font-size:12.5px;font-weight:650;letter-spacing:-.015em;margin:1px 0 0;line-height:1.5}
+.road-step h4 .chip{margin-left:5px;vertical-align:1px}
+.road-step p{font-size:11px;color:var(--muted);margin:3px 0 0;line-height:1.6}
+.road-step.spice{border-style:dashed;background:transparent}
+.road-step.spice .rn{color:var(--muted);border-color:var(--line-strong)}
+.road-frame{
+  margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line-soft);
+  font-size:11.5px;color:var(--text-2);line-height:1.68;
+}
+.road-frame b{color:var(--gold-soft);font-weight:600}
+.saju-group{margin-top:24px}
+.saju-items{display:grid;gap:12px;margin-top:14px}
+@media(min-width:940px){.saju-items{grid-template-columns:1fr 1fr;align-items:start}}
+.saju-item{
+  border:1px solid var(--line);border-radius:16px;padding:15px 16px;
+  background:linear-gradient(175deg,var(--raise),var(--card-2));
+  transition:transform .22s,border-color .22s,background .22s;
+}
+.saju-item:hover{transform:translateY(-2px);border-color:rgba(200,169,106,.26)}
+.saju-item.done{border-color:rgba(111,191,155,.26);background:var(--done-grad)}
+.saju-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.saju-date{font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}
+.saju-title{font-size:14.5px;font-weight:650;letter-spacing:-.02em;line-height:1.45;margin:0 0 9px}
+.saju-body{font-size:12px;color:var(--text-2);line-height:1.72;margin:0}
+.saju-body b{color:var(--text);font-weight:650}
+.saju-body .tbl{display:block;margin:7px 0;font-size:11.5px;color:var(--gold-soft);line-height:1.75;letter-spacing:0}
+.saju-key{
+  margin:11px 0 0;padding:9px 11px;border-radius:10px;background:var(--fill);
+  font-size:11.5px;color:var(--text-2);line-height:1.62;
+}
+.saju-key b{
+  display:block;font-size:9.5px;letter-spacing:.16em;color:var(--gold);
+  font-weight:700;margin-bottom:3px;text-transform:uppercase;
+}
+.saju-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  border-top:1px solid var(--line-soft);padding-top:10px;margin-top:12px;
+}
+.saju-src{font-size:10.5px;color:var(--muted);line-height:1.5;flex:1 1 auto;min-width:0}
+.saju-note{margin-top:22px}
+
 /* ── footer / install ───────────────────── */
 .note-card{border:1px dashed var(--line-strong);border-radius:16px;padding:16px;background:var(--fill-2)}
 .note-card h3{font-size:13px;margin-bottom:6px}
@@ -864,6 +922,9 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     </button>
     <button class="tab" role="tab" id="tab-english" aria-controls="panel-english" aria-selected="false" data-tab="english">
       <svg viewBox="0 0 24 24"><path d="M12 6.6C10.4 5 8.4 4.5 4 4.5v12.9c4.4 0 6.4.5 8 2.1 1.6-1.6 3.6-2.1 8-2.1V4.5c-4.4 0-6.4.5-8 2.1z"/><path d="M12 6.6v12.9"/></svg><span>영어 노트</span><span class="tnum">05</span>
+    </button>
+    <button class="tab" role="tab" id="tab-saju" aria-controls="panel-saju" aria-selected="false" data-tab="saju">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M15.7 8.3l-2.2 5.2-5.2 2.2 2.2-5.2z"/></svg><span>사주 노트</span><span class="tnum">06</span>
     </button>
   </div>
 </nav>
@@ -1183,9 +1244,89 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     </section>
   </section>
 
+  <!-- ══════════ 06 사주 노트 ══════════ -->
+  <section class="panel" id="panel-saju" role="tabpanel" aria-labelledby="tab-saju">
+    <p class="eyebrow">Myeongri · Study Note</p>
+    <h1>사주 노트</h1>
+    <p class="lede">신살보다 먼저 볼 것 — <span class="hl">오행 → 계절(월령) → 뿌리 → 십성 → 격·용신 → 대운</span> 순서로 익힙니다. 『자평진전』·『적천수』·『궁통보감』 같은 고전 원전 기준만 담고, 개인 원국·생년월일은 싣지 않습니다.</p>
+
+    <section class="card eng-today">
+      <div class="card-head">
+        <div class="card-title">공부 진도</div>
+        <span class="card-note" id="sajuCount">0 / 0</span>
+      </div>
+      <div class="progress"><div class="bar"><i id="sajuBar"></i></div><span id="sajuPct">0%</span></div>
+      <p class="card-note" style="margin:8px 0 0" id="sajuHint">카드를 읽고 ‘익힘 체크’를 누르면 진도가 올라갑니다. 체크는 이 브라우저에만 저장됩니다.</p>
+    </section>
+
+    <section class="card road">
+      <div class="card-head">
+        <div class="card-title">정통 명리학 공부 순서 — 7단계</div>
+        <span class="card-note">1 → 7</span>
+      </div>
+      <div class="road-grid">
+        <div class="road-step">
+          <div class="rn">1</div>
+          <div><h4>오행의 상생·상극</h4><p>木·火·土·金·水가 살리고(生) 누르는(剋) 기본 순환. 모든 해석의 뼈대.</p></div>
+        </div>
+        <div class="road-step">
+          <div class="rn">2</div>
+          <div><h4>태어난 달·계절(월령)</h4><p>寅卯辰 봄·巳午未 여름·申酉戌 가을·亥子丑 겨울. 같은 글자도 계절에 따라 힘이 다릅니다.</p></div>
+        </div>
+        <div class="road-step">
+          <div class="rn">3</div>
+          <div><h4>뿌리(통근·득령)</h4><p>천간 글자가 지지에 근거를 두었는지. 뿌리 없는 천간은 힘이 약합니다.</p></div>
+        </div>
+        <div class="road-step">
+          <div class="rn">4</div>
+          <div><h4>십성(비겁·식상·재성·관성·인성)</h4><p>여기서부터 사람·관계·성향 이야기가 됩니다.</p></div>
+        </div>
+        <div class="road-step">
+          <div class="rn">5</div>
+          <div><h4>격(격국)과 용신</h4><p>사회에서 뭘로 먹고사는지, 이 사주에 가장 필요한 글자는 무엇인지.</p></div>
+        </div>
+        <div class="road-step">
+          <div class="rn">6</div>
+          <div><h4>대운과 세운</h4><p>10년·1년 단위로 언제 움직이고 언제 쉴지 — 타이밍.</p></div>
+        </div>
+        <div class="road-step spice">
+          <div class="rn">7</div>
+          <div><h4>신살(도화·역마·백호 등) <span class="chip st-spice">양념</span></h4><p>맨 마지막입니다. 밥이 아니라 양념 — 1~6번이 잡힌 뒤에 색을 더하는 정도로만.</p></div>
+        </div>
+      </div>
+      <p class="road-frame"><b>원국 뼈대</b> — 年·月·日·時 네 기둥의 여덟 글자. 日干(일간)이 ‘나’이고, 나머지 일곱 글자가 내가 놓인 환경입니다. 읽는 순서는 늘 같습니다: 계절 → 뿌리 → 십성 → 격 → 운.</p>
+    </section>
+
+    <div class="tools" style="margin-top:20px">
+      <div class="chips" id="sajuFilters" role="group" aria-label="공부 단계 필터">
+        <button class="filter on" data-grp="all" type="button">전체</button>
+        <button class="filter" data-grp="basic" type="button">1~3단계 기초</button>
+        <button class="filter" data-grp="sipsung" type="button">4~5단계 십성·격국</button>
+        <button class="filter" data-grp="un" type="button">6~7단계 운·원전</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input type="search" id="sajuSearch" placeholder="주제·글자로 검색" aria-label="사주 노트 검색" autocomplete="off">
+      </div>
+    </div>
+    <p class="count" id="sajuCounter"></p>
+
+    <div id="sajuList"></div>
+
+    <section class="card soft saju-note">
+      <div class="card-head"><div class="card-title">공부 원칙</div><span class="card-note">하루 10분</span></div>
+      <ul class="memos">
+        <li><span>원전이 먼저 — 요약 글·영상보다 <b>『자평진전』 문장 한 줄</b>을 더 읽습니다.</span></li>
+        <li><span>내 원국은 <b>종이에만</b> — 이 페이지는 공개 주소라 생년월일·원국은 싣지 않습니다.</span></li>
+        <li><span>신살은 마지막 — 격과 용신이 안 잡혔으면 신살은 잠시 덮어 둡니다.</span></li>
+      </ul>
+      <p class="card-note" style="margin-top:12px">고전 원전(『자평진전』·『적천수』·『궁통보감』) 기준으로만 적고, 단정은 하지 않습니다.</p>
+    </section>
+  </section>
+
   <footer>
     <span class="fmono">MANDOL OFFICE</span>
-    <span>2026.12.02 08:20 스냅샷 · 공개 정보 기준 · v1.6</span>
+    <span>2026.12.02 08:20 스냅샷 · 공개 정보 기준 · v1.7</span>
   </footer>
 </main>
 
@@ -1843,6 +1984,83 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     }).join("");
   }
 
+  /* ───────── saju note ───────── */
+  /* 공개 페이지: 개인 원국·생년월일시는 넣지 않는다. 고전 원전 기준의 공부 노트만. */
+  const SAJU = [
+    {
+      grp:"basic", step:"STEP 1 — 3", topic:"기초 · 오행과 계절, 뿌리",
+      items:[
+        {
+          id:"saju-20261202-0", stage:"공부 순서", date:"2026.12.02",
+          title:"공부 순서 정석 — 신살이 아니라 월령·뿌리부터",
+          body:"신살부터 외우면 1년 뒤에도 ‘백호살이 있어서 무서워요’만 남습니다. 『자평진전』의 심효첨은 신살을 거의 쓰지 않고 <b>월령·격국·용신·상생상극</b>으로 사주를 읽었고, 『적천수』도 신살 몇 개로 길흉을 단정하는 걸 경계합니다." +
+            "<span class='tbl'>오행 → 월령 → 통근 → 십성 → 격·용신 → 대운·세운 → (마지막) 신살</span>",
+          key:"1~6번이 뼈대, 7번은 양념. 순서를 바꾸면 결론이 흔들립니다.",
+          src:"『자평진전』 심효첨 · 『적천수』"
+        },
+        {
+          id:"saju-20261202-1", stage:"1단계", date:"2026.12.02",
+          title:"오행 상생(生)·상극(剋) 기본표",
+          body:"<b>상생</b> — 木生火·火生土·土生金·金生水·水生木. 나무가 불을 피우고, 불이 재가 되어 흙이 되고, 흙 속에서 쇠가 나고, 쇠에 물이 맺히고, 물이 나무를 키웁니다." +
+            "<span class='tbl'>상극 — 木剋土·土剋水·水剋火·火剋金·金剋木</span>나무뿌리가 흙을 파고, 흙이 물길을 막고, 물이 불을 끄고, 불이 쇠를 녹이고, 쇠가 나무를 벱니다.",
+          key:"상생은 흐름, 상극은 제어. 둘이 함께 있어야 순환이 됩니다 — 상극만 보면 겁먹고, 상생만 보면 균형을 놓칩니다.",
+          src:"『자평진전』 · 『궁통보감』"
+        },
+        {
+          id:"saju-20261202-2", stage:"2~3단계", date:"2026.12.02",
+          title:"월령(계절)과 통근(뿌리) — 같은 글자도 다르게 힘을 쓴다",
+          body:"태어난 달의 지지가 <b>월령</b>입니다. 寅卯辰은 봄(木), 巳午未는 여름(火), 申酉戌은 가을(金), 亥子丑은 겨울(水)이고, 辰戌丑未는 계절 끝의 土로 환절기를 맡습니다." +
+            "<span class='tbl'>통근 — 천간이 지지에 뿌리를 두었는가</span>甲이 寅·卯에 앉으면 뿌리가 있고(록·왕지), 申에 앉으면 뿌리가 없습니다(절지). 뿌리 없는 천간은 이름만 남습니다. 『궁통보감』은 여기에 <b>조후</b>를 얹어, 여름생은 水·겨울생은 火를 먼저 살핍니다.",
+          key:"같은 甲이라도 봄 寅月의 甲과 가을 申月의 甲은 다른 글자입니다. 계절이 먼저, 뿌리가 다음.",
+          src:"『자평진전』(월령·통근) · 『궁통보감』(조후)"
+        }
+      ]
+    },
+    {
+      grp:"sipsung", step:"STEP 4 — 5", topic:"십성과 격국 · 사람과 사회",
+      items:[
+        {
+          id:"saju-20261202-3", stage:"4단계", date:"2026.12.02",
+          title:"십성 5쌍 — 여기서부터 사람 이야기",
+          body:"오행의 생극 관계를 ‘나(일간)’ 기준으로 다시 부른 것이 십성입니다." +
+            "<span class='tbl'>비겁(나·동료·경쟁) · 식상(표현·생산·기술) · 재성(결과물·재물) · 관성(규율·직장·책임) · 인성(배움·수용·문서)</span>" +
+            "각각 음양으로 둘씩 갈려 비견·겁재 / 식신·상관 / 편재·정재 / 편관·정관 / 편인·정인 — 열 개가 됩니다.",
+          key:"성격·관계·직업은 여기서 읽습니다. 오행·계절·뿌리가 잡히기 전에 십성부터 보면 단어만 외우게 됩니다.",
+          src:"『자평진전』(십성) · 『적천수』"
+        },
+        {
+          id:"saju-20261202-4", stage:"5단계", date:"2026.12.02",
+          title:"격(격국)과 용신 — 무대와 도구",
+          body:"<b>격</b>은 월령에서 뽑는 큰 틀입니다. 내가 사회에서 무엇으로 먹고사는지를 말합니다 — 정관·편관·정재·편재·식신·상관·정인·편인의 여덟 격이 기본." +
+            "<span class='tbl'>용신 — 이 사주가 균형을 잡는 데 가장 필요한 글자</span>신강·신약을 먼저 재고, 넘치는 힘은 덜어내고(관성·식상·재성) 모자란 힘은 채웁니다(인성·비겁).",
+          key:"격은 무대, 용신은 그 무대에서 쓸 도구. 격을 세우기 전의 용신은 추측입니다.",
+          src:"『자평진전』(격국·용신) · 『적천수』"
+        }
+      ]
+    },
+    {
+      grp:"un", step:"STEP 6 — 7", topic:"운과 신살 · 타이밍과 양념",
+      items:[
+        {
+          id:"saju-20261202-5", stage:"6단계", date:"2026.12.02",
+          title:"대운과 세운 — 언제 움직이고 언제 쉬는가",
+          body:"<b>대운</b>은 10년 단위로 바뀌는 큰 물결, <b>세운</b>은 해마다 얹히는 1년짜리 파도입니다. 대운수는 태어난 때부터 절기까지의 날수를 3일=1년으로 세고, 순행·역행은 연간의 음양과 성별로 갈립니다." +
+            "<span class='tbl'>용신이 운에서 오면 힘이 실리고, 기신이 오면 같은 글자도 다르게 작동합니다.</span>",
+          key:"운은 ‘되는 때’를 알려주는 것이지, 안 되는 이유를 만들어 주는 게 아닙니다.",
+          src:"『적천수』 · 『자평진전』"
+        },
+        {
+          id:"saju-20261202-6", stage:"7단계", date:"2026.12.02",
+          title:"신살 — 도화·역마·백호는 맨 마지막 양념",
+          body:"도화·역마·백호·화개·천을귀인 같은 신살은 사주의 <b>장식</b>입니다. 『자평진전』은 신살을 거의 쓰지 않고, 『적천수』도 신살 몇 개로 길흉을 단정하는 걸 경계합니다." +
+            "<span class='tbl'>격과 용신이 잡힌 뒤에, 색을 더하는 정도로만.</span>",
+          key:"‘나 백호살 있어서 무서워요’는 7번부터 배운 사람의 말입니다. 1~6번이 먼저입니다.",
+          src:"『자평진전』 · 『적천수』"
+        }
+      ]
+    }
+  ];
+
   /* ───────── english note ───────── */
   const EN = [
     {
@@ -1994,9 +2212,103 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     if(it) enSpeak(it.say || it.better);
   });
 
+  function sajuStrip(html){ return String(html).replace(/<[^>]*>/g, " "); }
+
+  /* ───────── saju note · render ───────── */
+  const SAJUKEY = "mandol.office.sajuChecks";
+  const SAJUTONE = {basic:"st-basic", sipsung:"st-sip", un:"st-un"};
+  const sajuState = {grp:"all", q:""};
+  const SAJUBYID = {};
+  SAJU.forEach(function(g){ g.items.forEach(function(it){ SAJUBYID[it.id] = it; }); });
+  const SAJU_TOTAL = SAJU.reduce(function(n, g){ return n + g.items.length; }, 0);
+
+  let sajuDone = {};
+  try { sajuDone = JSON.parse(localStorage.getItem(SAJUKEY) || "{}") || {}; } catch(e){ sajuDone = {}; }
+
+  function sajuItemHTML(it){
+    const on = !!sajuDone[it.id];
+    return '<article class="saju-item' + (on ? " done" : "") + '">' +
+      '<div class="saju-top">' + chip(it.stage, SAJUTONE[it.grp] || "st-basic") +
+        '<span class="saju-date">' + it.date + '</span></div>' +
+      '<h3 class="saju-title">' + it.title + '</h3>' +
+      '<p class="saju-body">' + it.body + '</p>' +
+      '<p class="saju-key"><b>한 줄</b>' + it.key + '</p>' +
+      '<div class="saju-foot"><span class="saju-src">' + it.src + '</span>' +
+        '<label class="eng-check">' +
+          '<input type="checkbox" data-sid="' + it.id + '"' + (on ? " checked" : "") + '>' +
+          '<span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>' +
+          '<span class="tx">익힘 체크</span>' +
+        '</label></div></article>';
+  }
+
+  function sajuProgress(){
+    const n = Object.keys(sajuDone).filter(function(k){ return !!SAJUBYID[k]; }).length;
+    const pct = SAJU_TOTAL ? Math.round(n / SAJU_TOTAL * 100) : 0;
+    el("sajuCount").textContent = n + " / " + SAJU_TOTAL + " 완료";
+    el("sajuBar").style.width = pct + "%";
+    el("sajuPct").textContent = pct + "%";
+    el("sajuHint").textContent = (SAJU_TOTAL && n === SAJU_TOTAL)
+      ? "로드맵 한 바퀴를 다 익혔습니다. 이제 원국에 대입해 볼 차례입니다."
+      : "카드를 읽고 ‘익힘 체크’를 누르면 진도가 올라갑니다. 체크는 이 브라우저에만 저장됩니다.";
+  }
+
+  function renderSaju(){
+    const q = sajuState.q.trim().toLowerCase();
+    let shown = 0;
+    const html = SAJU.map(function(g){
+      const items = g.items.filter(function(it){
+        const inGrp = sajuState.grp === "all" || it.grp === sajuState.grp;
+        const hay = (it.title + " " + sajuStrip(it.body) + " " + sajuStrip(it.key) + " " + it.stage + " " + it.src + " " + g.topic).toLowerCase();
+        return inGrp && (!q || hay.indexOf(q) !== -1);
+      });
+      if(!items.length) return "";
+      shown += items.length;
+      const gDone = g.items.filter(function(it){ return !!sajuDone[it.id]; }).length;
+      return '<section class="saju-group">' +
+        '<div class="eng-group-head"><div>' +
+          '<div class="eng-date">' + g.step + '</div>' +
+          '<h2 class="eng-topic">' + g.topic + '</h2>' +
+        '</div><span class="card-note" data-grp-note="' + g.grp + '">' + g.items.length + '개 · 익힘 ' + gDone + '/' + g.items.length + '</span></div>' +
+        '<div class="saju-items">' + items.map(sajuItemHTML).join("") + '</div></section>';
+    }).join("");
+    el("sajuList").innerHTML = html || '<div class="empty"><b>해당하는 노트가 없습니다</b>다른 단계나 글자로 찾아보세요.</div>';
+    el("sajuCounter").textContent = (shown === SAJU_TOTAL)
+      ? (SAJU_TOTAL + "개 노트 · 단계별 누적")
+      : (shown + "개 표시 / 전체 " + SAJU_TOTAL + "개");
+    sajuProgress();
+  }
+
+  document.querySelectorAll("#sajuFilters .filter").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#sajuFilters .filter").forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      sajuState.grp = btn.dataset.grp;
+      renderSaju();
+    });
+  });
+  el("sajuSearch").addEventListener("input", function(e){
+    sajuState.q = e.target.value;
+    renderSaju();
+  });
+  el("sajuList").addEventListener("change", function(e){
+    const box = e.target.closest("input[data-sid]");
+    if(!box) return;
+    if(box.checked) sajuDone[box.dataset.sid] = true; else delete sajuDone[box.dataset.sid];
+    try { localStorage.setItem(SAJUKEY, JSON.stringify(sajuDone)); } catch(err){}
+    box.closest(".saju-item").classList.toggle("done", box.checked);
+    const grp = (SAJUBYID[box.dataset.sid] || {}).grp;
+    const g = SAJU.filter(function(x){ return x.grp === grp; })[0];
+    const note = document.querySelector('[data-grp-note="' + grp + '"]');
+    if(g && note){
+      const n = g.items.filter(function(it){ return !!sajuDone[it.id]; }).length;
+      note.textContent = g.items.length + "개 · 익힘 " + n + "/" + g.items.length;
+    }
+    sajuProgress();
+  });
+
   /* ───────── tabs ───────── */
   const tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  const panels = {command:el("panel-command"), invest:el("panel-invest"), places:el("panel-places"), work:el("panel-work"), english:el("panel-english")};
+  const panels = {command:el("panel-command"), invest:el("panel-invest"), places:el("panel-places"), work:el("panel-work"), english:el("panel-english"), saju:el("panel-saju")};
 
   function activate(name, push){
     if(!panels[name]) name = "command";
@@ -2040,6 +2352,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
   renderPlaces();
   renderWork();
   renderEnglish();
+  renderSaju();
 
   const hash = (location.hash || "").replace("#", "");
   if(hash) activate(hash, false);
