@@ -3,7 +3,9 @@
 영주 님의 개인 대시보드. 순수 HTML/CSS/JS 한 파일로 동작하며 빌드가 필요 없습니다.
 
 ## 구성
-- `index.html` — 앱 본체 (6탭: 빛나는 오늘 · 투자 · 보관함 · 업무 · 영어 노트 · 사주 노트). 첫 탭 라벨은 600px 미만에서 `오늘`로 줄어든다.
+- 6탭: 빛나는 오늘 · 투자 · 보관함 · 업무 · 영어 노트 · 사주 노트. 첫 탭 라벨은 600px 미만에서 `오늘`로 줄어든다.
+- 헤더 우측 `서재` 버튼 — `Alt Tab Read`(https://alttabread.com/)를 새 탭으로 연다(480px 이하는 날짜 칩 대신 이 버튼이 남는다).
+- 영어 노트 탭: `Alt Tab Read` 고정 리소스 카드 + **추천 원서 4권 카드**(각 책 제목·작가·연도·난이도·한줄 이유·직링크). 두 카드 모두 `MANDOL:FIXED-RES` 주석으로 표시되어 아침 자동 업데이트에서도 유지된다.
 - `icon.png` — 아이폰 홈 화면 아이콘
 - 데이터는 `index.html` 안의 `TODAY`, `UPCOMING`, `BRIEF`, `DECISIONS`, `ACTIONS`, `MARKET`, `STOCKS`, `WATCH`, `PLACES`, `WORK`, `SAJU`, `EN` 배열에서 수정합니다.
 - 투자 탭: `ACTIONS`(맨 위 신호등 3개) · `MARKET`(시장 타일, `chg`는 전일 대비 %) · `STOCKS`(보유 종목, `pl`=손익 상태 라벨) · `WATCH`(추매·신규 고민, 현재가 vs `tgt` 목표 타점).
