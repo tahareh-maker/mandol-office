@@ -231,6 +231,24 @@ header.top{
 .theme-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [data-theme="dark"] .theme-toggle:hover{border-color:rgba(200,169,106,.5);background:rgba(200,169,106,.1)}
 
+/* ── 상단 서재 바로가기 (MANDOL:FIXED-RES alttabread-button) ── */
+.lib-btn{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  padding:6px 11px;border-radius:999px;
+  border:1px solid rgba(154,119,50,.4);
+  background:rgba(154,119,50,.07);color:var(--gold);
+  font-size:11.5px;font-weight:600;letter-spacing:-.01em;text-decoration:none;
+  white-space:nowrap;transition:color .2s,border-color .2s,background .2s;
+}
+.lib-btn:hover{border-color:rgba(140,109,47,.62);background:rgba(154,119,50,.14);color:var(--gold)}
+.lib-btn svg{
+  width:13px;height:13px;flex:none;stroke:currentColor;fill:none;
+  stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9;
+}
+.lib-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[data-theme="dark"] .lib-btn{border-color:rgba(200,169,106,.36);background:rgba(200,169,106,.08);color:var(--gold-soft)}
+[data-theme="dark"] .lib-btn:hover{border-color:rgba(200,169,106,.56);background:rgba(200,169,106,.16);color:var(--gold-soft)}
+
 /* ── nav ────────────────────────────────── */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:0 10px calc(8px + env(safe-area-inset-bottom))}
 .tabbar-in{
@@ -758,6 +776,30 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 .res-link:hover{transform:translateY(-1px);filter:brightness(1.06)}
 .res-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:719px){.res-link{width:100%}}
+/* 추천 원서 4권 (MANDOL:FIXED-RES alttabread-recs) — 아침 자동 업데이트에서도 유지 */
+.recs{margin-top:16px;border-color:rgba(200,169,106,.2);background:linear-gradient(178deg,var(--card),var(--soft-b))}
+.recs-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 12px;margin-bottom:14px}
+.recs-title{font-size:15.5px;font-weight:650;letter-spacing:-.02em;margin:0}
+.recs-note{font-size:11px;color:var(--muted);letter-spacing:-.01em}
+.rec-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media(min-width:760px){.rec-list{grid-template-columns:1fr 1fr}}
+.rec-link{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;
+  padding:13px 14px;border-radius:14px;border:1px solid var(--line);
+  background:var(--raise);text-decoration:none;color:inherit;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.rec-link:hover{transform:translateY(-2px);border-color:rgba(200,169,106,.34);background:var(--card-2)}
+.rec-link:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rec-num{font-family:Georgia,"Times New Roman",serif;font-size:11px;color:var(--gold);opacity:.72;padding-top:2px;letter-spacing:.06em}
+.rec-body{display:block;min-width:0}
+.rec-title{display:block;font-size:13.5px;font-weight:650;letter-spacing:-.02em;line-height:1.4;color:var(--text)}
+.rec-orig{display:block;font-size:11.5px;font-weight:500;font-style:italic;color:var(--muted);margin-top:1px;letter-spacing:0}
+.rec-meta{display:block;font-size:11px;color:var(--text-2);margin-top:5px;letter-spacing:-.01em}
+.rec-why{display:block;font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:4px}
+.rec-lvl{color:var(--gold);font-weight:650;white-space:nowrap}
+.rec-go{width:14px;height:14px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.6;margin-top:3px;transition:transform .2s,opacity .2s}
+.rec-link:hover .rec-go{transform:translateX(2px);opacity:1}
 .eng-group{margin-top:24px}
 .eng-group-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
 .eng-date{font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
@@ -892,6 +934,8 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
 @media(max-width:599px){.tab .lbl-full{display:none} .tab .lbl-short{display:inline}}
 @media(max-width:600px){.chip-x{display:none}}
 @media(max-width:420px){.theme-toggle .theme-label{display:none} .theme-toggle{padding:6px 9px}}
+/* 좁은 화면: 헤더가 빽빽해 날짜 칩을 접고 서재 버튼을 남긴다(날짜·스냅샷 시각은 본문 상단과 하단에 그대로 있습니다) */
+@media(max-width:480px){.head-right .date-chip{display:none} .lib-btn{padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
@@ -921,6 +965,10 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     </div>
     <div class="head-right">
       <div class="date-chip"><span class="dot-live"></span><b>12.03</b> 목<span class="chip-x"> · 08:20 스냅샷</span></div>
+      <!-- 상단 서재 바로가기 (MANDOL:FIXED-RES alttabread-button) — 아침 자동 업데이트에서도 그대로 유지 -->
+      <a class="lib-btn" href="https://alttabread.com/" target="_blank" rel="noopener noreferrer" title="Alt Tab Read — 세계 고전 원문·번역 서재 (새 탭)" aria-label="Alt Tab Read 서재 열기 (새 탭)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.4 5 8.4 4.5 4 4.5v12.9c4.4 0 6.4.5 8 2.1 1.6-1.6 3.6-2.1 8-2.1V4.5c-4.4 0-6.4.5-8 2.1z"/><path d="M12 6.6v12.9"/></svg><span class="lib-label">서재</span>
+      </a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="다크 모드로 전환" title="다크 모드로 전환">
         <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 019.4 3.6a8.6 8.6 0 1011 11z"/></svg>
         <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
@@ -1251,6 +1299,55 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       <a class="res-link" href="http://alttabread.com" target="_blank" rel="noopener noreferrer"><span>서재 열기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg></a>
     </section>
 
+    <!-- 추천 원서 4권 (MANDOL:FIXED-RES alttabread-recs) — 아침 자동 업데이트에서도 이 목록은 지우거나 바꾸지 말고 그대로 유지 -->
+    <section class="card recs" aria-labelledby="recsTitle">
+      <div class="recs-head">
+        <div>
+          <p class="res-lbl">Alt Tab Read · 추천 원서</p>
+          <h2 class="recs-title" id="recsTitle">지금 펼치기 좋은 원서 4권</h2>
+        </div>
+        <span class="recs-note">누르면 새 탭에서 바로 열립니다</span>
+      </div>
+      <ul class="rec-list">
+        <li><a class="rec-link" href="https://alttabread.com/book/magi/" target="_blank" rel="noopener noreferrer">
+          <span class="rec-num">01</span>
+          <span class="rec-body">
+            <span class="rec-title">크리스마스 선물<span class="rec-orig">The Gift of the Magi</span></span>
+            <span class="rec-meta">O. 헨리 · 1905</span>
+            <span class="rec-why"><span class="rec-lvl">★ 입문</span> · 짧은 단편이라 하루 이틀이면 첫 원서 완독 — 12월 계절감</span>
+          </span>
+          <svg class="rec-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg>
+        </a></li>
+        <li><a class="rec-link" href="https://alttabread.com/book/oldman/" target="_blank" rel="noopener noreferrer">
+          <span class="rec-num">02</span>
+          <span class="rec-body">
+            <span class="rec-title">노인과 바다<span class="rec-orig">The Old Man and the Sea</span></span>
+            <span class="rec-meta">어니스트 헤밍웨이 · 1952</span>
+            <span class="rec-why"><span class="rec-lvl">★★ 중하</span> · 군더더기 없이 짧고 단단한 문장, 원서 읽기 입문의 정석</span>
+          </span>
+          <svg class="rec-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg>
+        </a></li>
+        <li><a class="rec-link" href="https://alttabread.com/book/animalfarm/" target="_blank" rel="noopener noreferrer">
+          <span class="rec-num">03</span>
+          <span class="rec-body">
+            <span class="rec-title">동물농장<span class="rec-orig">Animal Farm</span></span>
+            <span class="rec-meta">조지 오웰 · 1945</span>
+            <span class="rec-why"><span class="rec-lvl">★★ 중하</span> · 명쾌한 문장과 날카로운 풍자로 술술 읽히는 중편</span>
+          </span>
+          <svg class="rec-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg>
+        </a></li>
+        <li><a class="rec-link" href="https://alttabread.com/book/gatsby/" target="_blank" rel="noopener noreferrer">
+          <span class="rec-num">04</span>
+          <span class="rec-body">
+            <span class="rec-title">위대한 개츠비<span class="rec-orig">The Great Gatsby</span></span>
+            <span class="rec-meta">F. 스콧 피츠제럴드 · 1925</span>
+            <span class="rec-why"><span class="rec-lvl">★★★ 중상</span> · 1920년대 시적이고 아름다운 문체가 일품인 대표 장편</span>
+          </span>
+          <svg class="rec-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg>
+        </a></li>
+      </ul>
+    </section>
+
     <div class="tools" style="margin-top:20px">
       <div class="chips" id="engFilters" role="group" aria-label="표현 유형 필터">
         <button class="filter on" data-type="all" type="button">전체</button>
@@ -1360,7 +1457,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
 
   <footer>
     <span class="fmono">MANDOL OFFICE</span>
-    <span>2026.12.03 08:20 스냅샷 · 공개 정보 기준 · v1.9</span>
+    <span>2026.12.03 08:20 스냅샷 · 공개 정보 기준 · v1.10</span>
   </footer>
 </main>
 
