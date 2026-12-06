@@ -751,6 +751,56 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 }
 .work .next::before{content:"→";color:var(--gold);flex:none}
 
+/* ── 2026 성과 갈무리 (MANDOL:FIXED-RES review) ── */
+.copy-btn{
+  font:inherit;font-size:10.5px;font-weight:600;letter-spacing:.05em;
+  padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--fill);color:var(--muted);cursor:pointer;white-space:nowrap;flex:none;
+  transition:.2s;
+}
+.copy-btn:hover{color:var(--gold);border-color:rgba(140,109,47,.42);background:rgba(154,119,50,.07)}
+.copy-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.copy-btn.done{color:var(--gold-soft);border-color:rgba(200,169,106,.5);background:rgba(200,169,106,.13)}
+[data-theme="dark"] .copy-btn{border-color:rgba(200,169,106,.3);color:var(--gold-soft);background:rgba(200,169,106,.07)}
+[data-theme="dark"] .copy-btn:hover{border-color:rgba(200,169,106,.56);background:rgba(200,169,106,.16)}
+.review-card{
+  background:linear-gradient(180deg,rgba(200,169,106,.075),rgba(200,169,106,.012));
+  border-color:rgba(200,169,106,.3);
+}
+.review-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.review-list > li{
+  display:grid;grid-template-columns:24px 1fr;gap:11px;
+  padding-top:14px;border-top:1px solid var(--line-soft);
+}
+.review-list > li:first-child{padding-top:0;border-top:0}
+.rev-no{
+  width:23px;height:23px;border-radius:8px;display:grid;place-items:center;margin-top:1px;
+  font-size:10.5px;font-weight:700;color:var(--gold-soft);
+  border:1px solid rgba(200,169,106,.4);background:rgba(200,169,106,.1);
+  font-variant-numeric:tabular-nums;flex:none;
+}
+.rev-body{min-width:0}
+.rev-body h3{
+  margin:0 0 7px;font-size:13.5px;font-weight:650;letter-spacing:-.02em;line-height:1.45;color:var(--text);
+}
+.rev-body ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rev-body li{
+  display:grid;grid-template-columns:12px 1fr;gap:6px;
+  font-size:12.5px;color:var(--text-2);line-height:1.62;letter-spacing:-.005em;
+}
+.rev-body li::before{
+  content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.75;margin-top:9px;
+}
+.rev-body li b{color:var(--text);font-weight:650}
+.review-foot{
+  margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line-soft);
+  font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:flex-start;line-height:1.55;
+}
+@media(max-width:480px){
+  .review-list > li{grid-template-columns:20px 1fr;gap:9px}
+  .rev-no{width:20px;height:20px;border-radius:7px;font-size:9.5px}
+}
+
 /* ── english note ───────────────────────── */
 .chip.grammar{border-color:rgba(169,163,217,.34);color:var(--violet);background:rgba(169,163,217,.08)}
 .chip.vocab{border-color:rgba(200,169,106,.38);color:var(--gold-soft);background:rgba(200,169,106,.09)}
@@ -1246,7 +1296,54 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     <h1>업무 메모</h1>
     <p class="lede">진행 중인 사업의 상태와 다음 한 걸음만. 사람 이름과 연락처는 이 페이지에 남기지 않습니다.</p>
 
-    <div class="sec-head" style="margin-top:28px">
+    <div class="sec-head" style="margin-top:26px">
+      <div><h2>2026 성과 갈무리</h2><p class="sec-sub">연말 자기평가용 3단 요약 · 그대로 복사해 씁니다</p></div>
+      <button class="copy-btn" id="reviewCopy" type="button">전체 복사</button>
+    </div>
+
+    <!-- 2026 연말 자기평가 · 성과 갈무리 (MANDOL:FIXED-RES review) — 아침 자동 업데이트에서도 이 섹션은 지우거나 바꾸지 말고 그대로 유지 -->
+    <section class="card review-card" aria-labelledby="reviewTitle">
+      <div class="card-head">
+        <div class="card-title" id="reviewTitle">📋 2026 연말 자기평가 · 성과 갈무리</div>
+        <span class="card-note">3단 핵심 요약</span>
+      </div>
+      <ol class="review-list">
+        <li>
+          <div class="rev-no">1</div>
+          <div class="rev-body">
+            <h3>주요 담당 사업 완결 및 현장 안착</h3>
+            <ul>
+              <li><span>「폰프리 스쿨」 <b>51개 실천학교</b> 운영 관리, 1·2차 성과공유회 기획(외부 강연 없는 학교·학생 중심 <b>90분</b> 구성) 및 차년도 홍보영상 큐시트·자체평가보고서 최종안 완성</span></li>
+              <li><span>학교체육(학교스포츠클럽·체육특기자 심의·학교운동부) 및 관내 표창 추천(<b>11개교</b> 서식 취합·검증) 등 정례 업무 기한 내 처리</span></li>
+              <li><span>학교폭력 심의 간사 및 관련 사안 지원 업무 안정적 수행</span></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="rev-no">2</div>
+          <div class="rev-body">
+            <h3>디지털·AI 기반 일하는 방식 혁신</h3>
+            <ul>
+              <li><span>관내 학교 설문(K-에듀파인 연계 설계), 공유 시트 권한 정비 및 데이터 구조화로 반복 행정 부담 완화</span></li>
+              <li><span>보안 원칙 준수 범위 내 AI 도구 활용으로 기초 자료 요약, <b>1페이지 핵심 보고</b> 체계화 및 자체평가보고서 규격·가독성 개선</span></li>
+              <li><span>폐교 활용 AI교육센터 TF, <b>48명</b> 규모 OECD 독서토론 등 다자 참여 과제의 구조화·진행 모델 설계</span></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="rev-no">3</div>
+          <div class="rev-body">
+            <h3>종합 소견</h3>
+            <ul>
+              <li><span>단순 행정 취합 시간을 줄여 사업의 본질적 기획과 현장 지원에 집중하고자 노력하였으며, 축적된 매뉴얼과 디지털 협업 방식을 바탕으로 차년도 사업의 연속성과 현장 체감도를 더욱 높여 나가겠음.</span></li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <p class="review-foot">실적은 숫자와 결과로만 적었습니다. 기관명·학교명·개인 실명은 넣지 않았으니 공개 문서에 붙여도 그대로 쓸 수 있습니다.</p>
+    </section>
+
+    <div class="sec-head" style="margin-top:30px">
       <div><h2>진행 현황</h2><p class="sec-sub">2026년 12월 5일 기준</p></div>
       <span class="num">04 / 04</span>
     </div>
@@ -1460,7 +1557,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
 
   <footer>
     <span class="fmono">MANDOL OFFICE</span>
-    <span>2026.12.06 08:15 스냅샷 · 공개 정보 기준 · v1.16</span>
+    <span>2026.12.06 08:15 스냅샷 · 공개 정보 기준 · v1.17</span>
   </footer>
 </main>
 
@@ -2122,6 +2219,57 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     state.q = e.target.value;
     renderPlaces();
   });
+
+  /* ───────── 2026 성과 갈무리 복사 ───────── */
+  (function reviewCopy(){
+    const REVIEW_TEXT = [
+      "📋 2026 연말 자기평가 · 성과 갈무리",
+      "",
+      "1. 주요 담당 사업 완결 및 현장 안착",
+      "· 「폰프리 스쿨」 51개 실천학교 운영 관리, 1·2차 성과공유회 기획(외부 강연 없는 학교·학생 중심 90분 구성) 및 차년도 홍보영상 큐시트·자체평가보고서 최종안 완성",
+      "· 학교체육(학교스포츠클럽·체육특기자 심의·학교운동부) 및 관내 표창 추천(11개교 서식 취합·검증) 등 정례 업무 기한 내 처리",
+      "· 학교폭력 심의 간사 및 관련 사안 지원 업무 안정적 수행",
+      "",
+      "2. 디지털·AI 기반 일하는 방식 혁신",
+      "· 관내 학교 설문(K-에듀파인 연계 설계), 공유 시트 권한 정비 및 데이터 구조화로 반복 행정 부담 완화",
+      "· 보안 원칙 준수 범위 내 AI 도구 활용으로 기초 자료 요약, 1페이지 핵심 보고 체계화 및 자체평가보고서 규격·가독성 개선",
+      "· 폐교 활용 AI교육센터 TF, 48명 규모 OECD 독서토론 등 다자 참여 과제의 구조화·진행 모델 설계",
+      "",
+      "3. 종합 소견",
+      "· 단순 행정 취합 시간을 줄여 사업의 본질적 기획과 현장 지원에 집중하고자 노력하였으며, 축적된 매뉴얼과 디지털 협업 방식을 바탕으로 차년도 사업의 연속성과 현장 체감도를 더욱 높여 나가겠음."
+    ].join("\n");
+
+    const btn = el("reviewCopy");
+    if(!btn) return;
+
+    const mark = function(txt){
+      btn.textContent = txt;
+      btn.classList.toggle("done", txt.indexOf("복사됨") === 0);
+      setTimeout(function(){ btn.textContent = "전체 복사"; btn.classList.remove("done"); }, 1800);
+    };
+
+    btn.addEventListener("click", function(){
+      const fallback = function(){
+        const ta = document.createElement("textarea");
+        ta.value = REVIEW_TEXT;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+        document.body.removeChild(ta);
+        mark(ok ? "복사됨 ✓" : "복사 실패");
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(REVIEW_TEXT).then(function(){ mark("복사됨 ✓"); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
 
   function renderWork(){
     el("workGrid").innerHTML = WORK.map(function(w){
