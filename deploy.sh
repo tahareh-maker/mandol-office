@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# MANDOL OFFICE → GitHub Pages
+# TTOKDDI OFFICE (똑띠 비서실) → GitHub Pages
 # 사용법: ./deploy.sh [repo-name]
 set -euo pipefail
 cd "$(dirname "$0")"

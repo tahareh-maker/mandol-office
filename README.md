@@ -1,4 +1,4 @@
-# MANDOL OFFICE · 비서실
+# TTOKDDI OFFICE (똑띠 비서실)
 
 영주 님의 개인 대시보드. 순수 HTML/CSS/JS 한 파일로 동작하며 빌드가 필요 없습니다.
 
