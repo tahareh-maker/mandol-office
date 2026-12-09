@@ -1647,7 +1647,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       read:"12/9 −4.3%로 349.02달러, 20일선 −10.4%(−1.85σ)·RSI 29로 다시 과매도권입니다. 반도체 랠리에서 소외되며 350달러가 깨졌지만 338달러 지지 전엔 매도도 늦은 자리 — 평단 미입력이라 수면 모드, 연말 절세만.",
       tag:"관찰만", tone:"wait", basis:"−1.9σ · 338달러 지지"},
     {sym:"NVDA", name:"엔비디아", mkt:"us", px:"$132.82", chg:2.28, plPct:-20.5,
-      z:-1.55, dev:-12.62, rsi:38.2, maTxt:"$152.00", sdTxt:"$12.40", n:20,
+      z:-1.55, dev:-12.62, rsi:38.2, maTxt:"$152.00", sdTxt:"$12.40", n:20, noCash:true,
       read:"12/9 +2.3%로 132.82달러, 20일선 −12.6%(−1.55σ)·RSI 38입니다. 시간외 136.35달러(+5.0%)까지 붙었지만 12/17 청문회 전엔 성급한 판단을 미룹니다 — 추가 시드가 없어 관찰만.",
       tag:"관찰만", tone:"wait", basis:"−1.55σ · 시간외 $136.35"},
     {sym:"GOOGL", name:"알파벳 A", mkt:"us", px:"$282.54", chg:-0.71, plPct:1.6,
@@ -2051,6 +2051,8 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + " — " + (s.whyNoAvg || "물타기") + "는 금지, 관망만."};
     if(s.tax) return {cls:"v-warn", badge:"매수 금지", cat:"hold",
       why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + " — <b>12/31 전 손실 상계</b> 카드, 추가 매수 금지."};
+    if(s.noCash) return {cls:"v-hold", badge:"관찰만", cat:"hold",
+      why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + " (−1σ 이탈) — 원칙상 추매 자리지만 <b>추가 시드가 없어 관찰만</b>."};
     if(z <= -1.0) return {cls:"v-buy", badge:"추매 검토", cat:"buy",
       why:"평단 " + fmtPct(p) + " & " + fmtZ(z) + " (−1σ 이탈) — <b>지정가 추매</b>, 체결되면 1주부터."};
     if(z < -0.8) return {cls:"v-hold", badge:"임계 근접", cat:"hold",
