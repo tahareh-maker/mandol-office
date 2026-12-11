@@ -2108,7 +2108,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       const v = verdictOf(s);
       (cat[v.cat] || cat.hold).push(s.short || s.name);
     });
-    const near = STOCKS.filter(function(s){ return s.plPct !== null && s.plPct < 0 && s.z > -1.0 && s.z < -0.8; });
+    const near = STOCKS.filter(function(s){ return s.plPct !== null && s.plPct < 0 && !s.noAvg && !s.tax && s.z > -1.0 && s.z < -0.8; });
     const dist = {cold:0, cool:0, mid:0, warm:0, hot:0};
     STOCKS.forEach(function(s){ dist[sigState(s.z).k]++; });
     const nowSell = cat.sell.length ? cat.sell.join(" · ") : "해당 없음";
