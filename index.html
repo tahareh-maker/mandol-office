@@ -711,6 +711,19 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 }
 .search input::placeholder{color:var(--muted)}
 .search input:focus{border-color:rgba(200,169,106,.45);box-shadow:0 0 0 3px rgba(200,169,106,.08)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.search .clear{
+  display:none;position:absolute;right:7px;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;padding:0;border:0;border-radius:50%;
+  align-items:center;justify-content:center;
+  background:var(--line);color:var(--text-2);font-size:14px;line-height:1;font-weight:500;
+  cursor:pointer;transition:.18s;
+}
+.search.has-val .clear{display:flex}
+.search.has-val input{padding-right:36px}
+.search .clear:hover{background:var(--line-strong);color:var(--text)}
+.area-chips{margin:-4px 0 14px;gap:6px;flex-wrap:wrap;overflow:visible}
+.area-chips .filter{padding:5px 11px;font-size:11px}
 .count{font-size:11px;color:var(--muted);margin:0 0 10px}
 
 .places{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
@@ -725,6 +738,8 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 .place .nm{font-size:14.5px;font-weight:600;letter-spacing:-.02em;margin:5px 0 2px}
 .place .area{font-size:11px;color:var(--muted)}
 .place .desc{font-size:11.5px;color:var(--text-2);line-height:1.55;margin:9px 0 14px;flex:1}
+.place mark{background:rgba(200,169,106,.24);color:inherit;border-radius:3px;padding:0 1px}
+[data-theme="dark"] .place mark{background:rgba(200,169,106,.28);color:#F4E9D6}
 .map{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   padding:8px 11px;border-radius:10px;border:1px solid rgba(21,128,61,.3);
@@ -1290,7 +1305,16 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       <div class="search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
         <input type="search" id="placeSearch" placeholder="이름·동네·메뉴로 검색" aria-label="장소 검색" autocomplete="off">
+        <button class="clear" id="placeClear" type="button" aria-label="검색어 지우기" title="검색어 지우기">×</button>
       </div>
+    </div>
+    <div class="chips area-chips" id="placeAreaFilters" role="group" aria-label="지역·조건 빠른 필터">
+      <button class="filter area on" data-area="all" type="button">전체 지역</button>
+      <button class="filter area" data-area="anyang" type="button">안양·평촌</button>
+      <button class="filter area" data-area="gwacheon" type="button">과천·의왕</button>
+      <button class="filter area" data-area="seoul" type="button">서울</button>
+      <button class="filter area" data-area="local" type="button">부산·지방</button>
+      <button class="filter area" data-area="parking" type="button">주차 가능</button>
     </div>
     <p class="count" id="placeCount"></p>
     <div class="places" id="placeGrid"></div>
@@ -1563,7 +1587,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
 
   <footer>
     <span class="fmono">TTOKDDI OFFICE</span>
-    <span>2026.12.12 08:25 스냅샷 · 공개 정보 기준 · v1.25</span>
+    <span>2026.12.12 08:25 스냅샷 · 공개 정보 기준 · v1.26</span>
   </footer>
 </main>
 
@@ -1730,7 +1754,8 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
     {n:"대구간송미술관", cats:["culture"], area:"수성구 · 대구", note:"국보 신윤복 〈미인도〉 상설전, 겸재 정선 특별전.", q:"대구간송미술관"},
     {n:"압구정 풍월당", cats:["culture"], area:"압구정 · 강남", note:"클래식 음반·서점과 아카데미. 말러 강좌.", q:"풍월당"},
     {n:"여의도 63 고메 스트리트", cats:["food"], area:"여의도 · 영등포", note:"63스퀘어 지하 식당가 13곳 — 라멘야 시마·서령·비스트로 산호·까폼·고현·스시츠카무·난포·파르노. 퐁피두 관람 뒤 식사 동선.", q:"여의도 63스퀘어 고메스트리트"},
-    {n:"박신우제면소", cats:["food"], area:"경주 · 경북", note:"경주 여행 때 들를 제면소. 방문 전 영업시간 재확인.", q:"경주 박신우제면소"}
+    {n:"박신우제면소", cats:["food"], area:"경주 · 경북", note:"경주 여행 때 들를 제면소. 방문 전 영업시간 재확인.", q:"경주 박신우제면소"},
+    {n:"타라코소바 (해운대본점)", cats:["food"], area:"해운대 · 부산", note:"명란크림소바·명란들기름소바·명란츠케멘 전문. 월~토 11:00~18:30(브레이크 15:10~16:00, 일 휴무). 인근 이마트 해운대점·유료주차장 이용.", q:"부산 타라코소바"}
   ];
 
   const WORK = [
@@ -2195,34 +2220,129 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
   });
 
   /* places */
-  const state = {cat:"all", q:""};
+  const state = {cat:"all", area:"all", q:""};
   const CATNAME = {food:"맛집·카페", wine:"와인", culture:"공연·전시"};
+
+  /* 지역·조건 빠른 필터 그룹 — area·note 키워드로 묶는다 */
+  const AREA_GROUPS = {
+    anyang:   ["안양","평촌","범계","명학","댕리단길","갈산동","군포","금정"],
+    gwacheon: ["과천","의왕","백운호수"],
+    seoul:    ["서울","서촌","광화문","명동","북촌","원서동","청담","여의도","양재천","충무로"],
+    local:    ["부산","해운대","경주","제주","수원","광교","대구"]
+  };
+
+  /* 한글 초성 추출 — 초성만 쳐도 찾게 */
+  const CHO_LIST = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  function chosung(str){
+    let out = "";
+    for(let i = 0; i < str.length; i++){
+      const c = str.charCodeAt(i);
+      if(c >= 0xAC00 && c <= 0xD7A3) out += CHO_LIST[Math.floor((c - 0xAC00) / 588)];
+      else out += str.charAt(i);
+    }
+    return out;
+  }
+  function isChoToken(t){ return /^[\u3131-\u314E]+$/.test(t); }
+
+  /* 검색어 → 소문자 토큰 배열 (공백으로 나누고 모두 포함 = AND) */
+  function placeTokens(){
+    return (state.q || "").trim().toLowerCase().split(/\s+/).filter(function(t){ return t.length > 0; });
+  }
+
+  function placeMatch(p, tokens){
+    if(!tokens.length) return true;
+    const hay = (p.n + " " + p.area + " " + p.note + " " + (p.q || "")).toLowerCase();
+    const hayCho = chosung(hay);
+    return tokens.every(function(t){
+      return isChoToken(t) ? hayCho.indexOf(t) !== -1 : hay.indexOf(t) !== -1;
+    });
+  }
+
+  function areaMatch(p){
+    if(state.area === "all") return true;
+    const note = p.note || "";
+    if(state.area === "parking"){
+      /* note에 주차 정보가 있고, '주차 불가'뿐이며 대체 주차 수단도 없으면 뺀다 */
+      return note.indexOf("주차") !== -1 &&
+        !(/주차\s*불가/.test(note) && !/(주차장|유료주차|공영주차|무료 주차)/.test(note));
+    }
+    const kws = AREA_GROUPS[state.area] || [];
+    const hay = p.area + " " + note;
+    return kws.some(function(k){ return hay.indexOf(k) !== -1; });
+  }
+
+  /* 매칭 키워드 하이라이트 — 텍스트 먼저 이스케이프해 XSS 차단 */
+  function escHTML(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function markHTML(text, tokens){
+    text = text == null ? "" : String(text);
+    if(!tokens.length || !text) return escHTML(text);
+    const lower = text.toLowerCase();
+    const cho = chosung(text);
+    const hit = [];
+    let any = false;
+    function paint(from, len){
+      for(let k = from; k < from + len && k < text.length; k++) hit[k] = true;
+      any = true;
+    }
+    tokens.forEach(function(t){
+      if(!t) return;
+      if(isChoToken(t)){
+        let i = cho.indexOf(t);
+        while(i !== -1){ paint(i, t.length); i = cho.indexOf(t, i + 1); }
+      } else {
+        const needle = t.toLowerCase();
+        let i = lower.indexOf(needle);
+        while(i !== -1){ paint(i, needle.length); i = lower.indexOf(needle, i + 1); }
+      }
+    });
+    if(!any) return escHTML(text);
+    let out = "", i = 0;
+    while(i < text.length){
+      const on = !!hit[i];
+      let j = i + 1;
+      while(j < text.length && !!hit[j] === on) j++;
+      const seg = escHTML(text.slice(i, j));
+      out += on ? "<mark>" + seg + "</mark>" : seg;
+      i = j;
+    }
+    return out;
+  }
+
+  function syncClearBtn(){
+    const input = el("placeSearch");
+    const box = input && input.parentNode;
+    if(box) box.classList.toggle("has-val", !!state.q);
+  }
 
   function mapURL(p){
     return "https://map.naver.com/p/search/" + encodeURIComponent(p.q || p.n);
   }
 
   function renderPlaces(){
-    const q = state.q.trim().toLowerCase();
+    const tokens = placeTokens();
     const list = PLACES.filter(function(p){
       const inCat = state.cat === "all" || p.cats.indexOf(state.cat) !== -1;
-      const hay = (p.n + " " + p.area + " " + p.note).toLowerCase();
-      return inCat && (!q || hay.indexOf(q) !== -1);
+      return inCat && areaMatch(p) && placeMatch(p, tokens);
     });
     el("placeCount").textContent = list.length + "곳";
     el("wineCard").style.display = (state.cat === "all" || state.cat === "wine") ? "" : "none";
+    syncClearBtn();
 
     if(!list.length){
-      el("placeGrid").innerHTML = '<div class="empty" style="grid-column:1/-1"><b>검색 결과가 없습니다</b>다른 동네 이름이나 메뉴로 찾아보세요.</div>';
+      el("placeGrid").innerHTML = '<div class="empty" style="grid-column:1/-1"><b>검색 결과가 없습니다</b>지역 칩을 「전체 지역」으로 바꾸거나 더 짧은 낱말·초성(예: 부산 소바, ㅌㄹㅋ)으로 찾아보세요.</div>';
       return;
     }
     el("placeGrid").innerHTML = list.map(function(p){
       const cat = CATNAME[p.cats[0]] || "장소";
       return '<article class="place">' +
         '<div class="cat">' + cat + '</div>' +
-        '<div class="nm">' + p.n + '</div>' +
-        '<div class="area">' + p.area + '</div>' +
-        '<p class="desc">' + p.note + '</p>' +
+        '<div class="nm">' + markHTML(p.n, tokens) + '</div>' +
+        '<div class="area">' + markHTML(p.area, tokens) + '</div>' +
+        '<p class="desc">' + markHTML(p.note, tokens) + '</p>' +
         '<a class="map" href="' + mapURL(p) + '" target="_blank" rel="noopener noreferrer">' +
         '<svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>' +
         '네이버 지도</a></article>';
@@ -2237,9 +2357,23 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
       renderPlaces();
     });
   });
+  document.querySelectorAll("#placeAreaFilters .filter").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#placeAreaFilters .filter").forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      state.area = btn.dataset.area || "all";
+      renderPlaces();
+    });
+  });
   el("placeSearch").addEventListener("input", function(e){
     state.q = e.target.value;
     renderPlaces();
+  });
+  el("placeClear").addEventListener("click", function(){
+    state.q = "";
+    el("placeSearch").value = "";
+    renderPlaces();
+    el("placeSearch").focus();
   });
 
   /* ───────── 2026 성과 갈무리 복사 ───────── */
