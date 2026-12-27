@@ -2192,7 +2192,7 @@ details.recs-fold .recs{margin:0;border-top:0;border-top-left-radius:0;border-to
 
   <footer>
     <span class="fmono">TTOKDDI OFFICE</span>
-    <span>2026-12-27 (일) 08:15 스냅샷 · 공개 정보 기준 · v2.2</span>
+    <span>2026-12-27 (일) 08:15 스냅샷 · 공개 정보 기준 · v2.3</span>
   </footer>
 </main>
 <script>
@@ -5023,70 +5023,269 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
   }
 
   function sjGrade(s){
-    if(s >= 95) return "SSS";
-    if(s >= 92) return "S+";
-    if(s >= 89) return "S";
-    if(s >= 86) return "A+";
-    if(s >= 83) return "A";
-    if(s >= 80) return "B+";
-    if(s >= 76) return "B";
-    if(s >= 72) return "C+";
-    if(s >= 68) return "C";
-    return "D+";
+    if(s >= 88) return "S+";
+    if(s >= 81) return "S";
+    if(s >= 74) return "A+";
+    if(s >= 66) return "A";
+    if(s >= 58) return "B+";
+    return "B";
+  }
+  /* 등급별 대략적 위치 — 상위 % 칩에 사용 */
+  function sjRankPct(s){
+    if(s >= 88) return 5;
+    if(s >= 81) return 12;
+    if(s >= 74) return 25;
+    if(s >= 66) return 40;
+    if(s >= 58) return 55;
+    return 75;
   }
 
-  /* 9개 항목 능력치 — 같은 원국이면 항상 같은 점수 (62~97%) */
+  /* 9개 항목 능력치 — 정통 명리(적천수·자평진전·삼명통회) 일반 해석 기준.
+     같은 원국이면 항상 같은 점수. 뻥튀기 없이 48~92%, 중앙값 62~75%.
+     신강약·재관인식·군겁·충형·공망·조후를 항목별로 반영한다. */
   function sjStatList(f, gender){
     const A = sjAnalyze(f);
     const sh = A.share, rel = A.rel, cnt = A.cnt;
     const partner = (gender === "M") ? "재성" : "관성";
-    const clamp = function(v){ return Math.max(62, Math.min(97, Math.round(v))); };
+    const clamp = function(v){ return Math.max(48, Math.min(92, Math.round(v))); };
     const cap = function(v, c){ return Math.min(c, v); };
-    const dayGood = (A.dayTG === "정재" || A.dayTG === "정관" || A.dayTG === "정인" || A.dayTG === "식신");
+    const fl = function(v, c){ return Math.max(-c, Math.min(c, v)); };
 
-    const wealth = 66 + sh.재성 * 70 + sh.식상 * 28 + (A.root.재성 ? 4 : 0)
-      + ((A.monTG === "정재" || A.monTG === "편재") ? 5 : 0) + ((A.dayTG === "정재" || A.dayTG === "편재") ? 3 : 0)
-      - rel["충"] * 1.6 - rel["형"] * 0.8 - (sh.재성 < 0.06 ? 4 : 0) - (sh.재성 > 0.42 ? 3 : 0);
-    const love = 66 + sh[partner] * 50 + sh.식상 * 22
-      + cap(rel["합"] * 2.2 + rel["암합"] * 1.5, 6)
-      + (A.sins["홍염살"] ? 3 : 0) + (A.sins["년살"] ? 2.5 : 0)
-      - rel["충"] * 1.8 - rel["형"] * 1.0 - rel["원진"] * 0.6 + (dayGood ? 3 : 0);
-    const social = 66 + cap(A.goodSins * 2.4, 12) + cap(A.cheoneul * 2.2, 5)
-      + sh.인성 * 28 + sh.비겁 * 16 + (A.root.인성 ? 2 : 0)
-      + ((A.samhap + A.banghap) > 0 ? 1.5 : 0)
-      - rel["형"] * 1.0 - rel["해"] * 1.0 - rel["원진"] * 0.6;
-    const career = 66 + sh.관성 * 46 + sh.인성 * 22 + sh.식상 * 22
-      + (A.root.관성 ? 3 : 0) + (A.root.식상 ? 2 : 0) + (A.root.인성 ? 2 : 0)
-      + (["정관", "편관", "정인", "편인", "식신", "상관"].indexOf(A.monTG) >= 0 ? 4 : 0)
-      - (sh.관성 < 0.05 ? 4 : 0) - (A.monChung ? 2.5 : 0) - rel["충"] * 1.0
-      + (A.cheoneul ? 2 : 0) + ((A.sins["문창귀인"] || A.sins["학당귀인"]) ? 2 : 0);
-    const spouse = 66 + sh[partner] * 34 + (sjTgGroup(A.dayTG) === partner ? 7 : 0) + (dayGood ? 4 : 0)
-      + cap(A.dayHap * 4.5, 9) + cap(A.dayAmhap * 2.5, 5) + (A.samhap > 0 ? 2 : 0)
-      - cap(A.dayChung * 7, 14) - cap(A.dayHyeong * 3, 9) - cap(A.dayPa * 1.5, 3)
-      - cap(A.dayHae * 1.5, 3) - cap(A.dayWonjin * 1.5, 3);
-    let late = 66 + sh.식상 * 16 + sh.재성 * 16 + sh.인성 * 14 + (f.isShinwang ? 2 : 0)
-      + (A.zeroEls.length === 0 ? 2 : 0) - A.zeroEls.length * 1.4 - A.overEls.length * 1.2;
-    if(A.hourC){
-      if(["식신", "정재", "정관", "정인"].indexOf(A.hourTG) >= 0) late += 6;
-      else if(["식상", "재성", "관성", "인성"].indexOf(sjTgGroup(A.hourTG)) >= 0) late += 3;
-      else late += 1;
-      if(["식신", "정재", "정관", "정인"].indexOf(A.hourStemTG) >= 0) late += 3.5;
-      if(A.hourRoot) late += 3;
-      if(A.hourChung) late -= 4.5;
-      if(A.hourHap) late += 2.5;
-      if(["장생", "관대", "건록", "제왕", "쇠"].indexOf(A.hourC.unseong) >= 0) late += 2.5;
-    } else {
-      late += (A.dayHap ? 1.5 : 0) - (A.dayChung ? 2 : 0);
+    const cols = f.cols || [];
+    const dayC = A.dayC, monC = A.monC, hourC = A.hourC;
+    const hasHour = !!hourC;
+    const sup = sh.비겁 + sh.인성;           /* 신강/신약 축 — 균형 원국이면 0.40 */
+    const sIdx = sup - 0.40;
+    const strong = sIdx >= 0.08;
+    const weak = sIdx <= -0.10;
+    const neutral = !strong && !weak;
+    const dayEl = SJ.STEM_ELEM[f.dayStem];
+
+    /* 공망(일주 기준) — 일주를 뺀 기둥의 지지가 공망에 들면 작용이 약해진다 */
+    let gongDay = 0;
+    [0, 2, 3].forEach(function(i){ if(cols[i] && cols[i].inDayGongmang) gongDay++; });
+
+    /* 특정 십성 그룹의 투출(천간) · 지지 본기 자리 · 충형공망 */
+    function stemHas(g){ let n = 0; [0, 2, 3].forEach(function(i){ if(cols[i] && sjTgGroup(cols[i].stemTG) === g) n++; }); return n; }
+    function pillarRel(i, t){ return !!(cols[i] && cols[i].rels && cols[i].rels.indexOf(t) >= 0); }
+    function groupHits(g, t){
+      let n = 0;
+      [0, 1, 2, 3].forEach(function(i){
+        const c = cols[i]; if(!c) return;
+        if(sjTgGroup(c.branchTG) !== g) return;
+        if(t === "공망"){ if(c.inDayGongmang) n++; return; }
+        if((c.rels || []).indexOf(t) >= 0) n++;
+      });
+      return n;
     }
-    const mental = 66 + A.strength * 18 + cap(A.rootCnt * 2.0, 8) + sh.인성 * 22 + sh.비겁 * 12
-      - rel["충"] * 2.6 - rel["형"] * 1.4 - rel["파"] * 0.8 - rel["해"] * 0.8
-      - (sh.관성 > 0.36 ? 2.5 : 0) + (A.zeroEls.length === 0 ? 2 : 0) - (A.zeroEls.length >= 2 ? 2 : 0);
-    const charm = 66 + sh.식상 * 30
-      + (A.sins["홍염살"] ? 4.5 : 0) + (A.sins["년살"] ? 3.5 : 0) + (A.sins["화개살"] ? 1.5 : 0)
-      + cap(A.stemHap * 1.8, 4) + cap((rel["합"] + rel["암합"]) * 1.2, 5)
-      + (cnt[1] + cnt[4]) * 1.2 - rel["충"] * 0.8;
-    const grit = 66 + sh.비겁 * 44 + sh.인성 * 14 + A.strength * 16 + cnt[2] * 1.6
-      + (A.sins["양인살"] ? 4 : 0) + cap(A.rootCnt * 1.5, 6) - sh.식상 * 12 - rel["합"] * 1.0;
+    function existsTG(tg){ return cols.some(function(c){ return c && (c.stemTG === tg || c.branchTG === tg); }); }
+
+    /* 조후 — 겨울엔 火, 여름엔 水 */
+    const monB = monC ? monC.b : null;
+    const winter = (monB === 11 || monB === 0 || monB === 1);
+    const summer = (monB === 5 || monB === 6 || monB === 7);
+    const fireN = cnt[1], waterN = cnt[4];
+    const joohuBad = (winter && fireN === 0) || (summer && waterN === 0);
+    const joohuGood = (winter && fireN >= 1) || (summer && waterN >= 1);
+    const hotcold = (fireN === 0) || (waterN === 0);
+
+    /* 재고(辰戌丑未) · 도화(子午卯酉) */
+    const BR_STORAGE = [4, 10, 1, 7], BR_PEACH = [0, 6, 3, 9];
+    let storageN = 0, peachN = 0;
+    [0, 1, 2, 3].forEach(function(i){
+      if(!cols[i]) return;
+      if(BR_STORAGE.indexOf(cols[i].b) >= 0) storageN++;
+      if(BR_PEACH.indexOf(cols[i].b) >= 0) peachN++;
+    });
+
+    const dayGood = (A.dayTG === "정재" || A.dayTG === "정관" || A.dayTG === "정인" || A.dayTG === "식신");
+    const dayTGGroup = sjTgGroup(A.dayTG);
+    const heesin = strong ? ["식상", "재성", "관성"] : (weak ? ["비겁", "인성"] : ["식상", "재성", "관성", "인성"]);
+    const dayHeesin = heesin.indexOf(dayTGGroup) >= 0;
+    const dayGz = dayC ? (SJ.STEMS[dayC.s] + SJ.BRANCHS[dayC.b]) : "";
+    const isGwangang = ["庚辰", "庚戌", "壬辰", "戊戌"].indexOf(dayGz) >= 0;
+    const isBaekho = ["甲辰", "乙巳", "丙午", "丁未", "戊申", "己酉", "庚戌", "辛亥", "壬子", "癸丑"].indexOf(dayGz) >= 0;
+
+    /* 관살혼잡 — 정관과 편관이 함께 드러남 */
+    const hasJeonggwan = existsTG("정관"), hasPyeongwan = existsTG("편관");
+    const gwansalMixed = hasJeonggwan && hasPyeongwan;
+    const hasPyeonin = existsTG("편인"), hasSiksin = existsTG("식신");
+
+    /* ① 재물복 — 재성 개수만으로 올리지 않는다 */
+    let wealth = 63;
+    if(strong || neutral){
+      if(sh.재성 >= 0.14 && sh.재성 <= 0.34) wealth += strong ? 7 : 6;
+      else if(sh.재성 >= 0.08) wealth += 3;
+    }
+    /* 식상생재(재로 가는 통로) */
+    if(sh.식상 >= 0.10 && sh.재성 >= 0.10) wealth += strong ? 7 : 5;
+    else if(sh.식상 >= 0.06 && sh.재성 >= 0.06) wealth += 3;
+    wealth += cap(stemHas("재성") * 2.5, 4);
+    if(A.root.재성) wealth += 3;
+    wealth += cap(storageN * 1.5, 4);
+    /* 재격이 갖춰진 구조 — 신강·식상생재·투출·통근이 함께 맞을 때만 */
+    if((strong || neutral) && sh.식상 >= 0.12 && sh.재성 >= 0.14 && A.root.재성 && stemHas("재성") > 0 && !weak) wealth += 3;
+    /* 재다신약 — 큰 감점 */
+    if(weak && sh.재성 >= 0.22) wealth -= cap(11 + (sh.재성 - 0.22) * 45, 18);
+    else if(weak && sh.재성 >= 0.16) wealth -= 5;
+    /* 군겁쟁재 — 들어와도 새는 구조 */
+    if(sh.비겁 >= 0.22 && sh.재성 >= 0.10 && sh.관성 < 0.10){
+      wealth -= 8;
+      if(stemHas("재성") > 0) wealth -= 4;
+      if(sh.비겁 >= 0.30) wealth -= 3;
+    }
+    /* 재성 충·형·공망·파해 */
+    wealth -= cap(groupHits("재성", "충") * 3 + groupHits("재성", "형") * 1.5 + groupHits("재성", "공망") * 2.5
+      + groupHits("재성", "파") * 1 + groupHits("재성", "해") * 1, 8);
+    /* 무재 — 단, 식상·인성으로 대체 생조가 있으면 완충 */
+    if(sh.재성 < 0.05){
+      wealth -= 8;
+      if(sh.식상 >= 0.18) wealth += 4;
+      if(sh.인성 >= 0.18) wealth += 2;
+    }
+    if(joohuBad) wealth -= 2;
+    wealth -= cap(rel["충"] * 0.8, 3);
+
+    /* ② 연애복 */
+    let love = 65;
+    love += fl((sh[partner] - 0.19) * 28, 8);
+    love += fl((sh.식상 - 0.19) * 14, 5);
+    love += cap(peachN * 1.8, 6);
+    love += cap(A.dayHap * 4, 6) + cap(A.dayAmhap * 2, 3);
+    if(A.sins["홍염살"]) love += 2.5;
+    if(A.sins["년살"]) love += 2;
+    if(A.dayHap && sh[partner] >= 0.14 && sh.식상 >= 0.14) love += 3;
+    if(sh[partner] < 0.05) love -= 7;
+    else if(sh[partner] < 0.09) love -= 3;
+    if(gwansalMixed) love -= 4;
+    if(gender !== "M" && sh.관성 >= 0.30) love -= 5;
+    if(gender === "M" && sh.재성 >= 0.30) love -= 4;
+    love -= cap(A.dayChung * 6, 8) + cap(A.dayHyeong * 3, 5) + cap(A.dayWonjin * 2.5, 4)
+      + cap(A.dayPa * 1.5, 2) + cap(A.dayHae * 1.5, 2);
+    love -= (A.monChung ? 2 : 0) + (pillarRel(2, "형") ? 1 : 0);
+    love -= cap(rel["충"] * 1.2, 4);
+
+    /* ③ 인복 */
+    let social = 65;
+    social += fl((sh.인성 - 0.19) * 18, 5);
+    social += cap(A.cheoneul * 3, 5) + cap(A.goodSins * 0.7, 5);
+    social += cap((rel["합"] + rel["암합"]) * 1.8, 5) + cap(A.stemHap * 1.5, 3);
+    if(A.zeroEls.length === 0) social += 3;
+    if(A.zeroEls.length >= 2) social -= 5;
+    else if(A.zeroEls.length === 1) social -= 1;
+    if(A.overEls.length) social -= 2;
+    if(sh.인성 >= 0.32) social -= 6;      /* 인성 과다 — 독선·고립 */
+    if(sh.비겁 >= 0.32) social -= 2;
+    if(hasPyeonin && hasSiksin) social -= 3;   /* 편인도식 */
+    social -= cap(rel["충"] * 1.5 + rel["형"] * 0.8, 5);
+    if(A.cheoneul >= 1 && A.zeroEls.length === 0 && rel["충"] === 0) social += 3;
+
+    /* ④ 직업복 */
+    let career = 64;
+    career += fl((sh.관성 - 0.19) * 20, 5);
+    career += fl((sh.인성 - 0.19) * 12, 3);
+    career += fl((sh.식상 - 0.19) * 12, 3);
+    if(sh.관성 >= 0.10 && sh.인성 >= 0.10) career += 5;     /* 관인상생 */
+    if(sh.관성 >= 0.22 && sh.식상 >= 0.12) career += 4;     /* 식상제살 */
+    if(A.root.관성) career += 2.5;
+    if(stemHas("관성") > 0) career += 2;
+    if(strong && (sh.관성 >= 0.10 || sh.식상 >= 0.12)) career += 3;
+    if(weak && sh.관성 >= 0.24) career -= 10;               /* 신약관살과다 */
+    else if(weak && sh.관성 >= 0.16) career -= 4;
+    if(gwansalMixed) career -= 5;                            /* 관살혼잡 */
+    if(A.monChung) career -= 4;
+    if(pillarRel(2, "형")) career -= 2;                      /* 월지 형 */
+    if(sh.관성 < 0.05){
+      career -= 5;
+      if(sh.식상 >= 0.20 || sh.재성 >= 0.20) career += 2;
+    }
+    if(A.cheoneul) career += 1.5;
+    if(A.sins["문창귀인"] || A.sins["학당귀인"]) career += 2;
+    if(sh.관성 >= 0.10 && sh.인성 >= 0.10 && A.root.관성 && stemHas("관성") > 0 && !A.monChung) career += 2.5;
+    career -= cap(rel["충"] * 0.8, 3);
+    if(joohuBad) career -= 1.5;
+
+    /* 5 배우자복 — 일지(배우자궁) 안정성이 핵심 */
+    let spouse = 64;
+    if(dayGood) spouse += 5;
+    else if(A.dayTG === "편재" || A.dayTG === "편관" || A.dayTG === "편인") spouse += 1;
+    if(dayTGGroup === partner) spouse += 4;
+    if(dayHeesin) spouse += 3; else spouse -= 2;
+    spouse += cap(A.dayHap * 4, 5) + cap(A.dayAmhap * 2, 2);
+    spouse -= cap(A.dayChung * 9, 14) + cap(A.dayHyeong * 4, 8) + cap(A.dayPa * 2, 3)
+      + cap(A.dayHae * 1.5, 2) + cap(A.dayWonjin * 3, 5);
+    spouse -= cap(groupHits(partner, "공망") * 3 + groupHits(partner, "충") * 2, 5);
+    spouse += fl((sh[partner] - 0.19) * 10, 3);
+    if(dayC && dayC.inDayGongmang) spouse -= 4;
+    if(dayGood && dayHeesin && A.dayHap && !A.dayChung) spouse += 2.5;
+
+    /* 6 말년복 — 시주 안정 */
+    let late = 64;
+    if(hourC){
+      const hg = sjTgGroup(A.hourTG);
+      if(["식신", "정재", "정관", "정인"].indexOf(A.hourTG) >= 0) late += 6;
+      else if(A.hourTG === "편관" || A.hourTG === "상관" || A.hourTG === "겁재") late -= 2;
+      else late += 1;
+      if(["식신", "정재", "정관", "정인"].indexOf(A.hourStemTG) >= 0) late += 3;
+      else if(A.hourStemTG === "편관" || A.hourStemTG === "상관" || A.hourStemTG === "겁재") late -= 1.5;
+      if(A.hourRoot) late += 3.5; else late -= 1;
+      if(heesin.indexOf(hg) >= 0) late += 2;
+      late += cap(A.hourHap * 2.5, 3);
+      late -= cap(A.hourChung * 5, 8);
+      if(pillarRel(0, "형")) late -= 2.5;
+      if(pillarRel(0, "원진")) late -= 1.5;
+      if(pillarRel(0, "파") || pillarRel(0, "해")) late -= 1.5;
+      if(hourC.inDayGongmang) late -= 5;
+      if(["장생", "관대", "건록", "제왕", "쇠"].indexOf(hourC.unseong) >= 0) late += 2.5;
+      else if(["사", "병", "묘", "절"].indexOf(hourC.unseong) >= 0) late -= 1.5;
+      if(hg === "겁재" && sh.재성 >= 0.10) late -= 3;   /* 시지 겁재 극재 */
+      if(["식신", "정재", "정관", "정인"].indexOf(A.hourTG) >= 0 && A.hourRoot && A.hourHap && !A.hourChung) late += 2.5;
+    }
+    late -= cap(A.zeroEls.length * 1.5, 4) + (A.overEls.length ? 1 : 0);
+    if(!hasHour) late += 0; /* 시간 모름 — 중립 */
+
+    /* 7 멘탈 */
+    let mental = 66;
+    if(neutral) mental += 6; else if(strong) mental += 3; else mental -= 3;
+    mental += fl((sh.인성 - 0.19) * 18, 6);
+    mental += fl((sh.비겁 - 0.19) * 8, 3);
+    if(A.rootCnt >= 2) mental += 2.5;
+    if(A.rootCnt === 0) mental -= 4;
+    if(joohuGood) mental += 2.5;
+    if(joohuBad) mental -= 3.5;
+    if(hotcold) mental -= 1.5;
+    if(weak && sh.관성 >= 0.22) mental -= 6.5;   /* 신약 + 관살 압박 */
+    mental -= cap(rel["충"] * 2.5 + rel["형"] * 1.5 + rel["원진"] * 1.0 + rel["귀문"] * 0.7 + A.stemChung * 1.5, 8.5);
+    if(A.zeroEls.length >= 2) mental -= 2.5;
+    if(A.overEls.length) mental -= 2;
+    if(neutral && sh.인성 >= 0.14 && A.rootCnt >= 2 && rel["충"] === 0 && rel["형"] <= 1 && !joohuBad) mental += 3;
+
+    /* 8 매력 — 식상·도화·화개·금수상관 등 표현력·개성 */
+    let charm = 63;
+    charm += fl((sh.식상 - 0.19) * 22, 8);
+    if(sh.식상 < 0.05) charm -= 3;
+    if(existsTG("상관")) charm += 2;
+    charm += cap(peachN * 1.8, 6);
+    if(A.sins["홍염살"]) charm += 3.5;
+    if(A.sins["년살"]) charm += 2;
+    if(A.sins["화개살"]) charm += 1.5;
+    if(dayEl === 3 && waterN >= 2) charm += 5;   /* 금수상관 */
+    charm += cap(A.stemHap * 1.8, 3.5) + cap((rel["합"] + rel["암합"]) * 1.2, 3.5);
+    charm -= cap(rel["충"] * 0.8, 3);
+    if(sh.비겁 >= 0.34) charm -= 2;
+
+    /* 9 고집 — 비겁·양인·괴강·백호·편인·오행 편중 */
+    let grit = 60;
+    grit += fl((sh.비겁 - 0.19) * 34, 10);
+    if(sh.인성 >= 0.26) grit += 3;
+    if(sh.식상 >= 0.30) grit -= 3;
+    if(A.sins["양인살"]) grit += 5;
+    if(isGwangang || isBaekho) grit += 5;
+    if(hasPyeonin) grit += 2;
+    if(A.maxCnt >= 5) grit += 6; else if(A.maxCnt >= 4) grit += 3;
+    if(strong) grit += 2;
+    if(A.rootCnt >= 3) grit += 2;
+    grit -= cap(rel["합"] * 1.0, 3);
 
     const raw = [
       {key:"wealth", emoji:"💰", label:"재물복", score:clamp(wealth)},
@@ -5102,7 +5301,7 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     let top = 0;
     raw.forEach(function(it, i){ it.grade = sjGrade(it.score); if(it.score > raw[top].score) top = i; });
     const topScore = raw[top].score;
-    const rankPct = Math.max(1, Math.round((100 - topScore) * 0.6));
+    const rankPct = sjRankPct(topScore);
     return {list: raw, top: top, topScore: topScore, rankPct: rankPct, A: A};
   }
 
@@ -5121,7 +5320,7 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         '<div class="sj-st-bar" role="img" aria-label="' + it.label + ' ' + it.score + '%"><i style="width:' + it.score + '%"><em>' + it.score + '%</em></i></div>' +
         '<span class="sj-st-gr">' + it.grade + '</span></div>';
     });
-    h += '</div><p class="sj-st-note">명리 구조(오행·십성·근기·합충) 기준 참고 지표</p></section>';
+    h += '</div><p class="sj-st-note">명리 구조(신강약·재관인식·군겁·충형·공망·조후) 기준 참고 지표</p></section>';
     return h;
   }
 
@@ -5156,8 +5355,9 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     const tip = lack.length
       ? '채울 것: ' + lack.map(function(e){ return '<b>' + SJ_EL[e] + '</b> — ' + SJ_EL_TIP[e]; }).join(' / ') + '.'
       : '과한 ' + SJ_EL[A.maxEl] + '에 치우치지 않도록 속도를 늦추고, 다른 오행의 활동을 섞어 두면 균형이 잡힙니다.';
-    const strTxt = A.strength > 0.1 ? '신강 — 일간의 기세가 강해 주도·밀어붙임이 통하지만, 남의 말을 듣는 자리를 남겨 두세요.'
-      : (A.strength < -0.1 ? '신약 — 주변 기세가 커서 기대고 협력할 때 힘이 납니다. 무리한 확장보다 내 편을 만드는 일이 먼저.'
+    const supSh = A.share.비겁 + A.share.인성;   /* v2.3: 신강·중화·신약 판정을 스탯과 같은 기준으로 통일 */
+    const strTxt = supSh >= 0.48 ? '신강 — 일간의 기세가 강해 주도·밀어붙임이 통하지만, 남의 말을 듣는 자리를 남겨 두세요.'
+      : (supSh <= 0.30 ? '신약 — 주변 기세가 커서 기대고 협력할 때 힘이 납니다. 무리한 확장보다 내 편을 만드는 일이 먼저.'
       : '중화 — 지지 세력이 균형을 이뤄 상황에 따라 힘을 조절할 수 있습니다.');
     const elNums = SJ_EL.map(function(ch, e){ return ch + f.cnt[e]; }).join(' ');
     h += '<div class="sj-rd"><div class="sj-rd-h"><span class="ico">⚖️</span>오행 균형 <span class="sub">' + elNums + '</span></div>' +
@@ -5288,28 +5488,33 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       else if(it.type === "암합") gw = 4;
       else if(it.type === "삼합") gw = 7;
       else if(it.type === "방합") gw = 4;
-      else if(it.type === "천간충" || it.type === "충") bw = 3;
-      else if(it.type === "형") bw = 2;
-      else if(it.type === "원진") bw = 1.5;
-      else bw = 1;
+      else if(it.type === "천간충" || it.type === "충") bw = 4;
+      else if(it.type === "형") bw = 2.5;
+      else if(it.type === "원진") bw = 2;
+      else bw = 1.2;
       it.gw = gw; it.bw = bw;
       if(it.kind === "good"){ good += gw; goodList.push(it); } else { bad += bw; badList.push(it); }
     });
 
-    /* 오행 상호 보완 */
+    const clampR = function(v){ return Math.max(40, Math.min(90, Math.round(v))); };
+
+    /* 오행 상호 보완 — 결핍을 상대가 채우면 가점, 둘 다 비었거나 함께 과하면 감점 */
     const fills = [], fillsB = [], excessConf = [];
-    let cover = 0, needTot = 0, bonus = 0;
+    let fillN = 0, lackN = 0, excessN = 0, dev = 0;
     for(let e = 0; e < 5; e++){
       const na = Math.max(0, 2 - A.cnt[e]), nb = Math.max(0, 2 - B.cnt[e]);
       const ca = Math.min(na, B.cnt[e]), cb = Math.min(nb, A.cnt[e]);
-      needTot += na + nb; cover += ca + cb;
       if(ca > 0) fills.push({el:e, need:A.cnt[e], got:B.cnt[e]});
       if(cb > 0) fillsB.push({el:e, need:B.cnt[e], got:A.cnt[e]});
-      if(A.cnt[e] === 0 && B.cnt[e] >= 2) bonus += 4;
-      if(B.cnt[e] === 0 && A.cnt[e] >= 2) bonus += 4;
-      if((A.cnt[e] >= 4 && B.cnt[e] >= 2) || (B.cnt[e] >= 4 && A.cnt[e] >= 2)) excessConf.push(e);
+      if(ca >= 2 || cb >= 2) fillN++;
+      else if(ca >= 1 || cb >= 1) fillN += 0.5;
+      if(A.cnt[e] === 0 && B.cnt[e] === 0) lackN++;
+      if((A.cnt[e] >= 4 && B.cnt[e] >= 3) || (B.cnt[e] >= 4 && A.cnt[e] >= 3)){
+        excessConf.push(e); excessN++;
+      }
+      dev += Math.abs(A.cnt[e] + B.cnt[e] - 3.2);
     }
-    const elScore = Math.max(35, Math.min(97, Math.round((needTot ? 100 * cover / needTot : 100) + bonus)));
+    const elScore = clampR(59 + Math.min(16, fillN * 5) - lackN * 5 - excessN * 6 - Math.max(0, dev - 5.5) * 0.8);
 
     /* 에너지 방향 · 원국 안정감 */
     const dirMod = (((SJ.STEM_ELEM[B.dayStem] - SJ.STEM_ELEM[A.dayStem]) % 5) + 5) % 5;
@@ -5318,7 +5523,6 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       : dirMod === 0 ? "두 일간이 같은 오행 — 동기. 같은 언어로 잘 통하지만 고집도 겹칩니다."
       : dirMod === 3 ? "상대 일간이 내 일간을 극(剋) — 압박·간섭으로 느껴질 수 있습니다."
       : "내 일간이 상대 일간을 극(剋) — 내가 주도권을 쥐기 쉽습니다.";
-    const dirAdj = dirMod === 4 ? 8 : dirMod === 1 ? 5 : dirMod === 0 ? 6 : dirMod === 3 ? -6 : 2;
     function stability(f){
       let sc = 100;
       const cols = f.cols.filter(Boolean);
@@ -5349,19 +5553,24 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     const hp = {"천간합":0, "육합":0, "암합":0, "삼합":0, "방합":0, "천간충":0, "충":0, "형":0, "원진":0};
     items.forEach(function(it){ if(hp[it.type] !== undefined) hp[it.type] += 1; });
     const charmCnt = (aA.sins["홍염살"] ? 1 : 0) + (aB.sins["홍염살"] ? 1 : 0) + (aA.sins["년살"] ? 1 : 0) + (aB.sins["년살"] ? 1 : 0);
-    const expSum = (aA.share.식상 + aB.share.식상) * 26;
+    const expSum = ((aA.share.식상 + aB.share.식상) - 0.38) * 22;
 
-    const clampR = function(v){ return Math.max(35, Math.min(97, Math.round(v))); };
-    const comm = clampR(46 + hp.천간합 * 7 + hp.육합 * 3.5 + hp.삼합 * 3 + hp.방합 * 2 + expSum
-      + (dirMod === 4 ? 6 : dirMod === 1 ? 4 : dirMod === 0 ? 7 : dirMod === 3 ? -4 : 0)
-      - hp.천간충 * 6 - hp.충 * 2.5 - hp.형 * 1.5);
-    const attr = clampR(46 + hp.천간합 * 8 + hp.암합 * 5 + hp.육합 * 4.5 + hp.삼합 * 2.5 + charmCnt * 3.5
-      + (dirMod === 4 ? 9 : dirMod === 1 ? 5 : dirMod === 0 ? 6 : dirMod === 3 ? -5 : 1)
-      - hp.충 * 4 - hp.형 * 2 - hp.원진 * 1.5 - hp.천간충 * 3);
-    const real = clampR(48 + (elScore - 50) * 0.30 + (stabScore - 55) * 0.30 + dirAdj
-      + (aA.share.관성 + aB.share.관성 + aA.share.재성 + aB.share.재성) * 10
-      - hp.충 * 1.5 - hp.형 * 1);
-    const total = Math.round((comm + attr + real + elScore) / 4);
+    const comm = clampR(60 + Math.min(18, hp.천간합 * 6 + hp.육합 * 3.5 + hp.삼합 * 2.5 + hp.방합 * 1.5) + expSum
+      + (dirMod === 4 ? 4 : dirMod === 1 ? 2 : dirMod === 0 ? 3 : dirMod === 3 ? -4 : -1)
+      - hp.천간충 * 5 - hp.충 * 2.5 - hp.형 * 1.5 - hp.원진 * 1.0);
+    const attr = clampR(55 + Math.min(20, hp.천간합 * 7 + hp.암합 * 5 + hp.육합 * 4 + hp.삼합 * 2) + charmCnt * 2.5
+      + (dirMod === 4 ? 6 : dirMod === 1 ? 3 : dirMod === 0 ? 4 : dirMod === 3 ? -5 : -1)
+      - hp.충 * 3.5 - hp.형 * 2 - hp.원진 * 1.8 - hp.천간충 * 3);
+    const real = clampR(61 + (elScore - 64) * 0.40 + (stabScore - 73) * 0.40
+      + (dirMod === 4 ? 3 : dirMod === 1 ? 2 : dirMod === 0 ? 2 : dirMod === 3 ? -3 : -1)
+      + ((aA.share.관성 + aB.share.관성 + aA.share.재성 + aB.share.재성) - 0.76) * 12
+      - hp.충 * 2 - hp.형 * 1.2 - hp.원진 * 1);
+    /* 종합 — 4개 영역 평균에 합·충 순균형(net)을 반영해 극단만 희소하게 */
+    const avgArea = (comm + attr + real + elScore) / 4;
+    const net = good - bad;
+    let total = Math.round(64 + (avgArea - 63.3) * 0.70 + (net - 4.3) * 0.45);
+    if(total > 76) total = Math.min(total, Math.round(avgArea) + 8);   /* 80+ 는 4개 영역도 함께 높아야 */
+    total = clampR(total);
 
     /* 강점 2줄 · 부딪히기 쉬운 지점 2줄 */
     const fillTxt = [];
@@ -5388,7 +5597,7 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         {name:"대화·호흡", score:comm}, {name:"끌림·감정", score:attr},
         {name:"현실·가치관", score:real}, {name:"오행 보완", score:elScore}
       ],
-      total: total, strengths: strengths.slice(0, 2), cautions: cautions.slice(0, 2),
+      total: total, good: good, bad: bad, strengths: strengths.slice(0, 2), cautions: cautions.slice(0, 2),
       stabA: stabA, stabB: stabB, elScore: elScore
     };
   }
@@ -5433,7 +5642,7 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       '<div class="sj-cm-box s"><div class="sj-cap">강점</div><ul>' + C.strengths.map(function(x){ return '<li><b>' + x.h + '</b> — ' + x.b + '</li>'; }).join("") + '</ul></div>' +
       '<div class="sj-cm-box w"><div class="sj-cap">부딪히기 쉬운 지점</div><ul>' + C.cautions.map(function(x){ return '<li><b>' + x.h + '</b> — ' + x.b + '</li>'; }).join("") + '</ul></div></div>';
 
-    h += '<p class="sj-st-note">명리 구조(오행·십성·근기·합충) 기준 참고 지표 — 단정하지 않습니다</p></section>';
+    h += '<p class="sj-st-note">명리 구조(신강약·재관인식·군겁·충형·공망·조후) 기준 참고 지표 — 단정하지 않습니다</p></section>';
     return h;
   }
 
