@@ -1,19 +1,20 @@
 # TTOKDDI OFFICE (똑띠 비서실)
 
-영주 님의 개인 대시보드. 순수 HTML/CSS/JS 한 파일로 동작하며 빌드가 필요 없습니다.
+영주 님의 개인 대시보드. 순수 HTML/CSS/JS 한 파일(v2.0)로 동작하며 빌드·외부 CDN 없이 자체 완결됩니다.
 
-## 구성
-- 6탭: 빛나는 오늘 · 투자 · 보관함 · 업무 · 영어 노트 · 사주 노트. 첫 탭 라벨은 600px 미만에서 `오늘`로 줄어든다.
-- 헤더 우측 `서재` 버튼 — `Alt Tab Read`(https://alttabread.com/)를 새 탭으로 연다(480px 이하는 날짜 칩 대신 이 버튼이 남는다).
-- 영어 노트 탭: `Alt Tab Read` 고정 리소스 카드 + **추천 원서 4권 카드**(각 책 제목·작가·연도·난이도·한줄 이유·직링크). 두 카드 모두 `MANDOL:FIXED-RES` 주석으로 표시되어 아침 자동 업데이트에서도 유지된다.
-- `icon.png` — 아이폰 홈 화면 아이콘
-- 데이터는 `index.html` 안의 `TODAY`, `UPCOMING`, `BRIEF`, `DECISIONS`, `ACTIONS`, `MARKET`, `STOCKS`, `WATCH`, `PLACES`, `WORK`, `SAJU`, `EN` 배열에서 수정합니다.
-- 투자 탭: `ACTIONS`(맨 위 신호등 3개) · `MARKET`(시장 타일, `chg`는 전일 대비 %) · `STOCKS`(보유 종목, `pl`=손익 상태 라벨) · `WATCH`(추매·신규 고민, 현재가 vs `tgt` 목표 타점).
-  `pl.label`은 ‘수익권 / 본전 부근 / 손실 -OO% / 큰 손실 -OO% / 수면 모드’처럼 상태와 대략적 %만 쓰고, 평단 금액·보유 수량은 절대 넣지 않습니다.
-- 결정 대기 체크 상태는 브라우저 `localStorage`(`mandol.office.decisions.v1`)에만 저장됩니다.
-- 사주 노트: `SAJU` 배열(그룹 `basic` / `sipsung` / `un`, 7단계 로드맵 + 단계별 카드). 카드 익힘 체크는 `localStorage`(`mandol.office.sajuChecks`)에만 저장됩니다. 공개 페이지이므로 개인 원국·생년월일시는 넣지 않고 고전 원전 기준의 공부 노트만 둔다.
-- 테마: 기본은 라이트 모드. 헤더 우측 토글(다크/라이트)로 전환하고 선택은 `localStorage`(`mandol.office.theme`)에 저장됩니다. 미설정 시 라이트.
+## 구성 (v2.0 — 2026-12-27 개편)
+- 탭 6개: ① 오늘 ② 주식 ③ 문화 ④ 보관함 ⑤ 영어 노트 ⑥ 사주
+  - 서브토글(탭바 바로 아래, 해당 탭에서만): 보관함 → [장소 | 물건] · 사주 → [공부 노트 | 사주 보기]
+- ① 오늘: 날씨·날짜·오늘 일정·다음 일정 + `WORK_KEY` 핵심 업무 + `BRIEF` 모닝 브리프(개조식 한 줄 불릿, 시세 항목 없음) + `DECISIONS` 결정 대기 + 2026 성과 갈무리(`MANDOL:FIXED-RES review`, 옛 업무 탭에서 이동). `WORK` 전체는 '업무 진행 현황 전체 보기' 접힘 안. 시세·지수는 오늘 탭에서 빼고 주식 탭에 모음(`TODAY`에 chip[0]==="시장" 항목이 와도 렌더에서 제외).
+- ② 주식: 맨 위 '오늘의 액션'(`ACTIONS` — act/why/now) → '파는 시점'(각 `STOCKS[].sell`) → '앞으로 사면 좋을 것'(`WATCH` + 2027 관심 섹터 + 운용 원칙) → '지수 읽기'(`MARKET` 수치 + `INDEX_READ` 의미·액션·해설) + 함께 보는 지표 + 거시 흐름×섹터 레이더 → '보유 종목'(평단 대비 %·20일 σ·RSI·20일선 이격률·행동 판단).
+- ③ 문화: `CULTURE`(금요 12:00 주간 문화 브리핑 최신 회차 — updated/source/next + groups) + 저장한 공연·전시 5곳(`PLACES`의 cats:"culture"를 여기에 표시).
+- ④ 보관함: [장소 | 물건]. 장소는 `PLACES`(cats food/wine/stay; `addr`=내비 붙여넣기용 주소, 카드마다 '주소 복사' 버튼) + 종류·지역 칩 + 초성·다중 키워드 검색·`<mark>` 하이라이트. 물건은 와인 취향 카드 + `GOODS`(와인 상시·추천 풀·식재료) — 검색 지원. 공연·전시(cats:"culture")는 문화 탭으로 이동.
+- ⑤ 영어 노트: `EN` 배열(날짜·주제별 표현), 유형 필터·검색·복습 체크(`mandol.office.english.v1`)·듣기. `Alt Tab Read` 고정 카드(`MANDOL:FIXED-RES alttabread`)·추천 원서 4권(`MANDOL:FIXED-RES alttabread-recs`)·헤더 서재 버튼(`MANDOL:FIXED-RES alttabread-button`) 유지.
+- ⑥ 사주: [공부 노트 | 사주 보기]. 공부 노트는 `SAJU` 배열(7단계 로드맵·카드·필터·검색·`mandol.office.sajuChecks`). 사주 보기는 브라우저에서 만세력 계산(한국천문연구원 KASI 24절기·음양력 — `work/saju-match-src`의 data.js/engine.js를 인라인): 내 사주(`mandol.office.sajuMe`)·추가한 사람(`mandol.office.sajuPeople`)을 **localStorage에만** 저장, 원국·십성·오행·지장간·12운성·납음·관계·대운·세운 표, 요약 텍스트 복사 버튼, 양력/음력(윤달)·시간 모름·성별(대운 순행·역행) 입력 지원. 공개 HTML에는 개인 생년월일·원국을 넣지 않습니다.
+- 결정 대기 체크(`mandol.office.decisions.v1`)·테마(`mandol.office.theme`, 기본 라이트)는 이 브라우저에만 저장됩니다.
   색은 `:root`(라이트)와 `[data-theme="dark"]` 두 블록의 CSS 변수만 고치면 전체에 반영됩니다.
+- 데이터 배열: `TODAY`, `UPCOMING`, `BRIEF`, `DECISIONS`, `WORK_KEY`, `ACTIONS`, `MARKET`, `INDEX_READ`, `STOCKS`, `WATCH`, `PLACES`, `CULTURE`, `GOODS`, `WORK`, `SAJU`, `EN`.
+- `icon.png` — 아이폰 홈 화면 아이콘
 
 ## 배포 (GitHub Pages)
 ```bash
@@ -34,3 +35,4 @@ API로 Pages를 켜거나 소스를 바꿀 수 없다(403 Resource not accessibl
 
 ## 공개 페이지 주의
 이 페이지는 공개 주소입니다. 집 주소·전화번호·생년월일·계좌·정확한 자산/부채 총액·보유 수량/평단·사적 관계 내용·내부 문서 링크는 넣지 않습니다.
+사주 원국·생년월일은 사용자 브라우저의 `localStorage`에만 저장됩니다.
