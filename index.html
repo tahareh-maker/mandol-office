@@ -2192,7 +2192,7 @@ details.recs-fold .recs{margin:0;border-top:0;border-top-left-radius:0;border-to
 
   <footer>
     <span class="fmono">TTOKDDI OFFICE</span>
-    <span>2026-12-27 (일) 08:15 스냅샷 · 공개 정보 기준 · v2.3</span>
+    <span>2026-12-27 (일) 08:15 스냅샷 · 공개 정보 기준 · v2.4</span>
   </footer>
 </main>
 <script>
@@ -5022,22 +5022,23 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     };
   }
 
+  /* v2.4: 정확히 균등 8점 급간 — 88+ S+ / 80~87 S / 72~79 A / 64~71 B / 56~63 C / 48~55 D */
   function sjGrade(s){
     if(s >= 88) return "S+";
-    if(s >= 81) return "S";
-    if(s >= 74) return "A+";
-    if(s >= 66) return "A";
-    if(s >= 58) return "B+";
-    return "B";
+    if(s >= 80) return "S";
+    if(s >= 72) return "A";
+    if(s >= 64) return "B";
+    if(s >= 56) return "C";
+    return "D";
   }
-  /* 등급별 대략적 위치 — 상위 % 칩에 사용 */
-  function sjRankPct(s){
-    if(s >= 88) return 5;
-    if(s >= 81) return 12;
-    if(s >= 74) return 25;
-    if(s >= 66) return 40;
-    if(s >= 58) return 55;
-    return 75;
+  /* 등급별 위치 라벨 — 상단 스탬프 옆 칩에 사용 (등급과 같은 8점 균등 경계) */
+  function sjRankLabel(s){
+    if(s >= 88) return "상위 5%";
+    if(s >= 80) return "상위 12%";
+    if(s >= 72) return "상위 25%";
+    if(s >= 64) return "평균";
+    if(s >= 56) return "보통 하";
+    return "관리 포인트";
   }
 
   /* 9개 항목 능력치 — 정통 명리(적천수·자평진전·삼명통회) 일반 해석 기준.
@@ -5301,8 +5302,8 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     let top = 0;
     raw.forEach(function(it, i){ it.grade = sjGrade(it.score); if(it.score > raw[top].score) top = i; });
     const topScore = raw[top].score;
-    const rankPct = sjRankPct(topScore);
-    return {list: raw, top: top, topScore: topScore, rankPct: rankPct, A: A};
+    const rankLabel = sjRankLabel(topScore);
+    return {list: raw, top: top, topScore: topScore, rankLabel: rankLabel, A: A};
   }
 
   function sjStatsHTML(st){
@@ -5310,7 +5311,7 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     let h = '<section class="card sj-stats" id="sjStats" aria-label="사주 능력치 스탯">' +
       '<div class="sj-st-top">' +
         '<div class="sj-st-tl"><span class="sj-st-badge">최고 능력치</span>' +
-          '<div class="sj-st-name"><b>' + top.label + '</b><span class="sj-st-rank">상위 ' + st.rankPct + '%</span></div></div>' +
+          '<div class="sj-st-name"><b>' + top.label + '</b><span class="sj-st-rank">' + st.rankLabel + '</span></div></div>' +
         '<div class="sj-stamp" aria-label="등급 ' + top.grade + '"><i class="s1">✦</i><b>' + top.grade + '</b><i class="s2">✦</i></div>' +
       '</div>' +
       '<div class="sj-st-list">';
