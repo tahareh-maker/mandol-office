@@ -1042,11 +1042,12 @@ header.top{position:relative;top:auto;background:none;border-bottom:1px solid va
 .tab.active{color:var(--gold-soft);background:rgba(200,169,106,.12)}
 .tab .lbl-short{display:none}
 @media(max-width:599px){ .tab .lbl-full{display:none} .tab .lbl-short{display:inline} }
-.subbar{display:flex;justify-content:center;padding:0 10px 7px}
+.subbar{display:flex;justify-content:center;padding:0 10px 7px;max-width:100%;min-width:0}
 .subbar[hidden]{display:none}
-.seg{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line)}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.seg::-webkit-scrollbar{display:none}
 .seg[hidden]{display:none}
-.seg button{appearance:none;border:1px solid transparent;background:transparent;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:650;color:var(--muted);cursor:pointer;white-space:nowrap;transition:.18s}
+.seg button{flex:0 0 auto;appearance:none;border:1px solid transparent;background:transparent;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:650;color:var(--muted);cursor:pointer;white-space:nowrap;transition:.18s}
 .seg button.on{background:var(--card);color:var(--gold-soft);border-color:rgba(200,169,106,.36);box-shadow:0 1px 2px rgba(24,24,27,.06)}
 .seg button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 @media(min-width:900px){
@@ -1386,6 +1387,41 @@ details.more .work-grid{padding-bottom:14px}
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;color:var(--text);max-width:100%}
 .sj-empty{padding:26px 16px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--muted);font-size:13px}
 .sj-empty b{display:block;color:var(--text-2);font-size:14.5px;margin-bottom:4px}
+/* ── v2.1: 서브탭 좁은 화면 스크롤 · 자주 틀리는 패턴 · 원서 접힘 · 사주 날짜 입력 ── */
+@media(max-width:599px){
+  .subbar{padding:0 8px 8px}
+  .seg{padding:2px;gap:2px}
+  .seg button{padding:6px 12px;font-size:12.5px}
+}
+.sj-people-hint{font-size:12.5px;color:var(--muted);line-height:1.55;margin:-6px 0 14px}
+.sj-leap{margin-top:-5px}
+details.recs-fold{margin-top:14px}
+details.recs-fold summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--fill-2);font-size:13px;font-weight:650;color:var(--text-2)}
+details.recs-fold summary::-webkit-details-marker{display:none}
+details.recs-fold summary .recs-sum-t{color:var(--text);font-weight:650;flex:none}
+details.recs-fold summary .recs-sum-s{font-size:11.5px;color:var(--muted);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+details.recs-fold summary::after{content:"＋";color:var(--gold);margin-left:auto;flex:none}
+details.recs-fold[open] summary::after{content:"－"}
+details.recs-fold[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+details.recs-fold .recs{margin:0;border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+@media(max-width:600px){details.recs-fold summary .recs-sum-s{display:none}}
+.pat-card{margin-top:14px}
+.pat-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.pat-no{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold-soft);background:rgba(200,169,106,.13);border:1px solid rgba(200,169,106,.32);padding:2px 9px;border-radius:7px;font-variant-numeric:tabular-nums}
+.pat-title{font-size:17px;font-weight:700;letter-spacing:-.02em;margin:0}
+.pat-rule{margin:0 0 10px;padding:10px 12px;border-radius:11px;background:var(--fill);border-left:3px solid var(--gold);font-size:13.5px;line-height:1.62;color:var(--text-2)}
+.pat-rule b{color:var(--gold-soft);font-weight:750;margin-right:6px;font-size:11.5px;letter-spacing:.06em}
+.pat-keys{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pat-key{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);color:var(--text-2);line-height:1.35}
+.pat-exs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media(min-width:940px){.pat-exs{grid-template-columns:1fr 1fr;align-items:start}}
+.pat-ex{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:12px;border:1px solid var(--line-soft);background:var(--fill-2)}
+.pat-pair{min-width:0;flex:1;display:grid;gap:5px}
+.pat-line{min-width:0}
+.pat-lbl{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.pat-mine{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0;word-break:break-word}
+.pat-better{font-size:14px;font-weight:600;color:var(--gold-soft);line-height:1.55;margin:0;word-break:break-word}
+.pat-say{flex:none}
 </style>
 <script>
 /* 테마 선적용: 첫 페인트 전에 다크 여부만 복원 (기본값 라이트) */
@@ -1450,6 +1486,25 @@ details.more .work-grid{padding-bottom:14px}
 
 <!-- 서브토글: 탭바 바로 아래, 해당 탭에서만 표시 -->
 <div class="subbar" id="subbar" hidden>
+  <div class="seg" id="segInvest" role="tablist" aria-label="주식 하위 보기" hidden>
+    <button type="button" role="tab" class="on" data-seg="invest" data-val="action" aria-selected="true">오늘 액션</button>
+    <button type="button" role="tab" data-seg="invest" data-val="hold" aria-selected="false">보유 종목</button>
+    <button type="button" role="tab" data-seg="invest" data-val="screen" aria-selected="false">스크리닝</button>
+    <button type="button" role="tab" data-seg="invest" data-val="index" aria-selected="false">지수</button>
+  </div>
+  <div class="seg" id="segCulture" role="tablist" aria-label="문화 하위 보기" hidden>
+    <button type="button" role="tab" class="on" data-seg="culture" data-val="all" aria-selected="true">전체</button>
+    <button type="button" role="tab" data-seg="culture" data-val="home" aria-selected="false">근처</button>
+    <button type="button" role="tab" data-seg="culture" data-val="artists" aria-selected="false">아티스트</button>
+    <button type="button" role="tab" data-seg="culture" data-val="festival" aria-selected="false">축제</button>
+    <button type="button" role="tab" data-seg="culture" data-val="art" aria-selected="false">전시</button>
+    <button type="button" role="tab" data-seg="culture" data-val="classic" aria-selected="false">클래식·재즈</button>
+    <button type="button" role="tab" data-seg="culture" data-val="musical" aria-selected="false">연극·뮤지컬</button>
+  </div>
+  <div class="seg" id="segEnglish" role="tablist" aria-label="영어 노트 하위 보기" hidden>
+    <button type="button" role="tab" class="on" data-seg="english" data-val="notes" aria-selected="true">전체 노트</button>
+    <button type="button" role="tab" data-seg="english" data-val="patterns" aria-selected="false">자주 틀리는 패턴</button>
+  </div>
   <div class="seg" id="segPlaces" role="tablist" aria-label="보관함 하위 보기" hidden>
     <button type="button" role="tab" class="on" data-seg="places" data-val="spots" aria-selected="true">장소</button>
     <button type="button" role="tab" data-seg="places" data-val="goods" aria-selected="false">물건</button>
@@ -1594,9 +1649,10 @@ details.more .work-grid{padding-bottom:14px}
     <h1>주식</h1>
     <p class="lede">오르고 내린 숫자보다 <span class="hl">내 자산에 무슨 의미이고, 지금 뭘 할지</span>가 먼저입니다. 공개 시세만 담고 수량·금액·계좌는 두지 않습니다.</p>
 
+    <div class="subview" id="inv-action" data-sub="invest" data-val="action">
     <div class="sec-head" style="margin-top:26px">
       <div><h2>오늘의 액션</h2><p class="sec-sub">보유 종목 기준 — 팔기 · 관망 · 추매 / 12.27(일) 08:15 · 휴장, 다음 개장 12/28(월) 09:00</p></div>
-      <span class="num">01 / 05</span>
+      <span class="num">01 / 02</span>
     </div>
     <div class="acts-v2" id="actionStrip"></div>
 
@@ -1604,13 +1660,31 @@ details.more .work-grid{padding-bottom:14px}
 
     <div class="sec-head">
       <div><h2>파는 시점</h2><p class="sec-sub">보유 종목별 — 얼마에 · 언제 · 어떻게 팔지</p></div>
-      <span class="num">02 / 05</span>
+      <span class="num">02 / 02</span>
     </div>
     <div class="sell-list" id="sellList"></div>
+    </div>
 
-    <div class="sec-head">
+    <div class="subview" id="inv-hold" data-sub="invest" data-val="hold" hidden>
+    <div class="sec-head" style="margin-top:26px">
+      <div><h2>보유 종목</h2><p class="sec-sub">평단 대비 % · 20일 σ · RSI14 · 20일선 이격률 · 행동 판단</p></div>
+      <span class="num">01 / 01</span>
+    </div>
+    <div class="chips stock-filters" id="stockFilters" role="group" aria-label="종목 필터">
+      <button class="filter on" data-k="all" type="button">전체</button>
+      <button class="filter" data-k="us" type="button">미국주</button>
+      <button class="filter" data-k="kr" type="button">국내주</button>
+      <button class="filter" data-k="loss" type="button">손실 구간</button>
+      <button class="filter" data-k="y2027" type="button">2027 관심</button>
+    </div>
+    <div class="stocks" id="stockGrid"></div>
+    <p class="card-note" style="margin-top:14px">※ 공개 시장 가격 스냅샷이며 투자 권유가 아닙니다. 미국 주식·국내 3종목은 2026-12-24 정규장 종가, 국장 지수도 12-24 종가(12-25 성탄절·12-26~27 주말 휴장, 다음 개장 12-28), 원/달러는 12-25 08:03 역외 1,332.97원(서울 종가 1,335.40원)입니다. BTC·ETH는 12-27 07:59 업비트 시세입니다. 20일선·σ·RSI14는 12-24까지 20거래일 종가로 계산했고(BTC는 12-27 07:59 시세 반영, σ는 모표준편차, RSI는 와일더 방식), 관심 종목 8개의 20일선·σ도 12-24 종가 기준입니다. 평단은 금액·수량 없이 %만 올립니다.</p>
+    </div>
+
+    <div class="subview" id="inv-screen" data-sub="invest" data-val="screen" hidden>
+    <div class="sec-head" style="margin-top:26px">
       <div><h2>앞으로 사면 좋을 것</h2><p class="sec-sub">관심 후보 — 현재가 vs 목표 타점 · 조건 충족 전 관망</p></div>
-      <span class="num">03 / 05</span>
+      <span class="num">01 / 01</span>
     </div>
     <div class="watch" id="watchGrid"></div>
 
@@ -1637,10 +1711,12 @@ details.more .work-grid{padding-bottom:14px}
         </ul>
       </section>
     </div>
+    </div>
 
-    <div class="sec-head">
+    <div class="subview" id="inv-index" data-sub="invest" data-val="index" hidden>
+    <div class="sec-head" style="margin-top:26px">
       <div><h2>지수 읽기 — 의미와 액션</h2><p class="sec-sub">12.24 마감 · 12.27(일) 휴장 · 숫자보다 해석, 해석보다 액션</p></div>
-      <span class="num">04 / 05</span>
+      <span class="num">01 / 01</span>
     </div>
     <div class="idx-grid" id="indexCards"></div>
 
@@ -1693,20 +1769,8 @@ details.more .work-grid{padding-bottom:14px}
         분야 추천은 공개 시세·수급 구조로 정리한 관찰 메모이며, 종목 추천이나 매수 신호가 아닙니다.
       </p>
     </section>
-    <p class="card-note" style="margin-top:14px">※ 공개 시장 가격 스냅샷이며 투자 권유가 아닙니다. 미국 주식·국내 3종목은 2026-12-24 정규장 종가, 국장 지수도 12-24 종가(12-25 성탄절·12-26~27 주말 휴장, 다음 개장 12-28), 원/달러는 12-25 08:03 역외 1,332.97원(서울 종가 1,335.40원)입니다. BTC·ETH는 12-27 07:59 업비트 시세입니다. 20일선·σ·RSI14는 12-24까지 20거래일 종가로 계산했고(BTC는 12-27 07:59 시세 반영, σ는 모표준편차, RSI는 와일더 방식), 관심 종목 8개의 20일선·σ도 12-24 종가 기준입니다. 평단은 금액·수량 없이 %만 올립니다.</p>
+    </div>
 
-    <div class="sec-head">
-      <div><h2>보유 종목</h2><p class="sec-sub">평단 대비 % · 20일 σ · RSI14 · 20일선 이격률 · 행동 판단</p></div>
-      <span class="num">05 / 05</span>
-    </div>
-    <div class="chips stock-filters" id="stockFilters" role="group" aria-label="종목 필터">
-      <button class="filter on" data-k="all" type="button">전체</button>
-      <button class="filter" data-k="us" type="button">미국주</button>
-      <button class="filter" data-k="kr" type="button">국내주</button>
-      <button class="filter" data-k="loss" type="button">손실 구간</button>
-      <button class="filter" data-k="y2027" type="button">2027 관심</button>
-    </div>
-    <div class="stocks" id="stockGrid"></div>
   </section>
 
   <!-- ══════════ 03 문화 ══════════ -->
@@ -1717,11 +1781,13 @@ details.more .work-grid{padding-bottom:14px}
     <p class="cul-meta" id="cultureMeta"></p>
     <div id="cultureList"></div>
 
-    <div class="sec-head">
-      <div><h2>저장한 공연 · 전시</h2><p class="sec-sub">보관함에서 옮겨 온 5곳 — 주소 복사 · 네이버 지도</p></div>
-      <span class="num">저장</span>
+    <div id="culturePlacesWrap">
+      <div class="sec-head">
+        <div><h2>저장한 공연 · 전시</h2><p class="sec-sub">보관함에서 옮겨 온 5곳 — 주소 복사 · 네이버 지도</p></div>
+        <span class="num">저장</span>
+      </div>
+      <div class="places" id="culturePlaces"></div>
     </div>
-    <div class="places" id="culturePlaces"></div>
   </section>
 
   <!-- ══════════ 04 보관함 (장소 | 물건) ══════════ -->
@@ -1812,6 +1878,7 @@ details.more .work-grid{padding-bottom:14px}
     <h1>영어 노트</h1>
     <p class="lede">5분 영어 대화에서 <span class="hl">내가 쓰려다 막힌 표현</span>만 모아 둡니다. 날짜별로 쌓이고, 카드마다 소리 내어 3번 읽으면 그날 몫은 끝.</p>
 
+    <div class="subview" id="eng-notes" data-sub="english" data-val="notes">
     <section class="card eng-today">
       <div class="card-head">
         <div class="card-title">오늘 복습</div>
@@ -1820,7 +1887,30 @@ details.more .work-grid{padding-bottom:14px}
       <div class="progress"><div class="bar"><i id="engBar"></i></div><span id="engPct">0%</span></div>
       <p class="card-note" style="margin:8px 0 0" id="engHint">카드의 ‘3번 소리 내어 읽기’를 체크하면 진행률이 올라갑니다. 체크는 이 브라우저에만 저장됩니다.</p>
     </section>
+    <div class="tools" style="margin-top:20px">
+      <div class="chips" id="engFilters" role="group" aria-label="표현 유형 필터">
+        <button class="filter on" data-type="all" type="button">전체</button>
+        <button class="filter" data-type="grammar" type="button">문법·시제</button>
+        <button class="filter" data-type="vocab" type="button">표현·어휘</button>
+        <button class="filter" data-type="kong" type="button">콩글리시</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input type="search" id="engSearch" placeholder="표현·단어로 검색" aria-label="표현 검색" autocomplete="off">
+      </div>
+    </div>
+    <p class="count" id="engCounter"></p>
 
+    <div id="engList"></div>
+    <section class="card soft" style="margin-top:22px">
+      <div class="card-head"><div class="card-title">복습 방법</div><span class="card-note">1분 × 3</span></div>
+      <ul class="memos">
+        <li><span>대화 끝나면 <b>3문장만</b> 남깁니다. 많으면 며칠 못 가서 안 보게 돼요.</span></li>
+        <li><span>눈으로 읽지 않고 <b>소리 내어 3번</b> — 입 근육이 기억해야 다음 대화에서 튀어나와요.</span></li>
+        <li><span>다음 대화에서 <b>강제 재활용</b> — 어제 표현을 쓰게 되는 질문을 던집니다.</span></li>
+      </ul>
+      <p class="card-note" style="margin-top:12px">공개 주소이므로 이름·연락처·사적 일정은 싣지 않습니다.</p>
+    </section>
     <!-- 고정 리소스 (MANDOL:FIXED-RES alttabread) — 매일 아침 자동 업데이트에서도 이 섹션은 지우거나 바꾸지 말고 그대로 유지 -->
     <section class="card res" aria-labelledby="resAltTabTitle">
       <div class="res-main">
@@ -1830,7 +1920,8 @@ details.more .work-grid{padding-bottom:14px}
       </div>
       <a class="res-link" href="http://alttabread.com" target="_blank" rel="noopener noreferrer"><span>서재 열기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg></a>
     </section>
-
+      <details class="recs-fold">
+        <summary><span class="recs-sum-t">추천 원서 4권 펼쳐 보기</span><span class="recs-sum-s">크리스마스 선물 · 노인과 바다 · 동물농장 · 위대한 개츠비</span></summary>
     <!-- 추천 원서 4권 (MANDOL:FIXED-RES alttabread-recs) — 아침 자동 업데이트에서도 이 목록은 지우거나 바꾸지 말고 그대로 유지 -->
     <section class="card recs" aria-labelledby="recsTitle">
       <div class="recs-head">
@@ -1879,33 +1970,16 @@ details.more .work-grid{padding-bottom:14px}
         </a></li>
       </ul>
     </section>
-
-    <div class="tools" style="margin-top:20px">
-      <div class="chips" id="engFilters" role="group" aria-label="표현 유형 필터">
-        <button class="filter on" data-type="all" type="button">전체</button>
-        <button class="filter" data-type="grammar" type="button">문법·시제</button>
-        <button class="filter" data-type="vocab" type="button">표현·어휘</button>
-        <button class="filter" data-type="kong" type="button">콩글리시</button>
-      </div>
-      <div class="search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-        <input type="search" id="engSearch" placeholder="표현·단어로 검색" aria-label="표현 검색" autocomplete="off">
-      </div>
+      </details>
     </div>
-    <p class="count" id="engCounter"></p>
 
-    <div id="engList"></div>
-
-    <section class="card soft" style="margin-top:22px">
-      <div class="card-head"><div class="card-title">복습 방법</div><span class="card-note">1분 × 3</span></div>
-      <ul class="memos">
-        <li><span>대화 끝나면 <b>3문장만</b> 남깁니다. 많으면 며칠 못 가서 안 보게 돼요.</span></li>
-        <li><span>눈으로 읽지 않고 <b>소리 내어 3번</b> — 입 근육이 기억해야 다음 대화에서 튀어나와요.</span></li>
-        <li><span>다음 대화에서 <b>강제 재활용</b> — 어제 표현을 쓰게 되는 질문을 던집니다.</span></li>
-      </ul>
-      <p class="card-note" style="margin-top:12px">공개 주소이므로 이름·연락처·사적 일정은 싣지 않습니다.</p>
-    </section>
-  
+    <div class="subview" id="eng-patterns" data-sub="english" data-val="patterns" hidden>
+      <div class="sec-head" style="margin-top:26px">
+        <div><h2>자주 틀리는 패턴 6묶음</h2><p class="sec-sub">내가 쓴 <span id="engPatTotal">71</span>개 문장에서 반복된 실수만 — 핵심 공식 한 줄 + 실제 내 문장 → 고친 문장</p></div>
+        <span class="num">6 패턴</span>
+      </div>
+      <div id="engPatterns"></div>
+    </div>
   </section>
 
   <!-- ══════════ 06 사주 (공부 노트 | 사주 보기) ══════════ -->
@@ -2000,7 +2074,7 @@ details.more .work-grid{padding-bottom:14px}
 
   <footer>
     <span class="fmono">TTOKDDI OFFICE</span>
-    <span>2026-12-27 (일) 08:15 스냅샷 · 공개 정보 기준 · v2.0</span>
+    <span>2026-12-27 (일) 08:15 스냅샷 · 공개 정보 기준 · v2.1</span>
   </footer>
 </main>
 <script>
@@ -4025,8 +4099,10 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
 
   function renderCulture(){
     const C = CULTURE;
+    const sub = subState.culture || "all";
     el("cultureMeta").innerHTML = "기준 <b>" + C.updated + "</b> · " + C.source + " · " + C.next;
-    el("cultureList").innerHTML = C.groups.map(function(g){
+    const groups = (sub === "all") ? C.groups : C.groups.filter(function(g){ return g.id === sub; });
+    el("cultureList").innerHTML = groups.map(function(g){
       const cards = g.items.map(function(it){
         let h = '<article class="cul-card' + (it.hot ? " hot" : "") + (it.past ? " past" : "") + '">' +
           '<div class="cul-name">' + it.name + '</div>' +
@@ -4042,6 +4118,8 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       return '<section class="cul-group"><div class="cul-gh"><h2>' + g.name + '</h2>' +
         (g.tag ? chip(g.tag, "gold") : '') + '</div><div class="cul-cards">' + cards + '</div></section>';
     }).join("");
+    const wrap = el("culturePlacesWrap");
+    if(wrap) wrap.hidden = !(sub === "all" || sub === "home");
   }
 
   function renderCulturePlaces(){
@@ -4400,6 +4478,72 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     enProgress();
   }
 
+  /* 자주 틀리는 패턴 — 실제 EN 71문장에서 반복된 실수만 6묶음으로 (지어낸 예문 없음) */
+  const EN_PATTERNS = [
+    {id:"pat1", no:"01", title:"전치사 & 시간·장소 표현",
+      rule:"기간·목적엔 for, 시각·지점엔 at — tomorrow·next week 앞에는 전치사를 붙이지 않습니다.",
+      keys:["at tomorrow → for tomorrow morning","almost 2 years → for almost two years","went dentist → go to the dentist","at the bed → in bed","on next week → (전치사 없이) next week","reservation on a restaurant → at a restaurant","admission fee of → admission fee for","check to Tesla → check Tesla"],
+      ex:["en-20261222-1","en-20261222-3","en-20261205-3","en-20261221-1","en-20261207-2","en-20261209-6"]},
+    {id:"pat2", no:"02", title:"콩글리시 단어 교체",
+      rule:"한국어에서 온 단어는 원어민이 쓰는 말로 — 병원·미용실 예약은 appointment, 요금제는 phone plan.",
+      keys:["reservation → appointment (병원·미용실)","hair designer → hairstylist","communication fee → phone bill","phone bill system → phone plan","coin → crypto","handphones → cell phones","common point → in common"],
+      ex:["en-20261222-1","en-20261219-1","en-20261214-3","en-20261221-3","en-20261128-4","en-20261207-1"]},
+    {id:"pat3", no:"03", title:"시제 일치 & 현재완료",
+      rule:"지난 일은 과거형으로 끝까지 맞추고, 아직 이어지는 일은 have been -ing · haven't tried yet.",
+      keys:["It's way more difficult → It was way more difficult","are no pharmacy opens → were no pharmacies open","are no store opened → no stores were open","I don't taste it → I haven't tried it yet","I've been used to → I've been using","I've been struggled → I've been struggling"],
+      ex:["en-20261221-2","en-20261215-1","en-20261214-5","en-20261213-3","en-20261221-3","en-20261221-7"]},
+    {id:"pat4", no:"04", title:"비교급 & 어순",
+      rule:"비교급은 good→better, 강조는 very 말고 way + 비교급 — 간접의문문은 how much + 주어 + 동사.",
+      keys:["way more good → way better","very better → way better","how is my phone bill went up → how much my phone bill went up","so excited than → way more interesting than"],
+      ex:["en-20261222-2","en-20261219-2","en-20261221-3","en-20261215-2","en-20261207-3"]},
+    {id:"pat5", no:"05", title:"구어체 자연스러운 표현",
+      rule:"문법이 맞아도 회화에서는 더 짧고 입에 붙는 말로 — I don't get it · turned out · all of them.",
+      keys:["I cannot understand → I don't get it","asked me to see me again → asked to see me again","All of it → All of them","for a long time → for the first time in a long time (오랜만에)","done out → turned out"],
+      ex:["en-20261222-4","en-20261222-5","en-20261213-4","en-20261205-4","en-20261214-4"]},
+    {id:"pat6", no:"06", title:"수·관사·직역 정리",
+      rule:"단위·관사·동사를 한국어 그대로 옮기지 않습니다 — 만 원은 million, 분야 명사엔 the 없이, 사람은 empower.",
+      keys:["in the education → in education","5,000 won → 5 million won","a abstract person → an abstract person · real thing → tangible","grow the teachers → empower teachers"],
+      ex:["en-20261128-5","en-20261219-4","en-20261219-5","en-20261128-6"]}
+  ];
+
+  function renderEngPatterns(){
+    const root = el("engPatterns");
+    if(!root) return;
+    const totalEn = EN.reduce(function(n, g){ return n + g.items.length; }, 0);
+    const pt = el("engPatTotal");
+    if(pt) pt.textContent = String(totalEn);
+    root.innerHTML = EN_PATTERNS.map(function(p){
+      const ex = p.ex.map(function(id){
+        const it = ENBYID[id];
+        if(!it) return "";
+        return '<li class="pat-ex">' +
+          '<div class="pat-pair">' +
+            '<div class="pat-line"><span class="pat-lbl">내가 쓴 말</span><p class="pat-mine"><s>' + escHTML(it.mine) + '</s></p></div>' +
+            '<div class="pat-line"><span class="pat-lbl">자연스러운 표현</span><p class="pat-better">' + escHTML(it.better) + '</p></div>' +
+          '</div>' +
+          (CAN_SPEAK ? '<button class="say pat-say" type="button" data-say="' + id + '" aria-label="자연스러운 표현 듣기">' + SPEAKER + '듣기</button>' : '') +
+        '</li>';
+      }).join("");
+      return '<article class="card pat-card" aria-labelledby="' + p.id + 'T">' +
+        '<div class="pat-head"><span class="pat-no">' + p.no + '</span><h2 class="pat-title" id="' + p.id + 'T">' + p.title + '</h2></div>' +
+        '<p class="pat-rule"><b>공식</b>' + p.rule + '</p>' +
+        '<div class="pat-keys">' + p.keys.map(function(k){ return '<span class="pat-key">' + escHTML(k) + '</span>'; }).join("") + '</div>' +
+        '<ul class="pat-exs">' + ex + '</ul>' +
+      '</article>';
+    }).join("");
+  }
+
+  (function engPatternEvents(){
+    const root = el("engPatterns");
+    if(!root) return;
+    root.addEventListener("click", function(e){
+      const btn = e.target.closest(".say");
+      if(!btn) return;
+      const it = ENBYID[btn.dataset.say];
+      if(it) enSpeak(it.say || it.better);
+    });
+  })();
+
   document.querySelectorAll("#engFilters .filter").forEach(function(btn){
     btn.addEventListener("click", function(){
       document.querySelectorAll("#engFilters .filter").forEach(function(b){ b.classList.remove("on"); });
@@ -4677,14 +4821,9 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     const p = (preset && typeof preset === "object") ? preset : {name: mode === "me" ? "나" : "", gender:"F", cal:"solar", hour:""};
     const isLunar = p.cal === "lunar";
     const vv = function(x){ return (x === null || x === undefined) ? "" : String(x); };
-    const solarVal = (!isLunar && p.y) ? (p.y + "-" + pad2(p.m) + "-" + pad2(p.d)) : "";
-    const lunY = (p.lunar && p.lunar.y) ? p.lunar.y : (p.y || 1990);
-    const lunM = (p.lunar && p.lunar.m) ? p.lunar.m : (p.m || 1);
-    const lunD = (p.lunar && p.lunar.d) ? p.lunar.d : (p.d || 1);
-    let ly = "", lm = "", ld = "";
-    for(let y = 1921; y <= 2040; y++) ly += '<option value="' + y + '"' + (lunY === y ? " selected" : "") + '>' + y + '년</option>';
-    for(let m = 1; m <= 12; m++) lm += '<option value="' + m + '"' + (lunM === m ? " selected" : "") + '>' + m + '월</option>';
-    for(let d = 1; d <= 30; d++) ld += '<option value="' + d + '"' + (lunD === d ? " selected" : "") + '>' + d + '일</option>';
+    const src = isLunar ? (p.lunar || null) : ((p.y && p.m && p.d) ? {y:p.y, m:p.m, d:p.d} : null);
+    const dateVal = src ? (src.y + "-" + pad2(src.m) + "-" + pad2(src.d)) : "";
+    const datePh = isLunar ? "예: 19900510 또는 1990-05-10" : "예: 19800926 또는 1980-09-26";
     let hrs = '<option value="">모름</option>';
     for(let h = 0; h < 12; h++) hrs += '<option value="' + h + '"' + (p.hour === h ? " selected" : "") + '>' + SJ_HOUR_NAMES[h] + '時 (' + SJ_HOUR_RANGE[h] + ')</option>';
     return '<section class="card sj-form-card">' +
@@ -4698,9 +4837,9 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         '<div class="sj-row"><span>달력</span><div class="sj-seg" id="sjCal" role="group" aria-label="달력">' +
           '<button type="button" data-cal="solar"' + (!isLunar ? ' class="on"' : "") + '>양력</button>' +
           '<button type="button" data-cal="lunar"' + (isLunar ? ' class="on"' : "") + '>음력</button></div></div>' +
-        '<label class="sj-row" id="sjSolarRow"' + (isLunar ? " hidden" : "") + '><span>생년월일 (양력)</span><input type="date" id="sjDate" min="1921-01-01" max="2099-12-31" value="' + solarVal + '"></label>' +
-        '<div class="sj-row" id="sjLunarRow"' + (isLunar ? "" : " hidden") + '><span>생년월일 (음력)</span><div class="sj-3"><select id="sjLY" aria-label="음력 해">' + ly + '</select><select id="sjLM" aria-label="음력 달">' + lm + '</select><select id="sjLD" aria-label="음력 일">' + ld + '</select></div>' +
-          '<label class="sj-opt" style="margin-top:6px"><input type="checkbox" id="sjLeap"' + (p.lunar && p.lunar.leap ? " checked" : "") + '> 윤달</label></div>' +
+        '<label class="sj-row"><span id="sjDateLabel">생년월일 (' + (isLunar ? "음력" : "양력") + ')</span>' +
+          '<input type="text" id="sjDateText" inputmode="numeric" autocomplete="off" placeholder="' + datePh + '" maxlength="10" value="' + escHTML(dateVal) + '"></label>' +
+        '<label class="sj-opt sj-leap" id="sjLunarRow"' + (isLunar ? "" : " hidden") + '><input type="checkbox" id="sjLeap"' + (p.lunar && p.lunar.leap ? " checked" : "") + '> 윤달 (음력)</label>' +
         '<label class="sj-row"><span>태어난 시간 (시진)</span><select id="sjHour">' + hrs + '</select></label>' +
         '<p class="sj-msg" id="sjMsg" role="alert"></p>' +
         '<div class="sj-btns"><button class="sj-btn primary" type="button" data-sj="save" data-mode="' + mode + '">저장</button>' +
@@ -4708,32 +4847,56 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       '</div></section>';
   }
 
+  function sjFind(id){
+    if(id === "me" && sjMe) return Object.assign({}, sjMe, {id:"me", isMe:true});
+    for(let i = 0; i < sjPeople.length; i++) if(sjPeople[i].id === id) return Object.assign({}, sjPeople[i], {isMe:false});
+    return null;
+  }
+
   function renderSajuView(){
     const root = el("sajuViewRoot");
     if(!root) return;
     const list = sjList();
-    if(!list.length || !sjMe){
-      if(sjState.adding){ sjState.adding = false; }
-      root.innerHTML = sjFormCard("me", sjMe || null);
-      return;
+    let sel = sjFind(sjState.sel);
+    if(!sel && sjState.sel !== "me"){
+      /* 지워진 사람 id 등 → 저장된 첫 사람(없으면 나)으로 */
+      sjState.sel = sjMe ? "me" : (sjPeople[0] ? sjPeople[0].id : "me");
+      sel = sjFind(sjState.sel);
     }
-    let sel = sjPerson(sjState.sel);
-    if(!sel) sel = list[0];
-    sjState.sel = sel.id;
+    const selMe = (sjState.sel === "me" && !sjState.adding);
 
+    /* 사람 전환 줄 — 처음 열었을 때도 항상 보이게 (저장된 사람은 여기서 전환) */
     let html = '<div class="sj-stack">';
-    html += '<div class="sj-people" role="tablist" aria-label="사주 사람 선택">' + list.map(function(p){
-      const nm = p.isMe ? "나" : (p.name || "이름 없음");
-      return '<button class="sj-person' + (p.id === sel.id ? " on" : "") + '" type="button" role="tab" aria-selected="' + (p.id === sel.id ? "true" : "false") + '" data-sj="pick" data-id="' + escHTML(p.id) + '">' + escHTML(nm) + '</button>';
-    }).join("") + '<button class="sj-person add" type="button" data-sj="add">＋ 사람 추가</button></div>';
+    html += '<div class="sj-people" role="tablist" aria-label="사주 사람 선택">' +
+      '<button class="sj-person' + (selMe ? " on" : "") + '" type="button" role="tab" aria-selected="' + (selMe ? "true" : "false") + '" data-sj="pick" data-id="me">나</button>' +
+      sjPeople.map(function(p){
+        const on = (p.id === sjState.sel && !sjState.adding);
+        const nm = p.name || "이름 없음";
+        return '<button class="sj-person' + (on ? " on" : "") + '" type="button" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-sj="pick" data-id="' + escHTML(p.id) + '">' + escHTML(nm) + '</button>';
+      }).join("") +
+      '<button class="sj-person add" type="button" data-sj="add">＋ 사람 추가</button></div>';
+    if(list.length){
+      html += '<p class="sj-people-hint">위 탭을 눌러 사람별 원국·대운을 전환해요. 이 기기에만 저장됩니다.</p>';
+    }
 
     if(sjState.adding){
       html += sjFormCard("add", null) + '</div>';
       root.innerHTML = html;
       return;
     }
-    if(sjState.editing && sel.isMe){
+    if(!sjMe && sjState.sel === "me"){
+      /* 내 사주 첫 입력 — 사람 전환 줄 아래에 저장 폼 */
+      html += sjFormCard("me", null) + '</div>';
+      root.innerHTML = html;
+      return;
+    }
+    if(sjState.editing && sel && sel.isMe){
       html += sjFormCard("me", sjMe) + '</div>';
+      root.innerHTML = html;
+      return;
+    }
+    if(!sel){
+      html += sjFormCard("me", sjMe || null) + '</div>';
       root.innerHTML = html;
       return;
     }
@@ -4802,6 +4965,27 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     const root = el("sajuViewRoot");
     if(!root) return;
 
+    function parseDateText(raw){
+      const s = String(raw || "").trim();
+      if(!s) return {err:"생년월일을 입력해 주세요. 예: 19800926 또는 1980-09-26"};
+      if(!/^[0-9\s.\/-]+$/.test(s)) return {err:"숫자로 입력해 주세요. 예: 19800926 또는 1980-09-26"};
+      const parts = s.split(/[\s.\/-]+/).filter(function(x){ return x.length; });
+      let y, m, d;
+      if(parts.length === 1 && parts[0].length === 8){
+        y = parseInt(parts[0].slice(0, 4), 10);
+        m = parseInt(parts[0].slice(4, 6), 10);
+        d = parseInt(parts[0].slice(6, 8), 10);
+      } else if(parts.length === 3){
+        y = parseInt(parts[0], 10); m = parseInt(parts[1], 10); d = parseInt(parts[2], 10);
+      } else {
+        return {err:"날짜를 읽을 수 없습니다. 8자리(19800926) 또는 1980-09-26 형식으로 입력해 주세요."};
+      }
+      if(!(y >= 1921 && y <= 2099)) return {err:"1921~2099년 사이만 계산할 수 있습니다."};
+      if(!(m >= 1 && m <= 12)) return {err:"월은 1~12 사이로 입력해 주세요."};
+      if(!(d >= 1 && d <= 31)) return {err:"날짜를 확인해 주세요."};
+      return {y:y, m:m, d:d};
+    }
+
     function formValues(mode){
       const form = el("sjForm");
       if(!form) return {err:"폼을 찾을 수 없습니다."};
@@ -4812,8 +4996,11 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       const cal = cbtn ? cbtn.dataset.cal : "solar";
       const hv = el("sjHour").value;
       const hour = hv === "" ? null : parseInt(hv, 10);
+      const pd = parseDateText(el("sjDateText") ? el("sjDateText").value : "");
+      if(pd.err) return {err:pd.err};
       if(cal === "lunar"){
-        const ly = parseInt(el("sjLY").value, 10), lm = parseInt(el("sjLM").value, 10), ld = parseInt(el("sjLD").value, 10);
+        const ly = pd.y, lm = pd.m, ld = pd.d;
+        if(ly < 1921 || ly > 2050) return {err:"음력은 1921~2050년 사이만 계산할 수 있습니다."};
         const leap = !!el("sjLeap").checked;
         if(leap && SJ.lunarLeapMonth(SJ.lunarData(ly)) !== lm) return {err:ly + "년 음력 " + lm + "월은 윤달이 아닙니다."};
         const max = SJ.lunarMonthDays(ly, lm, leap);
@@ -4823,11 +5010,9 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         if(sol.y < 1921 || sol.y > 2099) return {err:"양력 1921~2099년 범위만 계산할 수 있습니다."};
         return {person:{name:name, gender:gender, cal:"lunar", lunar:{y:ly, m:lm, d:ld, leap:leap}, y:sol.y, m:sol.m, d:sol.d, hour:hour}};
       }
-      const dv = el("sjDate").value;
-      if(!dv || !/^\d{4}-\d{2}-\d{2}$/.test(dv)) return {err:"생년월일을 골라 주세요."};
-      const pr = dv.split("-").map(function(x){ return parseInt(x, 10); });
-      if(pr[0] < 1921 || pr[0] > 2099) return {err:"1921~2099년 사이만 계산할 수 있습니다."};
-      return {person:{name:name, gender:gender, cal:"solar", y:pr[0], m:pr[1], d:pr[2], hour:hour}};
+      const dt = new Date(pd.y, pd.m - 1, pd.d);
+      if(dt.getFullYear() !== pd.y || dt.getMonth() !== pd.m - 1 || dt.getDate() !== pd.d) return {err:"양력 " + pd.y + "년 " + pd.m + "월 " + pd.d + "일은 없는 날짜입니다."};
+      return {person:{name:name, gender:gender, cal:"solar", y:pd.y, m:pd.m, d:pd.d, hour:hour}};
     }
 
     root.addEventListener("click", function(e){
@@ -4841,9 +5026,12 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       if(cb){
         root.querySelectorAll("#sjCal button").forEach(function(b){ b.classList.toggle("on", b === cb); });
         const lun = cb.dataset.cal === "lunar";
-        const sr = el("sjSolarRow"), lr = el("sjLunarRow");
-        if(sr) sr.hidden = lun;
+        const lr = el("sjLunarRow");
         if(lr) lr.hidden = !lun;
+        const dl = el("sjDateLabel");
+        if(dl) dl.textContent = lun ? "생년월일 (음력)" : "생년월일 (양력)";
+        const dt = el("sjDateText");
+        if(dt) dt.placeholder = lun ? "예: 19900510 또는 1990-05-10" : "예: 19800926 또는 1980-09-26";
         return;
       }
       const btn = e.target.closest("[data-sj]");
@@ -4912,11 +5100,32 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
   const tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   const panels = {today:el("panel-today"), invest:el("panel-invest"), culture:el("panel-culture"), places:el("panel-places"), english:el("panel-english"), saju:el("panel-saju")};
   const subbar = el("subbar");
+  const segInvest = el("segInvest");
+  const segCulture = el("segCulture");
+  const segEnglish = el("segEnglish");
   const segPlaces = el("segPlaces");
   const segSaju = el("segSaju");
-  const subState = {places:"spots", saju:"view"};
+  const subState = {invest:"action", culture:"all", english:"notes", places:"spots", saju:"view"};
+  const SUB_TABS = ["invest", "culture", "english", "places", "saju"];
+
+  /* 좁은 화면에서 가로 스크롤되는 .seg — 누른/선택한 버튼이 가운데로 오게 */
+  function centerSeg(btn){
+    const p = btn && btn.closest ? btn.closest(".seg") : null;
+    if(!p || p.hidden) return;
+    if(p.scrollWidth <= p.clientWidth + 1) return;
+    const br = btn.getBoundingClientRect(), pr = p.getBoundingClientRect();
+    const delta = (br.left - pr.left) - (p.clientWidth - br.width) / 2;
+    try { p.scrollBy({left:delta, behavior:"smooth"}); } catch(e){ p.scrollLeft += delta; }
+  }
 
   function applySub(tab){
+    if(SUB_TABS.indexOf(tab) !== -1){
+      /* .subview(data-sub, data-val) — 주식·영어 하위 뷰 */
+      panels[tab].querySelectorAll(".subview").forEach(function(v){
+        v.hidden = (v.dataset.sub === tab) ? (v.dataset.val !== subState[tab]) : true;
+      });
+    }
+    if(tab === "culture") renderCulture();
     if(tab === "places"){
       el("view-spots").hidden = subState.places !== "spots";
       el("view-goods").hidden = subState.places !== "goods";
@@ -4941,11 +5150,15 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       t.setAttribute("aria-selected", on ? "true" : "false");
     });
     Object.keys(panels).forEach(function(k){ panels[k].classList.toggle("on", k === name); });
-    const hasSub = (name === "places" || name === "saju");
+    const hasSub = SUB_TABS.indexOf(name) !== -1;
     subbar.hidden = !hasSub;
+    segInvest.hidden = name !== "invest";
+    segCulture.hidden = name !== "culture";
+    segEnglish.hidden = name !== "english";
     segPlaces.hidden = name !== "places";
     segSaju.hidden = name !== "saju";
     applySub(name);
+    if(hasSub) centerSeg(subbar.querySelector(".seg:not([hidden]) button.on"));
     if(push && history.replaceState){ history.replaceState(null, "", "#" + name); }
     window.scrollTo({top:0, behavior:"smooth"});
   }
@@ -4953,7 +5166,8 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
   document.querySelectorAll(".seg button").forEach(function(b){
     b.addEventListener("click", function(){
       subState[b.dataset.seg] = b.dataset.val;
-      applySub(b.dataset.seg === "places" ? "places" : "saju");
+      applySub(b.dataset.seg);
+      centerSeg(b);
     });
   });
 
@@ -5004,12 +5218,13 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
   renderGoods();
   renderWork();
   renderEnglish();
+  renderEngPatterns();
   renderSaju();
   renderSajuView();
 
   const hash = (location.hash || "").replace("#", "");
   if(hash) activate(hash, false);
-  else { subbar.hidden = true; segPlaces.hidden = true; segSaju.hidden = true; applySub("places"); applySub("saju"); }
+  else { subbar.hidden = true; segInvest.hidden = true; segCulture.hidden = true; segEnglish.hidden = true; segPlaces.hidden = true; segSaju.hidden = true; applySub("places"); applySub("saju"); }
 })();
 </script>
 </body>
