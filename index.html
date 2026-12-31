@@ -2241,7 +2241,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     <div id="view-goods" hidden>
       <p class="eyebrow">Goods · Wine</p>
       <h1>보관함 <span class="card-note" style="font-size:14px;letter-spacing:0">· 물건</span></h1>
-      <p class="lede">와인 취향과 다시 살 물건. 가격은 확인한 시점(2026.11 와인장터) 기준입니다.</p>
+      <p class="lede">와인 취향과 다시 살 물건, 시향해 볼 향수. 가격은 확인한 시점 기준입니다.</p>
 
       <section class="wine" style="margin-top:22px" id="wineCard">
         <div class="wine-top">
@@ -2272,13 +2272,14 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
       <div class="tools" style="margin-top:20px">
         <div class="chips" id="goodsFilters" role="group" aria-label="물건 분류 필터">
           <button class="filter on" data-g="all" type="button">전체</button>
+          <button class="filter" data-g="perfume" type="button">향수 · 시향</button>
           <button class="filter" data-g="wine-stock" type="button">와인 · 상시</button>
           <button class="filter" data-g="wine-pool" type="button">와인 · 추천</button>
           <button class="filter" data-g="food" type="button">식재료</button>
         </div>
         <div class="search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-          <input type="search" id="goodsSearch" placeholder="와인·식재료 이름으로 검색" aria-label="물건 검색" autocomplete="off">
+          <input type="search" id="goodsSearch" placeholder="와인·식재료·향수 이름으로 검색" aria-label="물건 검색" autocomplete="off">
           <button class="clear" id="goodsClear" type="button" aria-label="검색어 지우기" title="검색어 지우기">×</button>
         </div>
       </div>
@@ -3212,8 +3213,11 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     ]
   };
 
-  /* 물건(보관함 · 물건 서브뷰) — 와인 취향·추천 보관함 + 장소 보관함의 온라인 구매처만. 지어낸 항목 없음. */
+  /* 물건(보관함 · 물건 서브뷰) — 와인 취향·추천 보관함 + 시향해 볼 향수 + 장소 보관함의 온라인 구매처. 지어낸 항목 없음. */
   const GOODS = [
+    {id:"perfume", sec:"시향해 볼 향수", sub:"매장에서 직접 시향한 뒤 결정할 후보 — 가격은 2026.12 확인 기준", items:[
+      {n:"샤넬 레 젝스클루시프 드 샤넬 1957 오 드 빠르펭", meta:"시향 후보 · 화이트 머스크 · 75ml 42만 원 / 200ml 74.5만 원", d:"베르가못·네롤리·아이리스 위에 화이트 머스크가 맑고 포근하게 깔리는 호텔 침구·흰 비누 계열. 좋아하는 디올 쟈도르 퍼퓸 도(깨끗한 꽃비누향)와 방향이 잘 맞아 시향 목록에 올림. 지속력은 보통 8~10시간 이상, 체취를 많이 타서 착향 뒤 잔향까지 확인하고 결정. 일부 백화점 익스클루시브 매장 판매."}
+    ]},
     {id:"wine-stock", sec:"와인 · 상시 구매", sub:"2026.11 이마트 와인장터 행사가 기준", items:[
       {n:"울프베르거 게뷔르츠트라미너", meta:"인생 와인 · 아로마틱 품종", d:"2019 스타일. 잔을 따르자마자 터지는 리치·장미꽃·복숭아 향 — 집에서 마신 10여 병 중 유일하게 대만족(\"울프베르거만 좋았다\")."},
       {n:"쌩 클레어 비카스 초이스 버블스 (2병)", meta:"뉴질랜드 스파클링 · 16,660원×2", d:"소비뇽 블랑 베이스. 청량한 기포와 청사과·열대과일 — 냉장고 상시 쟁여두는 시원한 치트키(2병 33,320원)."},
@@ -5465,7 +5469,7 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         }).join("") + '</div></section>';
     }).join("");
     el("goodsList").innerHTML = html || '<div class="empty"><b>검색 결과가 없습니다</b>다른 낱말이나 초성(예: 쌩ㅋ, 울ㅍ)으로 찾아보세요.</div>';
-    const gCount = (goodsState.g === "all" && !tokens.length) ? "와인·식재료 " + total + "개 항목 · 가격은 2026.11 기준"
+    const gCount = (goodsState.g === "all" && !tokens.length) ? "와인·식재료·향수 " + total + "개 항목 · 가격은 확인 시점 기준"
       : (shown + "개 표시 / " + total + "개");
     el("goodsCount").textContent = gCount;
     const box = el("goodsSearch") && el("goodsSearch").parentNode;
