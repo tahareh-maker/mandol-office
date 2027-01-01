@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="똑띠 비서실">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
-<meta name="description" content="오늘·주식·문화·보관함·영어 노트·사주·부동산을 한눈에 보는 프라이빗 오피스 대시보드">
+<meta name="description" content="오늘·주식·문화·영어 노트·사주·부동산·보관함을 한눈에 보는 프라이빗 오피스 대시보드">
 <meta property="og:title" content="TTOKDDI OFFICE · 똑띠 비서실">
-<meta property="og:description" content="오늘 · 주식 · 문화 · 보관함 · 영어 노트 · 사주 · 부동산">
+<meta property="og:description" content="오늘 · 주식 · 문화 · 영어 노트 · 사주 · 부동산 · 보관함">
 <meta property="og:type" content="website">
 <title>TTOKDDI OFFICE · 똑띠 비서실</title>
 <link rel="apple-touch-icon" href="icon.png">
@@ -1017,7 +1017,7 @@ footer .fmono{font-family:Georgia,serif;letter-spacing:.18em;color:var(--text-2)
 
 /* ══════════════════════════════════════════════════════════
    v2.0 개편 — 탭 재구성 · 가독성 상향 · 새 컴포넌트
-   ① 오늘 ② 주식 ③ 문화 ④ 보관함(장소|물건) ⑤ 영어 노트 ⑥ 사주(공부 노트|사주 보기)
+   ① 오늘 ② 주식 ③ 문화 ④ 영어 노트 ⑤ 사주 ⑥ 부동산 ⑦ 보관함(장소|물건)   ← 탭 순서 2027-01-01 변경
    ══════════════════════════════════════════════════════════ */
 [hidden]{display:none!important}
 
@@ -1326,6 +1326,8 @@ details.more .work-grid{padding-bottom:14px}
 .goods-sec{margin-top:24px}
 .goods-sec h2{font-size:18px;margin:0 0 4px}
 .goods-sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+.goods-part{font-size:13px;font-weight:700;color:var(--gold-soft);letter-spacing:.04em;margin:20px 0 6px}
+.goods-part + .goods-sub{margin-top:-2px}
 .goods-grid{display:grid;gap:11px}
 @media(min-width:760px){.goods-grid{grid-template-columns:1fr 1fr}}
 .good{border:1px solid var(--line);border-radius:15px;padding:13px 15px;background:linear-gradient(175deg,var(--raise),var(--card-2))}
@@ -1963,17 +1965,17 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     <button class="tab" role="tab" id="tab-culture" aria-controls="panel-culture" aria-selected="false" data-tab="culture">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2.4"/></svg><span>문화</span><span class="tnum">03</span>
     </button>
-    <button class="tab" role="tab" id="tab-places" aria-controls="panel-places" aria-selected="false" data-tab="places">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 012-2h4.2l1.8 2H18a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg><span class="lbl-full">보관함</span><span class="lbl-short">보관함</span><span class="tnum">04</span>
-    </button>
     <button class="tab" role="tab" id="tab-english" aria-controls="panel-english" aria-selected="false" data-tab="english">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.4 5 8.4 4.5 4 4.5v12.9c4.4 0 6.4.5 8 2.1 1.6-1.6 3.6-2.1 8-2.1V4.5c-4.4 0-6.4.5-8 2.1z"/><path d="M12 6.6v12.9"/></svg><span class="lbl-full">영어 노트</span><span class="lbl-short">영어</span><span class="tnum">05</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.4 5 8.4 4.5 4 4.5v12.9c4.4 0 6.4.5 8 2.1 1.6-1.6 3.6-2.1 8-2.1V4.5c-4.4 0-6.4.5-8 2.1z"/><path d="M12 6.6v12.9"/></svg><span class="lbl-full">영어 노트</span><span class="lbl-short">영어</span><span class="tnum">04</span>
     </button>
     <button class="tab" role="tab" id="tab-saju" aria-controls="panel-saju" aria-selected="false" data-tab="saju">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.7 8.3l-2.2 5.2-5.2 2.2 2.2-5.2z"/></svg><span>사주</span><span class="tnum">06</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.7 8.3l-2.2 5.2-5.2 2.2 2.2-5.2z"/></svg><span>사주</span><span class="tnum">05</span>
     </button>
     <button class="tab" role="tab" id="tab-realty" aria-controls="panel-realty" aria-selected="false" data-tab="realty">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l7-4v17"/><path d="M11 21V10l9-4v15"/><path d="M2.5 21h19"/><path d="M7 11.5h1M7 15.5h1M14.5 11.5h2M14.5 15.5h2"/></svg><span>부동산</span><span class="tnum">07</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l7-4v17"/><path d="M11 21V10l9-4v15"/><path d="M2.5 21h19"/><path d="M7 11.5h1M7 15.5h1M14.5 11.5h2M14.5 15.5h2"/></svg><span>부동산</span><span class="tnum">06</span>
+    </button>
+    <button class="tab" role="tab" id="tab-places" aria-controls="panel-places" aria-selected="false" data-tab="places">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 012-2h4.2l1.8 2H18a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg><span class="lbl-full">보관함</span><span class="lbl-short">보관함</span><span class="tnum">07</span>
     </button>
   </div>
 </nav>
@@ -2430,8 +2432,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
       <div class="tools" style="margin-top:20px">
         <div class="chips" id="goodsFilters" role="group" aria-label="물건 분류 필터">
           <button class="filter on" data-g="all" type="button">전체</button>
-          <button class="filter" data-g="wine-stock" type="button">와인 · 상시</button>
-          <button class="filter" data-g="wine-pool" type="button">와인 · 추천</button>
+          <button class="filter" data-g="wine" type="button">와인</button>
           <button class="filter" data-g="perfume" type="button">향수 · 시향</button>
           <button class="filter" data-g="food" type="button">식재료</button>
         </div>
@@ -3406,26 +3407,28 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
 
   /* 물건(보관함 · 물건 서브뷰) — 와인 취향·추천 보관함 + 시향해 볼 향수 + 장소 보관함의 온라인 구매처. 지어낸 항목 없음. */
   const GOODS = [
-    {id:"wine-stock", sec:"와인 · 상시 구매", sub:"영주 님의 와인 취향 — 달지 않은 드라이 · 알코올 냄새 없음 · 향긋한 과실향 · 아로마틱 품종(키워드: 리치 / 장미 / 복숭아 / 청사과 / 자몽·라임) · 2026.11 이마트 와인장터 행사가 기준 · 화이트·스파클링은 7~10°C로 1~2시간 칠링하면 알코올 기운이 닫히고 과일 향만 남깁니다", items:[
-      {n:"울프베르거 게뷔르츠트라미너", meta:"인생 와인 · 아로마틱 품종", d:"2019 스타일. 잔을 따르자마자 터지는 리치·장미꽃·복숭아 향 — 집에서 마신 10여 병 중 유일하게 대만족(\"울프베르거만 좋았다\")."},
-      {n:"쌩 클레어 비카스 초이스 버블스 (2병)", meta:"뉴질랜드 스파클링 · 16,660원×2", d:"소비뇽 블랑 베이스. 청량한 기포와 청사과·열대과일 — 냉장고 상시 쟁여두는 시원한 치트키(2병 33,320원)."},
-      {n:"배비치 블랙라벨 소비뇽블랑", meta:"뉴질랜드 말보로 · 18,700원", d:"생자몽·라임 과즙 폭탄, 달지 않고 알코올 냄새 완벽 차단 — 데일리 화이트 1등."},
-      {n:"덕혼 디코이 멜롯", meta:"미국 캘리포니아 레드 · 34,240원", d:"타닌이 거의 없는 비단결 레드. 자두·초콜릿 향, 특별한 날 고기 요리와."},
-      {n:"코노수르 피노누아", meta:"칠레 레드 · 약 12,000~22,000원", d:"애정 브랜드. 떫은맛 없이 맑고 투명한 체리·딸기 향의 편안한 데일리 레드."},
-      {n:"옐로우테일 화이트", meta:"호주 데일리", d:"상큼하고 편안한 샤도네이·소비뇽 블랑 — 성공했던 상시 와인. 코노수르 레드(자전거 라벨)도 부드러운 상시 라인."},
-      {n:"피할 스타일", meta:"불호", d:"오크·가죽·흙내음 강한 떫은 레드, 미네랄·쌉싸름한 풀향 화이트, 알코올이 튀는 저가형."}
-    ]},
-    {id:"wine-pool", sec:"와인 · 카테고리별 추천 풀", sub:"가격은 2026 하반기 이마트 와인장터 기준", items:[
-      {n:"러시안 잭 소비뇽 블랑", meta:"드라이 화이트 · 2만 원대 초반", d:"호불호 없는 뉴질랜드 쇼블의 교과서."},
-      {n:"코노 소비뇽 블랑", meta:"드라이 화이트 · 장터 반값 12,400원", d:"라벨에 KONO 크게 적힘 — 최고의 가성비."},
-      {n:"클라우디 베이 소비뇽 블랑", meta:"드라이 화이트 · 장터가 41,860원", d:"뉴질랜드 쇼블의 원조이자 끝판왕."},
-      {n:"보히가스 까바 브뤼", meta:"스파클링 · 16,800원", d:"샴페인 방식 전통 스페인 까바 — 구운 빵과 사과 풍미."},
-      {n:"자플랑 크레망 드 부르고뉴", meta:"스파클링 · 27,860원", d:"부르고뉴 샤르도네 100% — 샴페인 대안."},
-      {n:"샤를르 드 까자노브 밀레짐", meta:"스파클링 · 49,840원", d:"4만 원대 대체 불가 갓성비 빈티지 샴페인."},
-      {n:"덕혼 디코이 샤르도네", meta:"부드러운 화이트 · 34,240원", d:"사과·복숭아에 은은한 버터·바닐라 — 고소하고 부드러운 캘리포니아 화이트."},
-      {n:"켄달 잭슨 빈트너스 리저브 샤르도네", meta:"부드러운 화이트 · 3만 원대", d:"'오바마 와인' — 구운 사과와 바닐라 향."},
-      {n:"코노수르 싱글빈야드 피노누아", meta:"부드러운 레드 · 2만 원대", d:"코노수르 상위 등급 — 맑고 투명한 체리 향."},
-      {n:"브레드 앤 버터 피노누아", meta:"부드러운 레드 · 3만 원대", d:"바닐라·버터·딸기잼 향으로 알코올 향을 싹 감쌈."}
+    {id:"wine", sec:"와인", sub:"영주 님의 와인 취향 — 달지 않은 드라이 · 알코올 냄새 없음 · 향긋한 과실향 · 아로마틱 품종(키워드: 리치 / 장미 / 복숭아 / 청사과 / 자몽·라임) · 2026.11 이마트 와인장터 행사가 기준 · 화이트·스파클링은 7~10°C로 1~2시간 칠링하면 알코올 기운이 닫히고 과일 향만 남깁니다", parts:[
+      {label:"상시 구매", items:[
+        {n:"울프베르거 게뷔르츠트라미너", meta:"인생 와인 · 아로마틱 품종", d:"2019 스타일. 잔을 따르자마자 터지는 리치·장미꽃·복숭아 향 — 집에서 마신 10여 병 중 유일하게 대만족(\"울프베르거만 좋았다\")."},
+        {n:"쌩 클레어 비카스 초이스 버블스 (2병)", meta:"뉴질랜드 스파클링 · 16,660원×2", d:"소비뇽 블랑 베이스. 청량한 기포와 청사과·열대과일 — 냉장고 상시 쟁여두는 시원한 치트키(2병 33,320원)."},
+        {n:"배비치 블랙라벨 소비뇽블랑", meta:"뉴질랜드 말보로 · 18,700원", d:"생자몽·라임 과즙 폭탄, 달지 않고 알코올 냄새 완벽 차단 — 데일리 화이트 1등."},
+        {n:"덕혼 디코이 멜롯", meta:"미국 캘리포니아 레드 · 34,240원", d:"타닌이 거의 없는 비단결 레드. 자두·초콜릿 향, 특별한 날 고기 요리와."},
+        {n:"코노수르 피노누아", meta:"칠레 레드 · 약 12,000~22,000원", d:"애정 브랜드. 떫은맛 없이 맑고 투명한 체리·딸기 향의 편안한 데일리 레드."},
+        {n:"옐로우테일 화이트", meta:"호주 데일리", d:"상큼하고 편안한 샤도네이·소비뇽 블랑 — 성공했던 상시 와인. 코노수르 레드(자전거 라벨)도 부드러운 상시 라인."},
+        {n:"피할 스타일", meta:"불호", d:"오크·가죽·흙내음 강한 떫은 레드, 미네랄·쌉싸름한 풀향 화이트, 알코올이 튀는 저가형."}
+      ]},
+      {label:"카테고리별 추천", sub:"가격은 2026 하반기 이마트 와인장터 기준", items:[
+        {n:"러시안 잭 소비뇽 블랑", meta:"드라이 화이트 · 2만 원대 초반", d:"호불호 없는 뉴질랜드 쇼블의 교과서."},
+        {n:"코노 소비뇽 블랑", meta:"드라이 화이트 · 장터 반값 12,400원", d:"라벨에 KONO 크게 적힘 — 최고의 가성비."},
+        {n:"클라우디 베이 소비뇽 블랑", meta:"드라이 화이트 · 장터가 41,860원", d:"뉴질랜드 쇼블의 원조이자 끝판왕."},
+        {n:"보히가스 까바 브뤼", meta:"스파클링 · 16,800원", d:"샴페인 방식 전통 스페인 까바 — 구운 빵과 사과 풍미."},
+        {n:"자플랑 크레망 드 부르고뉴", meta:"스파클링 · 27,860원", d:"부르고뉴 샤르도네 100% — 샴페인 대안."},
+        {n:"샤를르 드 까자노브 밀레짐", meta:"스파클링 · 49,840원", d:"4만 원대 대체 불가 갓성비 빈티지 샴페인."},
+        {n:"덕혼 디코이 샤르도네", meta:"부드러운 화이트 · 34,240원", d:"사과·복숭아에 은은한 버터·바닐라 — 고소하고 부드러운 캘리포니아 화이트."},
+        {n:"켄달 잭슨 빈트너스 리저브 샤르도네", meta:"부드러운 화이트 · 3만 원대", d:"'오바마 와인' — 구운 사과와 바닐라 향."},
+        {n:"코노수르 싱글빈야드 피노누아", meta:"부드러운 레드 · 2만 원대", d:"코노수르 상위 등급 — 맑고 투명한 체리 향."},
+        {n:"브레드 앤 버터 피노누아", meta:"부드러운 레드 · 3만 원대", d:"바닐라·버터·딸기잼 향으로 알코올 향을 싹 감쌈."}
+      ]}
     ]},
     {id:"perfume", sec:"시향해 볼 향수", sub:"매장에서 직접 시향한 뒤 결정할 후보 — 가격은 2026.12 확인 기준", items:[
       {n:"샤넬 레 젝스클루시프 드 샤넬 1957 오 드 빠르펭", meta:"시향 후보 · 화이트 머스크 · 75ml 42만 원 / 200ml 74.5만 원", d:"베르가못·네롤리·아이리스 위에 화이트 머스크가 맑고 포근하게 깔리는 호텔 침구·흰 비누 계열. 좋아하는 디올 쟈도르 퍼퓸 도(깨끗한 꽃비누향)와 방향이 잘 맞아 시향 목록에 올림. 지속력은 보통 8~10시간 이상, 체취를 많이 타서 착향 뒤 잔향까지 확인하고 결정. 일부 백화점 익스클루시브 매장 판매."},
@@ -6121,23 +6124,31 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     let shown = 0, total = 0;
     const html = GOODS.map(function(sec){
       if(goodsState.g !== "all" && goodsState.g !== sec.id) return "";
-      const items = sec.items.filter(function(it){
-        if(!tokens.length) return true;
-        const hay = (it.n + " " + (it.meta || "") + " " + (it.d || "") + " " + sec.sec).toLowerCase();
-        const hayCho = chosung(hay);
-        return tokens.every(function(t){ return isChoToken(t) ? hayCho.indexOf(t) !== -1 : hay.indexOf(t) !== -1; });
+      const parts = sec.parts || [{items:sec.items}];
+      let body = "", secShown = 0;
+      parts.forEach(function(part){
+        const items = part.items.filter(function(it){
+          if(!tokens.length) return true;
+          const hay = (it.n + " " + (it.meta || "") + " " + (it.d || "") + " " + sec.sec + " " + (part.label || "")).toLowerCase();
+          const hayCho = chosung(hay);
+          return tokens.every(function(t){ return isChoToken(t) ? hayCho.indexOf(t) !== -1 : hay.indexOf(t) !== -1; });
+        });
+        total += part.items.length;
+        if(!items.length) return;
+        secShown += items.length;
+        body += (part.label ? '<h3 class="goods-part">' + part.label + '</h3>' : '') +
+          (part.sub ? '<p class="goods-sub">' + part.sub + '</p>' : '') +
+          '<div class="goods-grid">' + items.map(function(it){
+            return '<article class="good"><div class="good-top"><span class="good-n">' + markHTML(it.n, tokens) + '</span>' +
+              (it.meta ? '<span class="good-meta">' + markHTML(it.meta, tokens) + '</span>' : '') + '</div>' +
+              '<p class="good-d">' + markHTML(it.d || "", tokens) + '</p>' +
+              (it.link ? '<a class="good-link" href="' + it.link + '" target="_blank" rel="noopener noreferrer">' + (it.linkLabel || "열어 보기") + ' →</a>' : '') +
+              '</article>';
+          }).join("") + '</div>';
       });
-      total += sec.items.length;
-      if(!items.length) return "";
-      shown += items.length;
-      return '<section class="goods-sec"><h2>' + sec.sec + '</h2><p class="goods-sub">' + sec.sub + '</p>' +
-        '<div class="goods-grid">' + items.map(function(it){
-          return '<article class="good"><div class="good-top"><span class="good-n">' + markHTML(it.n, tokens) + '</span>' +
-            (it.meta ? '<span class="good-meta">' + markHTML(it.meta, tokens) + '</span>' : '') + '</div>' +
-            '<p class="good-d">' + markHTML(it.d || "", tokens) + '</p>' +
-            (it.link ? '<a class="good-link" href="' + it.link + '" target="_blank" rel="noopener noreferrer">' + (it.linkLabel || "열어 보기") + ' →</a>' : '') +
-            '</article>';
-        }).join("") + '</div></section>';
+      if(!secShown) return "";
+      shown += secShown;
+      return '<section class="goods-sec"><h2>' + sec.sec + '</h2><p class="goods-sub">' + sec.sub + '</p>' + body + '</section>';
     }).join("");
     el("goodsList").innerHTML = html || '<div class="empty"><b>검색 결과가 없습니다</b>다른 낱말이나 초성(예: 쌩ㅋ, 울ㅍ)으로 찾아보세요.</div>';
     const gCount = (goodsState.g === "all" && !tokens.length) ? "와인·식재료·향수 " + total + "개 항목 · 가격은 확인 시점 기준"
