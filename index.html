@@ -1286,6 +1286,13 @@ details.more .work-grid{padding-bottom:14px}
 [data-theme="dark"] .cul-where a{color:#9FD8BF}
 .cul-point{font-size:13px;color:var(--text-2);line-height:1.58;margin:2px 0 0}
 .cul-price{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.cul-park{display:flex;align-items:flex-start;gap:6px;margin-top:7px;padding:7px 10px;border:1px solid var(--line-soft);border-radius:10px;background:var(--fill-2);font-size:12px;line-height:1.55;color:var(--text-2);word-break:keep-all;overflow-wrap:anywhere}
+.cul-park-ic{flex:none;font-size:12px;line-height:1.55}
+.cul-addr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.cul-addr{flex:1 1 150px;min-width:0;font-size:11.5px;color:var(--muted);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.cul-addr-row .copy-btn{padding:6px 11px;border-radius:9px;font-size:11.5px;font-weight:650;letter-spacing:0}
+.cul-addr-row .copy-btn.done{color:var(--emerald);border-color:rgba(21,128,61,.45);background:rgba(21,128,61,.12)}
+[data-theme="dark"] .cul-addr-row .copy-btn.done{color:#9FD8BF;border-color:rgba(111,191,155,.5);background:rgba(111,191,155,.14)}
 
 /* ── 장소 카드: 주소 복사 ── */
 .place .addr{font-size:12px;color:var(--muted);margin:0 0 11px;line-height:1.48;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -3292,35 +3299,35 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     next:"2027-01-04 (월) 12:00",
     groups:[
       {id:"local", name:"집·직장 근처 (안양·군포)", tag:"최우선", items:[
-        {name:"2027 신년음악회", when:"2027-01-16 (토) 17:00", where:"군포문화예술회관 수리홀", point:"군포프라임필·서울발레시어터 협연 (지휘 송안훈)", price:"전석 20,000원", hot:true},
-        {name:"평촌아트홀 1월 동향", when:"2027-01", where:"평촌아트홀", point:"성인 클래식·재즈 신규 공지 없음 (아동극 사과가 쿵! 1/16~17 · 미녀와 야수 1/24)", price:"공연별 상이"}
+        {name:"2027 신년음악회", when:"2027-01-16 (토) 17:00", where:"군포문화예술회관 수리홀", addr:"경기 군포시 고산로 599 군포문화예술회관", parking:"자체 주차장 322대(지상 74·지하 248, 08:00~22:00) · 무료로 안내(방문 전 회관 확인 권장)", point:"군포프라임필·서울발레시어터 협연 (지휘 송안훈)", price:"전석 20,000원", hot:true},
+        {name:"평촌아트홀 1월 동향", when:"2027-01", where:"평촌아트홀", addr:"경기 안양시 동안구 평촌대로 76 평촌아트홀", parking:"자체 지상 99면(협소) · 공연 관람 4시간 2,000원(사전 정산) · 일반 30분 700원(09:00~21:00)", point:"성인 클래식·재즈 신규 공지 없음 (아동극 사과가 쿵! 1/16~17 · 미녀와 야수 1/24)", price:"공연별 상이"}
       ]},
       {id:"musical", name:"연극·뮤지컬", tag:"공연", items:[
-        {name:"오페라의 유령 40주년 스페셜 시즌", when:"~2027-02-28", where:"블루스퀘어 우리은행홀", point:"전 회차 오픈 완료(취소표 공략), 수·금 14:30 마티네", price:"VIP 19만 ~ A 9만", hot:true},
-        {name:"레베카 8번째 시즌", when:"~2027-03-14", where:"충무아트센터 대극장", point:"4차(~2/19) 판매 중, 1/19~24 커튼콜 데이", price:"VIP 18만 ~ A 9만"},
-        {name:"시카고", when:"~2027-03-14", where:"LG아트센터 서울", point:"3차(~2/21) 판매 중, 1/8 최정원·1/9 윤공주 벨마 교차", price:"VIP·OP 17만 ~ A 8만"},
-        {name:"해밀턴 첫 내한", when:"2027-01-21 ~ 03-20", where:"세종문화회관 대극장", point:"2차(~3/1) 오픈 완료, 3월 회차 공지 대기", price:"VIP 22만 ~ B 7만", hot:true},
-        {name:"모차르트! 8번째 시즌", when:"2027-01-16 ~ 03-14", where:"예술의전당 오페라극장", point:"1차(1/16~31) 판매 중", price:"R 18만 ~ B 9만"}
+        {name:"오페라의 유령 40주년 스페셜 시즌", when:"~2027-02-28", where:"블루스퀘어 우리은행홀", addr:"서울 용산구 이태원로 294 블루스퀘어", parking:"건물 지하 B3(07:00~24:00, 24시~07시 출차 불가) · 상시 만차 · 공연 관람 4시간 평일 6,000원·주말 7,500원(티켓 QR, 입차 20분 후) · 일반 10분 1,000원", point:"전 회차 오픈 완료(취소표 공략), 수·금 14:30 마티네", price:"VIP 19만 ~ A 9만", hot:true},
+        {name:"레베카 8번째 시즌", when:"~2027-03-14", where:"충무아트센터 대극장", addr:"서울 중구 퇴계로 387 충무아트센터", parking:"자체 주차장 협소(지하 3·4층·옥외 약 187대, 05:00~23:50) · 공연 관람 4시간 5,000원 · 일반 10분 1,000원(카드만) · 만차 잦아 신당사거리 공영 등 인근 권장", point:"4차(~2/19) 판매 중, 1/19~24 커튼콜 데이", price:"VIP 18만 ~ A 9만"},
+        {name:"시카고", when:"~2027-03-14", where:"LG아트센터 서울", addr:"서울 강서구 마곡중앙로 136 LG아트센터 서울", parking:"건물 지하 2·3층 약 350대(10:00~23:00) · 상시 만차 · 공연 관람 5시간 평일 5,000원·주말 7,500원(티켓 바코드, 입차 10분 후) · 만차 시 마곡광장 공영(마곡중앙5로 9, 5분 170원)", point:"3차(~2/21) 판매 중, 1/8 최정원·1/9 윤공주 벨마 교차", price:"VIP·OP 17만 ~ A 8만"},
+        {name:"해밀턴 첫 내한", when:"2027-01-21 ~ 03-20", where:"세종문화회관 대극장", addr:"서울 종로구 세종대로 175 세종문화회관", parking:"자체 주차장 없음 — 세종로 공영주차장(24시간) · 기본 5분 430원 · 공연 관람 4시간권 8,000원(입차 95분 후 적용·정산 후 15분 내 출차) · 차고 1.8m 제한", point:"2차(~3/1) 오픈 완료, 3월 회차 공지 대기", price:"VIP 22만 ~ B 7만", hot:true},
+        {name:"모차르트! 8번째 시즌", when:"2027-01-16 ~ 03-14", where:"예술의전당 오페라극장", addr:"서울 서초구 남부순환로 2406 예술의전당 오페라하우스", parking:"자체 주차장(오페라 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 공연 관람 5시간 6,000원(주말 9,000원) · 주말 상시 만차", point:"1차(1/16~31) 판매 중", price:"R 18만 ~ B 9만"}
       ]},
       {id:"classic", name:"클래식 (첼로 우선)", tag:"공연", items:[
-        {name:"김지은 귀국 첼로 독주회", when:"2027-01-07 (목)", where:"세종체임버홀", point:"첼로 독주회", price:"20,000원"},
-        {name:"금호 영 위너스 박상혁 (첼로)", when:"2027-01-09 (토)", where:"금호아트홀 연세", point:"첼로 리사이틀", price:"20,000원"},
-        {name:"원진경 첼로 독주회", when:"2027-01-10 (일) 20:00", where:"예술의전당 리사이틀홀", point:"드보르자크·베토벤·슈만·쇼팽", price:"30,000원", hot:true},
-        {name:"첼리스트 이호찬 브람스 전곡 리사이틀Ⅰ", when:"2027-01-14 (목) 19:30", where:"예술의전당 IBK챔버홀", point:"브람스 전곡 시리즈 1", price:"R 55,000 / S 33,000원", hot:true}
+        {name:"김지은 귀국 첼로 독주회", when:"2027-01-07 (목)", where:"세종체임버홀", addr:"서울 종로구 세종대로 175 세종문화회관 세종체임버홀", parking:"자체 주차장 없음 — 세종로 공영주차장(24시간) · 기본 5분 430원 · 공연 관람 4시간권 8,000원(입차 95분 후 적용·정산 후 15분 내 출차) · 차고 1.8m 제한", point:"첼로 독주회", price:"20,000원"},
+        {name:"금호 영 위너스 박상혁 (첼로)", when:"2027-01-09 (토)", where:"금호아트홀 연세", addr:"서울 서대문구 연세로 50 연세대학교 백양누리 B1 금호아트홀 연세", parking:"연세대 정문 지하주차장(B2 K구역) · 공연 티켓 제시 시 3시간 3,000원(5시간 5,000원) · 카카오T 주차패스는 출차 전 해제", point:"첼로 리사이틀", price:"20,000원"},
+        {name:"원진경 첼로 독주회", when:"2027-01-10 (일) 20:00", where:"예술의전당 리사이틀홀", addr:"서울 서초구 남부순환로 2406 예술의전당 음악당", parking:"자체 주차장(음악당 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 공연 관람 5시간 6,000원(주말 9,000원) · 주말 상시 만차", point:"드보르자크·베토벤·슈만·쇼팽", price:"30,000원", hot:true},
+        {name:"첼리스트 이호찬 브람스 전곡 리사이틀Ⅰ", when:"2027-01-14 (목) 19:30", where:"예술의전당 IBK챔버홀", addr:"서울 서초구 남부순환로 2406 예술의전당 음악당", parking:"자체 주차장(음악당 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 공연 관람 5시간 6,000원(주말 9,000원) · 주말 상시 만차", point:"브람스 전곡 시리즈 1", price:"R 55,000 / S 33,000원", hot:true}
       ]},
       {id:"jazz", name:"재즈 & 고정 아티스트", tag:"고정", items:[
-        {name:"야누스 잼데이 (말로 보컬)", when:"2027-01-03 (일) 20:00", where:"재즈클럽 야누스", point:"말로 보컬 참여 잼데이", price:"20,000원 내외", hot:true},
-        {name:"말로 밴드 라이브", when:"2027-01-07 (목) 20:00", where:"재즈클럽 야누스", point:"말로 밴드 정규 라이브", price:"20,000원 내외", hot:true},
-        {name:"라틴 키친 루나 (고상지)", when:"2027-01-17 (일) 20:00", where:"재즈클럽 야누스", point:"반도네온 고상지 참여", price:"20,000원 내외", hot:true},
-        {name:"재즈파크 빅밴드 with 말로", when:"2027-01-25 (월) 20:00", where:"재즈클럽 야누스", point:"빅밴드 협연", price:"20,000원 내외"},
-        {name:"British GROOVE: Lee Jones 내한", when:"2027-01-15 (금)", where:"재즈클럽 그루브", point:"영국 재즈기타리스트 내한", price:"공연장 문의"}
+        {name:"야누스 잼데이 (말로 보컬)", when:"2027-01-03 (일) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"말로 보컬 참여 잼데이", price:"20,000원 내외", hot:true},
+        {name:"말로 밴드 라이브", when:"2027-01-07 (목) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"말로 밴드 정규 라이브", price:"20,000원 내외", hot:true},
+        {name:"라틴 키친 루나 (고상지)", when:"2027-01-17 (일) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"반도네온 고상지 참여", price:"20,000원 내외", hot:true},
+        {name:"재즈파크 빅밴드 with 말로", when:"2027-01-25 (월) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"빅밴드 협연", price:"20,000원 내외"},
+        {name:"British GROOVE: Lee Jones 내한", when:"2027-01-15 (금)", where:"재즈클럽 그루브", addr:"서울 서초구 신반포로47길 52 동구빌딩 B1", parking:"자체 약 5대뿐 · 17시 이후 발렛 10,000원(주차비 포함) · 인근 잠원동 방음언덕 공영주차장(잠원동 89-5, 약 500m)", point:"영국 재즈기타리스트 내한", price:"공연장 문의"}
       ]},
       {id:"exhibition", name:"전국 미술관 전시", tag:"전시", items:[
-        {name:"서도호의 현장들", when:"~2027-01-10 (일) 마감 임박", where:"국립현대미술관 서울", point:"1/2 재개관, 수·토 18~21시 야간 무료", price:"8,000원", hot:true},
-        {name:"조르조 모란디", when:"~2027-03-01", where:"더현대 서울 ALT.1", point:"20세기 정물 거장 특별전, H.Point 25% 할인", price:"성인 24,000원"},
-        {name:"고야의 판화 / 피카소에서 키키 스미스까지", when:"~2027-02-14 / ~03-14", where:"대구미술관", point:"지방 주요 기획전", price:"미술관 안내"},
-        {name:"우피치미술관 특별전: 보티첼리", when:"2027-01-22 ~ 05-30", where:"예술의전당 한가람미술관", point:"재개관 특별전, 얼리버드 16,000원(~1/21)", price:"성인 25,000원", hot:true},
-        {name:"새로운 지평: 모네에서 몬드리안까지", when:"2027-01-28 ~ 05-30", where:"예술의전당 한가람미술관", point:"보이만스 판뵈닝언 소장품", price:"성인 25,000원"}
+        {name:"서도호의 현장들", when:"~2027-01-10 (일) 마감 임박", where:"국립현대미술관 서울", addr:"서울 종로구 삼청로 30 국립현대미술관 서울", parking:"지하 2·3층 384대(08:00~23:00) · 최초 1시간 4,200원, 이후 10분당 700원, 1일 최대 30,000원 · 유료 전시 관람 시 1시간 감면 · 차고 2.3m 제한", point:"1/2 재개관, 수·토 18~21시 야간 무료", price:"8,000원", hot:true},
+        {name:"조르조 모란디", when:"~2027-03-01", where:"더현대 서울 ALT.1", addr:"서울 영등포구 여의대로 108 더현대 서울 6층 ALT.1", parking:"지하 3~6층(차고 2.1m 제한) · 최초 30분 무료 후 10분당 2,000원 · ALT.1 전시 티켓 소지 시 2시간 무료(구매 합산 최대 4시간)", point:"20세기 정물 거장 특별전, H.Point 25% 할인", price:"성인 24,000원"},
+        {name:"고야의 판화 / 피카소에서 키키 스미스까지", when:"~2027-02-14 / ~03-14", where:"대구미술관", addr:"대구 수성구 미술관로 40 대구미술관", parking:"바로 앞 외환들 공영주차장 643면 · 무료(24시간) · 미술관 자체 주차장 요금은 현장 확인", point:"지방 주요 기획전", price:"미술관 안내"},
+        {name:"우피치미술관 특별전: 보티첼리", when:"2027-01-22 ~ 05-30", where:"예술의전당 한가람미술관", addr:"서울 서초구 남부순환로 2406 예술의전당 한가람미술관", parking:"자체 주차장(오페라 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 전시 관람 3시간 4,000원(주말 6,000원) · 주말 상시 만차", point:"재개관 특별전, 얼리버드 16,000원(~1/21)", price:"성인 25,000원", hot:true},
+        {name:"새로운 지평: 모네에서 몬드리안까지", when:"2027-01-28 ~ 05-30", where:"예술의전당 한가람미술관", addr:"서울 서초구 남부순환로 2406 예술의전당 한가람미술관", parking:"자체 주차장(오페라 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 전시 관람 3시간 4,000원(주말 6,000원) · 주말 상시 만차", point:"보이만스 판뵈닝언 소장품", price:"성인 25,000원"}
       ]}
     ]
   };
@@ -5457,9 +5464,15 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
   }
 
   /* ───────── ③ 문화 ───────── */
+  /* 장소명에서 괄호·보조 문구를 떼어낸 깔끔한 이름 — 지도 검색·주소 복사 대체값에 쓴다 */
+  function culCleanVenue(where){
+    if(!where) return "";
+    const s = String(where).replace(/\s*\(.*?\)\s*/g, " ").split("·")[0].trim();
+    return s || String(where).trim();
+  }
   function venueLink(where){
     if(!where) return "";
-    const clean = String(where).replace(/\s*\(.*?\)\s*/g, " ").split("·")[0].trim();
+    const clean = culCleanVenue(where);
     if(!clean) return escHTML(where);
     return '<a href="https://map.naver.com/p/search/' + encodeURIComponent(clean) + '" target="_blank" rel="noopener noreferrer">' + escHTML(where) + "</a>";
   }
@@ -5483,6 +5496,14 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
           '</div>';
         if(it.point) h += '<p class="cul-point">' + it.point + '</p>';
         if(it.price) h += '<div class="cul-price">' + it.price + '</div>';
+        /* 주차 정보(선택 필드 parking) — 있으면 공연정보 바로 아래 🅿️ 한 줄 */
+        if(it.parking) h += '<div class="cul-park"><span class="cul-park-ic" aria-hidden="true">🅿️</span><span>' + escHTML(it.parking) + '</span></div>';
+        /* 주소 복사(선택 필드 addr) — addr 우선, 없으면 where에서 괄호·보조문구를 뗀 장소명 복사. 보관함 .addr-btn 유틸 재사용 */
+        const copyVal = it.addr || culCleanVenue(it.where);
+        if(copyVal) h += '<div class="cul-addr-row">' +
+          '<span class="cul-addr">' + escHTML(it.addr || it.where) + '</span>' +
+          '<button class="copy-btn addr-btn cul-copy" type="button" data-copy="' + escHTML(copyVal) + '" data-label="주소 복사">주소 복사</button>' +
+          '</div>';
         return h + '</article>';
       }).join("");
       return '<section class="cul-group"><div class="cul-gh"><h2>' + g.name + '</h2>' +
