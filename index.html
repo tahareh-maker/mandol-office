@@ -1798,6 +1798,48 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
 .sj-guide .sj-people{margin:10px 0 0}
 .sj-vbadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:750;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);color:var(--text-2);line-height:1.3}
 
+/* ══════════ v2.8 · 주식 · 국장 시가 모의매매 ══════════ */
+.pt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}
+.pt-kpi{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:12px 13px;display:grid;gap:3px;min-width:0;box-shadow:var(--shadow)}
+.pt-kpi .lbl{font-size:10.5px;font-weight:650;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.pt-kpi .val{font-size:clamp(17px,2.4vw,21px);font-weight:750;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap}
+.pt-kpi .sub{font-size:11px;color:var(--text-2);font-variant-numeric:tabular-nums;line-height:1.4}
+.pt-kpi .sub.up{color:var(--pl-up)}
+.pt-kpi .sub.down{color:var(--pl-bad)}
+.pt-kpi.accent{border-color:rgba(200,169,106,.34);background:rgba(200,169,106,.06)}
+.pt-rule{margin:12px 0 0;padding:10px 13px;border:1px solid var(--line-soft);border-radius:12px;background:var(--fill-2);font-size:12.5px;line-height:1.65;color:var(--text-2)}
+.pt-rule b{color:var(--gold-soft);font-weight:650}
+.pt-rule .warnline{display:block;margin-top:3px;color:var(--muted);font-size:11.5px}
+.pt-stocks{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.pt-stock{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:15px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:var(--shadow)}
+.pt-stock-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pt-stock .nm{font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--text);line-height:1.3}
+.pt-stock .code{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-top:2px}
+.pt-stock .reason{margin:0;font-size:12.5px;line-height:1.65;color:var(--text-2)}
+.pt-reports{display:grid;gap:12px}
+.pt-rep{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:16px 16px 15px;display:grid;gap:9px;min-width:0;box-shadow:var(--shadow)}
+.pt-rep-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pt-rep-date{font-size:12px;font-weight:700;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.pt-rep-wd{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pt-rep h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--text)}
+.pt-rep-sum{margin:0;font-size:12.5px;line-height:1.65;color:var(--text-2)}
+.pt-rep-sum b,.pt-rep h3 b{color:var(--text)}
+.pt-rep-review{margin:0;padding:9px 12px;border-left:2px solid var(--gold);background:var(--fill-2);border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.65;color:var(--text-2)}
+.pt-rep-review b{color:var(--gold-soft)}
+.pt-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-soft);border-radius:12px}
+.pt-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+.pt-tbl th,.pt-tbl td{padding:7px 9px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pt-tbl th:first-child,.pt-tbl td:first-child{text-align:left}
+.pt-tbl th:last-child,.pt-tbl td:last-child{text-align:left;white-space:normal;min-width:120px}
+.pt-tbl thead th{font-size:11px;color:var(--gold);font-weight:650;letter-spacing:.03em;border-bottom:1px solid var(--line);background:var(--fill-2)}
+.pt-tbl tbody th{color:var(--text);font-weight:650}
+.pt-tbl td{color:var(--text-2)}
+.pt-tbl td.pos{color:var(--pl-up);font-weight:650}
+.pt-tbl td.neg{color:var(--pl-bad);font-weight:650}
+.pt-tbl tr:last-child th,.pt-tbl tr:last-child td{border-bottom:0}
+.pt-empty{margin:0}
+@media(max-width:480px){.pt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pt-kpi{padding:11px 11px}.pt-kpi .val{font-size:17px}}
+
 </style>
 <script>
 /* 테마 선적용: 첫 페인트 전에 다크 여부만 복원 (기본값 라이트) */
@@ -1868,9 +1910,9 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
   <div class="seg" id="segInvest" role="tablist" aria-label="주식 하위 보기" hidden>
     <button type="button" role="tab" class="on" data-seg="invest" data-val="action" aria-selected="true">오늘 액션</button>
     <button type="button" role="tab" data-seg="invest" data-val="hold" aria-selected="false">보유 종목</button>
-    <button type="button" role="tab" data-seg="invest" data-val="chart" aria-selected="false">차트</button>
     <button type="button" role="tab" data-seg="invest" data-val="screen" aria-selected="false">스크리닝</button>
     <button type="button" role="tab" data-seg="invest" data-val="index" aria-selected="false">지수</button>
+    <button type="button" role="tab" data-seg="invest" data-val="paper" aria-selected="false">모의매매</button>
   </div>
   <div class="seg" id="segCulture" role="tablist" aria-label="문화 하위 보기" hidden>
     <button type="button" role="tab" class="on" data-seg="culture" data-val="all" aria-selected="true">전체</button>
@@ -2053,7 +2095,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     <div class="subview" id="inv-hold" data-sub="invest" data-val="hold" hidden>
     <div class="sec-head" style="margin-top:26px">
       <div><h2>보유 종목</h2><p class="sec-sub">평단 대비 % · 20일 σ · RSI14 · 20일선 이격률 · 행동 판단</p></div>
-      <span class="num">01 / 01</span>
+      <span class="num">01 / 02</span>
     </div>
     <div class="chips stock-filters" id="stockFilters" role="group" aria-label="종목 필터">
       <button class="filter on" data-k="all" type="button">전체</button>
@@ -2064,12 +2106,10 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     </div>
     <div class="stocks" id="stockGrid"></div>
     <p class="card-note" style="margin-top:14px">※ 공개 시장 가격 스냅샷이며 투자 권유가 아닙니다. 미국 주식·나스닥·S&P500·SOX는 2026-12-31 정규장 종가(다우 49,520.78·S&P500 7,265.61·나스닥 24,493.17·SOX 9,339.92), 국내 3종목·코스피·코스닥은 2026-12-30 정규장 종가(코스피 5,177.80·코스닥 779.11)입니다. 1/1(금)은 신정으로 한·미 증시·KRX 금 휴장이고 국장은 1/4(월) 10:00 개장입니다. 원/달러 1,330.30원(−0.02%), BTC·ETH는 1-1 08:15 업비트 시세입니다. 20일선·σ·RSI14는 미국 종목·지수는 12-31까지, 국내 3종목은 12-30까지 20거래일 종가로 계산했고(BTC는 12-31까지 반영, σ는 모표준편차, RSI는 와일더 방식), 관심 종목 20일선·σ도 같은 기준(ANT는 직전 20일 기준 추정)입니다. 평단은 금액·수량 없이 %만 올립니다.</p>
-    </div>
 
-    <div class="subview" id="inv-chart" data-sub="invest" data-val="chart" hidden>
     <div class="sec-head" style="margin-top:26px">
       <div><h2>5 · 20 · 60선 차트</h2><p class="sec-sub">5일선(두께 1) · 20일선(두께 2) · 60일선(두께 3) 세 개만 — 일봉 종가 캔들 위에 얹은 이동평균선 전용 뷰</p></div>
-      <span class="num">01 / 01</span>
+      <span class="num">02 / 02</span>
     </div>
     <div class="ma-legend" aria-label="이동평균선 범례">
       <span class="ma-lg"><span class="ma-sw s5"></span>5일선 <span class="th">(두께 1)</span></span>
@@ -2098,7 +2138,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     <div class="subview" id="inv-screen" data-sub="invest" data-val="screen" hidden>
     <div class="sec-head" style="margin-top:26px">
       <div><h2>앞으로 사면 좋을 것</h2><p class="sec-sub">관심 후보 — 현재가 vs 목표 타점 · 조건 충족 전 관망</p></div>
-      <span class="num">01 / 01</span>
+      <span class="num">01 / 02</span>
     </div>
     <div class="watch" id="watchGrid"></div>
 
@@ -2125,6 +2165,33 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
         </ul>
       </section>
     </div>
+
+    <div class="sec-head" style="margin-top:26px">
+      <div><h2>5 · 20 · 60선 차트</h2><p class="sec-sub">스크리닝 관심 종목 중 일봉이 있는 종목 우선 — 5일선(두께 1) · 20일선(두께 2) · 60일선(두께 3) 세 개만</p></div>
+      <span class="num">02 / 02</span>
+    </div>
+    <div class="ma-legend" aria-label="이동평균선 범례">
+      <span class="ma-lg"><span class="ma-sw s5"></span>5일선 <span class="th">(두께 1)</span></span>
+      <span class="ma-lg"><span class="ma-sw s20"></span>20일선 <span class="th">(두께 2)</span></span>
+      <span class="ma-lg"><span class="ma-sw s60"></span>60일선 <span class="th">(두께 3)</span></span>
+      <span class="ma-cdlg"><i class="up"></i>양봉(상승) <i class="dn"></i>음봉(하락)</span>
+    </div>
+    <div class="ma-ctl">
+      <div class="chips" id="maFiltersScreen" role="group" aria-label="스크리닝 차트 종목 필터">
+        <button class="filter on" data-k="watch" type="button">관심 매칭</button>
+        <button class="filter" data-k="watchgrp" type="button">관심 그룹</button>
+        <button class="filter" data-k="kr" type="button">국내주</button>
+        <button class="filter" data-k="us" type="button">미국주</button>
+        <button class="filter" data-k="all" type="button">전체</button>
+      </div>
+      <div class="chips" id="maRangeScreen" role="group" aria-label="스크리닝 차트 기간">
+        <button class="filter on" data-r="3m" type="button">3개월</button>
+        <button class="filter" data-r="6m" type="button">6개월</button>
+      </div>
+    </div>
+    <p class="card-note ma-basis" id="maBasisScreen"></p>
+    <div class="ma-grid" id="maGridScreen"></div>
+    <p class="card-note ma-foot" id="maFootScreen"></p>
     </div>
 
     <div class="subview" id="inv-index" data-sub="invest" data-val="index" hidden>
@@ -2187,6 +2254,28 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
         분야 추천은 공개 시세·수급 구조로 정리한 관찰 메모이며, 종목 추천이나 매수 신호가 아닙니다.
       </p>
     </section>
+    </div>
+
+    <div class="subview" id="inv-paper" data-sub="invest" data-val="paper" hidden>
+    <div class="sec-head" style="margin-top:26px">
+      <div><h2>국장 모의매매</h2><p class="sec-sub" id="ptPeriod">2027-01-04(월) ~ 2027-01-08(금) · 매일 09:05 진입 계획 / 15:45 하루 보고서</p></div>
+      <span class="num">01 / 03</span>
+    </div>
+    <p class="card-note" id="ptUpdated" style="margin:-6px 0 12px"></p>
+    <div class="pt-kpis" id="ptKpis"></div>
+    <p class="pt-rule" id="ptRule"></p>
+
+    <div class="sec-head" style="margin-top:26px">
+      <div><h2>대상 4종목</h2><p class="sec-sub">종목당 250만 원 · 시가 매수 가정 · 선정 근거</p></div>
+      <span class="num">02 / 03</span>
+    </div>
+    <div class="pt-stocks" id="ptStocks"></div>
+
+    <div class="sec-head" style="margin-top:26px">
+      <div><h2>일별 진입 계획 · 하루 보고서</h2><p class="sec-sub">09:05 진입 계획 → 15:45 하루 보고서 순으로 최신이 위에 쌓입니다</p></div>
+      <span class="num">03 / 03</span>
+    </div>
+    <div class="pt-reports" id="ptReports"></div>
     </div>
 
   </section>
@@ -3115,6 +3204,32 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     {sym:"090430", name:"아모레퍼시픽", mkt:"kr", tag:"관심가 도달", px:"134,800", chg:1.66, tgt:"135,000원 이하", gap:"도달 −0.1%", gcls:"near", z:-1.12, dev:-3.15, rsi:45.7, n:20,
       read:"12/30 <b>+1.66%</b>로 134,800원 — 관심가 135,000원 아래(−0.1%), 20일선 −3.2%(−1.12σ)·RSI 46입니다. −1σ 부근까지 내려온 만큼 1/4 개장 뒤 <b>소액 정찰병만 검토</b>, 추격 금지.", note:""}
   ];
+
+  /* ───────── ②-c 주식 · 국장 시가 모의자동매매 ─────────
+     공개 시세 기반 가상 모의 기록 — 실계좌·실보유 금액/수량·평단·실명 없음. 매일 아침 자동 업데이트가 이 객체만 갱신한다.
+     · period/totalDays/doneDays/balance/cumPct/wins/losses/updated 를 그날 종가 기준으로 교체
+     · reports 에는 {date, weekday, kind:"plan"|"daily", headline, balanceAfter?, dayPct?, summary, rows?:[{name, entry, exit, pct, netKrw, note}], review?} 를 시간순으로 push (렌더는 역순 = 최신이 위) */
+  const PAPER_TRADE = {
+    period: "2027-01-04(월) ~ 2027-01-08(금)",
+    totalDays: 5,
+    doneDays: 0,
+    seed: 10000000,
+    perStock: 2500000,
+    costPct: 0.20,
+    balance: 10000000,
+    cumPct: 0.00,
+    wins: 0,
+    losses: 0,
+    rule: "시가 매수 · +1% 익절 / -1% 손절 / 종가 청산 (양방향 터치 시 손절 우선) · 왕복 비용 0.20% 차감",
+    updated: "2027-01-01 (금) 실험 시작 대기",
+    stocks: [
+      {name:"한국콜마", code:"161890.KS", tag:"눌림+호재", reason:"20일 시그마 −1.73σ 과매도 눌림 · 나이스신용평가 장기등급 A 전망 ‘긍정적’ 상향(12/23) · 4Q 영업익 개선 전망"},
+      {name:"코스맥스", code:"192820.KS", tag:"눌림+호재", reason:"20일 시그마 −1.07σ 눌림 · 국내 ODM 최초 ‘3억불 수출의 탑’ · 평택 공장 605억 증축(2027.1월 말 완료 예정)"},
+      {name:"아모레퍼시픽", code:"090430.KS", tag:"눌림+호재", reason:"20일 시그마 −1.12σ 눌림 · 3Q 누적 영업익 3,593억(+26.8%) · 우수한 재무안정성"},
+      {name:"에스피지", code:"058610.KQ", tag:"로봇 비교군", reason:"흑자 로봇 핵심부품(감속기) 비교군 — 과열 구간(+1.03σ)에서의 시가 단타 반응 비교용"}
+    ],
+    reports: []
+  };
 
   /* MA_DATA:BEGIN — 5·20·60선 차트 일봉 (Yahoo Finance chart API range=6mo&interval=1d)
      rows = [YYYY-MM-DD, open, high, low, close] 컴팩트 포맷 · MA5/20/60은 렌더 스크립트에서 계산
@@ -4967,7 +5082,17 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
   /* ───────── ②-b 주식 · 5·20·60선 차트 (v2.5) ───────── */
   const MA_BY_SYM = {};
   MA_DATA.forEach(function(e){ MA_BY_SYM[e.sym] = e; });
-  const maState = {cat:"all", range:"3m"};
+  const maState = {cat:"all", range:"3m"};            /* 보유 종목(#inv-hold) 차트 상태 */
+  const maStateScreen = {cat:"watch", range:"3m"};    /* 스크리닝(#inv-screen) 차트 상태 */
+  /* 차트 블록 2곳(보유 종목 · 스크리닝)이 같은 렌더링·이벤트 로직을 공유한다. DOM id는 서로 겹치지 않는다. */
+  const MA_BLOCKS = [
+    {key:"hold", gridId:"maGrid", filterId:"maFilters", rangeId:"maRange", basisId:"maBasis", footId:"maFoot", state:maState},
+    {key:"screen", gridId:"maGridScreen", filterId:"maFiltersScreen", rangeId:"maRangeScreen", basisId:"maBasisScreen", footId:"maFootScreen", state:maStateScreen}
+  ];
+  function maBlock(key){ for(let i = 0; i < MA_BLOCKS.length; i++){ if(MA_BLOCKS[i].key === key) return MA_BLOCKS[i]; } return MA_BLOCKS[0]; }
+  function maSymKey(s){ return String(s).toUpperCase().replace(/\.(KS|KQ)$/, ""); }
+  const MA_WATCH_SYMS = {};
+  WATCH.forEach(function(w){ MA_WATCH_SYMS[maSymKey(w.sym)] = true; });
 
   function maMD(d){ return d.slice(5).replace("-", "/"); }
 
@@ -5051,12 +5176,12 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       '</article>';
   }
 
-  function drawOneMA(plot, e, W){
+  function drawOneMA(plot, e, W, range){
     const rows = e.rows, N = rows.length, H = 168;
     const padL = 4, padR = 48, padT = 8, padB = 16;
     const plotW = W - padL - padR, plotH = H - padT - padB;
     if(plotW < 40) return;
-    const i0 = maState.range === "6m" ? 0 : maCutoffIdx(rows);
+    const i0 = range === "6m" ? 0 : maCutoffIdx(rows);
     const n = N - i0;
     const step = plotW / n;
     const s5 = maSeries(rows, 5), s20 = maSeries(rows, 20), s60 = maSeries(rows, 60);
@@ -5156,39 +5281,57 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     if(read) read.innerHTML = maReadHTML(e, g.N - 1, g.s5, g.s20, g.s60);
   }
 
-  function drawMACharts(){
-    document.querySelectorAll("#maGrid .ma-plot").forEach(function(plot){
+  function drawMACharts(block){
+    const grid = el(block.gridId);
+    if(!grid) return;
+    grid.querySelectorAll(".ma-plot").forEach(function(plot){
       const e = MA_BY_SYM[plot.dataset.sym];
       if(!e) return;
       const W = Math.floor(plot.clientWidth);
       if(W < 80) return; /* 숨김 상태에서는 폭이 0 */
-      drawOneMA(plot, e, W);
+      drawOneMA(plot, e, W, block.state.range);
     });
   }
 
-  function renderMABasis(){
+  function renderMABasis(block){
     function pick(pred){ const e = MA_DATA.filter(pred)[0]; return e ? e.asofFull : "—"; }
     const kr = pick(function(e){ return e.kind === "kridx"; });
     const us = pick(function(e){ return e.kind === "usidx"; });
     const btc = pick(function(e){ return e.kind === "btc"; });
     const kr0 = MA_DATA.filter(function(e){ return e.kind === "kridx"; })[0];
     const krShort = kr0 ? kr0.asof : "장중";
-    const b = el("maBasis"), f = el("maFoot");
+    const b = el(block.basisId), f = el(block.footId);
     if(b) b.innerHTML = '※ <b>데이터 기준</b> — 국장(코스피·코스닥·국내주): <b>' + escHTML(kr) + '</b> · 미장(지수·미국주): <b>' + escHTML(us) + '</b> · 비트코인: <b>' + escHTML(btc) + '</b>. 출처 Yahoo Finance 일봉 6개월. 5·20·60일선은 종가 단순이동평균으로 이 화면에서 계산하며, 장중 봉은 잠정치입니다.';
     if(f) f.innerHTML = '※ 종목 카드의 최신 종가·등락은 마지막 일봉 종가(국장은 ' + escHTML(krShort) + ') 기준입니다. 배열 배지는 종가와 5·20·60일선 위치로 판정합니다(정배열 = 5일선 &gt; 20일선 &gt; 60일선, 20일선 이탈 = 종가 &lt; 20일선). 이동평균선은 5·20·60 세 개만 표시하며, 차트를 누르거나 마우스를 올리면 날짜별 값이 보입니다. 투자 권유가 아닙니다.';
   }
 
-  function renderMACharts(){
-    const grid = el("maGrid");
-    if(!grid) return;
-    renderMABasis();
-    const list = MA_DATA.filter(function(e){ return maState.cat === "all" || e.cat === maState.cat; });
-    grid.innerHTML = list.map(maCard).join("");
-    drawMACharts();
+  /* 블록별 차트 목록 — 보유: cat 필터(all/index/kr/us/coin), 스크리닝: WATCH 매칭 우선(없으면 관심 그룹) + 카테고리 필터 */
+  function maListFor(block){
+    const cat = block.state.cat;
+    if(block.key === "screen"){
+      if(cat === "watch"){
+        const matched = MA_DATA.filter(function(e){ return MA_WATCH_SYMS[maSymKey(e.sym)]; });
+        return matched.length ? matched : MA_DATA.filter(function(e){ return e.grp === "관심"; });
+      }
+      if(cat === "watchgrp") return MA_DATA.filter(function(e){ return e.grp === "관심"; });
+      if(cat === "all") return MA_DATA.slice();
+      return MA_DATA.filter(function(e){ return e.cat === cat; });
+    }
+    return MA_DATA.filter(function(e){ return cat === "all" || e.cat === cat; });
   }
 
-  (function(){
-    const grid = el("maGrid");
+  function renderMACharts(key){
+    const block = maBlock(key);
+    const grid = el(block.gridId);
+    if(!grid) return;
+    renderMABasis(block);
+    grid.innerHTML = maListFor(block).map(maCard).join("");
+    drawMACharts(block);
+  }
+
+  /* 툴팁(포인터) · 카테고리 필터 · 기간 — 두 차트 블록 각각 바인딩 */
+  MA_BLOCKS.forEach(function(block){
+    const grid = el(block.gridId);
     if(!grid) return;
     function pick(ev){
       const plot = ev.target && ev.target.closest ? ev.target.closest(".ma-plot") : null;
@@ -5200,31 +5343,118 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     }
     grid.addEventListener("pointermove", pick);
     grid.addEventListener("pointerdown", pick);
+
+    const fbox = el(block.filterId);
+    if(fbox) fbox.querySelectorAll(".filter").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        fbox.querySelectorAll(".filter").forEach(function(b){ b.classList.remove("on"); });
+        btn.classList.add("on");
+        block.state.cat = btn.dataset.k;
+        renderMACharts(block.key);
+      });
+    });
+    const rbox = el(block.rangeId);
+    if(rbox) rbox.querySelectorAll(".filter").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        rbox.querySelectorAll(".filter").forEach(function(b){ b.classList.remove("on"); });
+        btn.classList.add("on");
+        block.state.range = btn.dataset.r;
+        renderMACharts(block.key);
+      });
+    });
+  });
+
+  /* 리사이즈 — 현재 열린 주식 서브뷰(보유 종목/스크리닝)의 차트만 다시 그린다 */
+  (function(){
     let rzT = null;
     window.addEventListener("resize", function(){
       clearTimeout(rzT);
       rzT = setTimeout(function(){
-        if(subState.invest === "chart" && panels.invest.classList.contains("on")) drawMACharts();
+        if(!panels.invest.classList.contains("on")) return;
+        if(subState.invest === "hold" || subState.invest === "screen") drawMACharts(maBlock(subState.invest));
       }, 160);
     });
   })();
 
-  document.querySelectorAll("#maFilters .filter").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      document.querySelectorAll("#maFilters .filter").forEach(function(b){ b.classList.remove("on"); });
-      btn.classList.add("on");
-      maState.cat = btn.dataset.k;
-      renderMACharts();
-    });
-  });
-  document.querySelectorAll("#maRange .filter").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      document.querySelectorAll("#maRange .filter").forEach(function(b){ b.classList.remove("on"); });
-      btn.classList.add("on");
-      maState.range = btn.dataset.r;
-      renderMACharts();
-    });
-  });
+  /* ───────── ②-c 주식 · 국장 시가 모의매매 렌더 ───────── */
+  function ptMan(n){
+    const v = Number(n) || 0;
+    const sign = v < 0 ? "−" : "";
+    const a = Math.abs(v);
+    if(a === 0) return "0원";
+    if(a >= 100000000) return sign + (a / 100000000).toFixed(2).replace(/\.?0+$/, "") + "억 원";
+    if(a >= 10000) return sign + Math.round(a / 10000).toLocaleString("ko-KR") + "만 원";
+    return sign + a.toLocaleString("ko-KR") + "원";
+  }
+  function ptPct(n, digits){
+    const v = Number(n) || 0;
+    const d = digits == null ? 2 : digits;
+    return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d) + "%";
+  }
+  function ptTone(tag){
+    if(tag === "로봇 비교군") return "gold";
+    return "emerald";
+  }
+  /* PAPER_TRADE → #inv-paper (요약 KPI · 규칙 · 대상 종목 · 일별 보고서). reports 는 최신순으로 그린다. */
+  function renderPaperTrade(){
+    const P = PAPER_TRADE;
+    const kp = el("ptKpis");
+    if(!kp) return;
+    const pe = el("ptPeriod");
+    if(pe) pe.textContent = P.period + " · 매일 09:05 진입 계획 / 15:45 하루 보고서";
+    const up = el("ptUpdated");
+    if(up) up.textContent = "※ " + P.updated + " · 가상 수치만 표시(실계좌·실보유·평단 없음)";
+    const cum = Number(P.cumPct) || 0;
+    const cumCls = cum > 0 ? "up" : cum < 0 ? "down" : "";
+    kp.innerHTML =
+      '<div class="pt-kpi accent"><span class="lbl">진행률</span><span class="val">' + (P.doneDays || 0) + ' / ' + (P.totalDays || 0) + '일</span><span class="sub">' + escHTML(P.period) + '</span></div>' +
+      '<div class="pt-kpi"><span class="lbl">가상 시드</span><span class="val">' + ptMan(P.seed) + '</span><span class="sub">종목당 ' + ptMan(P.perStock) + ' · ' + (P.stocks || []).length + '종목</span></div>' +
+      '<div class="pt-kpi"><span class="lbl">누적 잔고</span><span class="val">' + ptMan(P.balance) + '</span><span class="sub ' + cumCls + '">' + ptPct(cum) + '</span></div>' +
+      '<div class="pt-kpi"><span class="lbl">승 / 패</span><span class="val">' + (P.wins || 0) + '승 ' + (P.losses || 0) + '패</span><span class="sub">확정 거래 기준</span></div>' +
+      '<div class="pt-kpi"><span class="lbl">왕복 비용</span><span class="val">' + (Number(P.costPct) || 0).toFixed(2) + '%</span><span class="sub">매수+매도 합산 차감</span></div>';
+    const rl = el("ptRule");
+    if(rl) rl.innerHTML = '<b>규칙</b> — ' + escHTML(P.rule) + '<span class="warnline">※ 실제 매매가 아닌 공개 시세 기반 가상 모의 기록입니다. 2027-01-04(월)는 증시 개장식으로 10:00 개장합니다.</span>';
+    const st = el("ptStocks");
+    if(st) st.innerHTML = (P.stocks || []).map(function(s){
+      return '<article class="pt-stock"><div class="pt-stock-top"><div><div class="nm">' + escHTML(s.name) + '</div><div class="code">' + escHTML(s.code) + '</div></div>' +
+        '<span class="chip ' + ptTone(s.tag) + '">' + escHTML(s.tag) + '</span></div>' +
+        '<p class="reason">' + escHTML(s.reason) + '</p></article>';
+    }).join("");
+    const rp = el("ptReports");
+    if(!rp) return;
+    const reps = (P.reports || []).slice().reverse(); /* 최신이 위 */
+    if(!reps.length){
+      rp.innerHTML = '<div class="empty pt-empty"><b>아직 보고서가 없습니다</b>첫 거래일 2027-01-04(월) 09:05 진입 계획 보고 · 15:45 하루 보고서가 여기에 자동 누적됩니다.</div>';
+      return;
+    }
+    rp.innerHTML = reps.map(function(r){
+      const isPlan = r.kind === "plan";
+      let h = '<article class="pt-rep"><div class="pt-rep-head">' +
+        '<span class="pt-rep-date">' + escHTML(r.date || "") + '</span>' +
+        (r.weekday ? '<span class="pt-rep-wd">' + escHTML(r.weekday) + '</span>' : '') +
+        '<span class="chip ' + (isPlan ? "gold" : "emerald") + '">' + (isPlan ? "09:05 진입 계획" : "15:45 하루 보고서") + '</span>' +
+        (r.balanceAfter != null ? '<span class="pt-rep-wd">잔고 ' + escHTML(ptMan(r.balanceAfter)) + (r.dayPct != null ? ' (' + escHTML(ptPct(r.dayPct)) + ')' : '') + '</span>' : '') +
+        '</div>' +
+        '<h3>' + (r.headline || "") + '</h3>' +
+        (r.summary ? '<p class="pt-rep-sum">' + r.summary + '</p>' : '');
+      if(r.rows && r.rows.length){
+        h += '<div class="pt-table-wrap"><table class="pt-tbl"><thead><tr><th>종목</th><th>진입</th><th>청산</th><th>수익률</th><th>손익(원)</th><th>메모</th></tr></thead><tbody>' +
+          r.rows.map(function(x){
+            const pc = x.pct == null ? null : Number(x.pct);
+            const cls = pc == null ? "" : pc > 0 ? "pos" : pc < 0 ? "neg" : "";
+            const net = x.netKrw == null ? null : Number(x.netKrw);
+            return '<tr><th>' + escHTML(x.name || "") + '</th>' +
+              '<td>' + escHTML(x.entry == null ? "—" : x.entry) + '</td>' +
+              '<td>' + escHTML(x.exit == null ? "—" : x.exit) + '</td>' +
+              '<td class="' + cls + '">' + (pc == null ? "—" : escHTML(ptPct(pc))) + '</td>' +
+              '<td class="' + cls + '">' + (net == null ? "—" : escHTML((net > 0 ? "+" : net < 0 ? "−" : "") + Math.abs(net).toLocaleString("ko-KR"))) + '</td>' +
+              '<td>' + escHTML(x.note || "") + '</td></tr>';
+          }).join("") + '</tbody></table></div>';
+      }
+      if(r.review) h += '<p class="pt-rep-review"><b>복기</b> — ' + r.review + '</p>';
+      return h + '</article>';
+    }).join("");
+  }
 
   /* ───────── ③ 문화 ───────── */
   function venueLink(where){
@@ -8315,7 +8545,7 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         v.hidden = (v.dataset.sub === tab) ? (v.dataset.val !== subState[tab]) : true;
       });
     }
-    if(tab === "invest" && subState.invest === "chart") renderMACharts();
+    if(tab === "invest" && (subState.invest === "hold" || subState.invest === "screen")) renderMACharts(subState.invest);
     if(tab === "culture") renderCulture();
     if(tab === "places"){
       el("view-spots").hidden = subState.places !== "spots";
@@ -8413,6 +8643,7 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
   renderSaju();
   renderSajuView();
   renderRealty();
+  renderPaperTrade();
 
   const hash = (location.hash || "").replace("#", "");
   if(hash) activate(hash, false);
