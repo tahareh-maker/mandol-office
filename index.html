@@ -736,6 +736,7 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 }
 .place:hover{transform:translateY(-2px);border-color:rgba(200,169,106,.26)}
 .place .cat{font-size:9.5px;letter-spacing:.14em;color:var(--gold);font-weight:600;text-transform:uppercase}
+.place .must-tag{margin-top:6px}
 .place .nm{font-size:14.5px;font-weight:600;letter-spacing:-.02em;margin:5px 0 2px}
 .place .area{font-size:11px;color:var(--muted)}
 .place .desc{font-size:11.5px;color:var(--text-2);line-height:1.55;margin:9px 0 14px;flex:1}
@@ -750,6 +751,8 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 .map:hover{background:rgba(21,128,61,.13);border-color:rgba(21,128,61,.42)}
 [data-theme="dark"] .map{background:rgba(111,191,155,.06);color:#9FD8BF;border-color:rgba(111,191,155,.24)}
 [data-theme="dark"] .map:hover{background:rgba(111,191,155,.13);border-color:rgba(111,191,155,.4)}
+.map.kakao{border-color:rgba(200,169,106,.4);background:rgba(200,169,106,.08);color:var(--gold-soft)}
+.map.kakao:hover{background:rgba(200,169,106,.16);border-color:rgba(200,169,106,.55)}
 .map svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
 .empty{padding:30px 16px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:12.5px}
 .empty b{display:block;color:var(--text-2);font-size:13.5px;margin-bottom:4px}
@@ -3318,7 +3321,8 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
   /* MA_DATA:END */
 
   /* 장소 보관함 — cats: food(맛집·카페) / wine(와인) / stay(숙소·여행) / culture(공연·전시 → 문화 탭으로 표시)
-     addr: 내비 앱에 붙여넣을 도로명 주소(없으면 q 검색어를 복사). */
+     addr: 내비 앱에 붙여넣을 도로명 주소(없으면 q 검색어를 복사).
+     선택 필드: must:true → 카드에 '꼭 가보자 ⭐' 배지 · copy → 주소 복사 버튼에 넣을 짧은 주소 · kakao → 카카오 지도 링크 버튼 */
   const PLACES = [
     {n:"98% 커피", cats:["food"], area:"범계 · 안양", note:"치즈케이크·에그타르트·두바이 쫀득쿠키. 월 휴무, 일 12:00~21:00. 센터프라자 주차.", q:"98퍼센트 커피 범계", addr:"경기 안양시 동안구 평촌대로 221 센터프라자 3층"},
     {n:"오펠르랑", cats:["food"], area:"명학역 · 안양", note:"르 꼬르동 블루 파티시에의 수제 디저트. 정오 12시 출품, 화·수 휴무.", q:"안양 오펠르랑", addr:"경기 안양시 만안구 안양로170번길 10 1층"},
@@ -3350,6 +3354,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     {n:"리사르커피 명동점", cats:["food"], area:"명동 · 중구", note:"에스프레소 전문 바(콘 판나·카푸치노). 평일 07:00~20:00·주말 08:00~20:00(라스트오더 19:30). 전용 주차 불가 — 인근 이화빌딩 유료주차.", q:"리사르커피 명동점", addr:"서울 중구 명동8가길 58 1층"},
     {n:"카페언트", cats:["food"], area:"과천동 · 과천", note:"관악산 입구 숲뷰 디저트·브런치 카페(까눌레·크림라떼). 매일 09:00~20:00, 매월 넷째 월·화 휴무. 무료 전용 주차장.", q:"카페언트 과천", addr:"경기 과천시 남태령옛길 97 1층"},
     {n:"도춘", cats:["food"], area:"광화문 · 내수동", note:"새문안로5가길 13, 광화문역 3분. 도춘칼국수 13,000원·만두지짐이·만두전골. 매장 주차 불가 — 광화문빌딩앞 공영주차장(세종로).", q:"도춘 광화문 칼국수", addr:"서울 종로구 새문안로5가길 13 1층"},
+    {n:"조앤도슨 광화문점", cats:["food"], area:"서울 종로 · 광화문/종각", must:true, note:"꼭 가보자 ⭐ · 시그니처 프렌치토스트 & 아쌈 밀크티/커피 · 광화문 교보문고 코스로 묶기 좋음 (조리과정 보이는 바 테이블 좌석 추천). 평일 07:30~20:00 / 주말·공휴일 10:00~20:00 (라스트오더 19:00, 연중무휴) — 일부 공지는 주말 21:00 표기. ☎ 010-2770-6286 · 그랑서울 지하주차장 이용 가능 (인근 종각·청계1 공영주차장). 종각역 1번 출구 177m.", q:"조앤도슨 광화문점", addr:"서울 종로구 종로 33 그랑서울 타워1 2층 OA201호", copy:"서울 종로구 종로 33", kakao:"http://place.map.kakao.com/906872061"},
     {n:"이마트 평촌점 와인장터", cats:["wine"], area:"평촌 · 안양", note:"행사카드 30% 할인 라인업. 23:00까지 영업.", q:"이마트 평촌점", addr:"경기 안양시 동안구 시민대로 300 이마트 평촌점"},
     {n:"여의도 63 고메 스트리트", cats:["food"], area:"여의도 · 영등포", note:"63스퀘어 지하 식당가 13곳 — 라멘야 시마·서령·비스트로 산호·까폼·고현·스시츠카무·난포·파르노. 퐁피두 관람 뒤 식사 동선.", q:"여의도 63스퀘어 고메스트리트", addr:"서울 영등포구 63로 50 63스퀘어 지하"},
     {n:"박신우제면소", cats:["food"], area:"경주 · 경북", note:"경주 여행 때 들를 제면소. 방문 전 영업시간 재확인.", q:"경주 박신우제면소", addr:"경북 경주시 원효로 130 1층"},
@@ -5974,12 +5979,13 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
   function placeCardHTML(p, tokens){
     const cat = CATNAME[p.cats[0]] || "장소";
     const addr = p.addr || "";
-    const copyVal = addr || (p.q || p.n);
-    const copyLabel = addr ? "주소 복사" : "검색어 복사";
+    const copyVal = p.copy || addr || (p.q || p.n);
+    const copyLabel = (p.copy || addr) ? "주소 복사" : "검색어 복사";
     const key = placeKey(p);
     const loved = placeIsLoved(p);
     return '<article class="place" data-place="' + escHTML(key) + '">' +
       '<div class="cat">' + cat + '</div>' +
+      (p.must ? '<div class="must-tag">' + chip("꼭 가보자 ⭐", "gold") + '</div>' : '') +
       '<div class="nm">' + markHTML(p.n, tokens) + '</div>' +
       '<div class="area">' + markHTML(p.area, tokens) + '</div>' +
       '<p class="desc">' + markHTML(p.note, tokens) + '</p>' +
@@ -5988,6 +5994,9 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         '<a class="map" href="' + mapURL(p) + '" target="_blank" rel="noopener noreferrer">' +
         '<svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>' +
         '네이버 지도</a>' +
+        (p.kakao ? '<a class="map kakao" href="' + escHTML(p.kakao) + '" target="_blank" rel="noopener noreferrer">' +
+          '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.3 7.6L3 21l1.9-5.5A8.5 8.5 0 1121 11.5z"/></svg>' +
+          '카카오 지도</a>' : '') +
         '<button class="copy-btn addr-btn" type="button" data-copy="' + escHTML(copyVal) + '" data-label="' + copyLabel + '">' + copyLabel + '</button>' +
         '<button class="love-btn' + (loved ? " on" : "") + '" type="button" data-love="' + escHTML(key) + '" aria-pressed="' + (loved ? "true" : "false") + '">' + (loved ? "★ 좋았음" : "☆ 좋았음") + '</button>' +
         '<button class="del-place" type="button" data-del="' + escHTML(key) + '" title="목록에서 숭김 — 복원할 수 있음">삭제</button>' +
