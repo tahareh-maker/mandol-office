@@ -1848,6 +1848,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
 .pt-stock .nm{font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--text);line-height:1.3}
 .pt-stock .code{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-top:2px}
 .pt-stock .reason{margin:0;font-size:12.5px;line-height:1.65;color:var(--text-2)}
+.pt-picks-h{margin:18px 0 8px;font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--text)}
 .pt-reports{display:grid;gap:12px}
 .pt-rep{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:16px 16px 15px;display:grid;gap:9px;min-width:0;box-shadow:var(--shadow)}
 .pt-rep-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -2364,9 +2365,12 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     <p class="pt-rule" id="ptRule"></p>
 
     <div class="sec-head" style="margin-top:26px">
-      <div><h2>대상 4종목</h2><p class="sec-sub">종목당 250만 원 · 시가 매수 가정 · 선정 근거</p></div>
+      <div><h2>종목 선정 — 동적 스캔 4단계</h2><p class="sec-sub">고정 종목 없음 · 매일 4조건을 통과한 당일 종목 최대 4개 · 시가 매수 가정</p></div>
       <span class="num">02 / 04</span>
     </div>
+    <div class="pt-stocks" id="ptScan"></div>
+    <p class="card-note" id="ptScanNote" style="margin:9px 0 0"></p>
+    <h3 class="pt-picks-h">오늘 선정 종목</h3>
     <div class="pt-stocks" id="ptStocks"></div>
 
     <div class="sec-head" style="margin-top:26px">
@@ -3289,7 +3293,8 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
      공개 시세 기반 가상 모의 기록 — 실계좌·실보유 금액/수량·평단·실명 없음. 매일 아침 자동 업데이트가 이 객체만 갱신한다.
      · period/totalDays/doneDays/balance/cumPct/wins/losses/updated 를 그날 종가 기준으로 교체
      · reports 에는 {date, weekday, kind:"plan"|"daily", headline, balanceAfter?, dayPct?, summary, rows?:[{name, entry, exit, pct, netKrw, note}], review?} 를 시간순으로 push (렌더는 역순 = 최신이 위)
-     · scheduleDates = 5거래일 고정 슬롯(날짜별 결과 정리표 행), dayNotes = 날짜별 작은 메모(예: 개장식 10:00 개장), reports[].date 와 ISO 날짜로 매칭 */
+     · scheduleDates = 5거래일 고정 슬롯(날짜별 결과 정리표 행), dayNotes = 날짜별 작은 메모(예: 개장식 10:00 개장), reports[].date 와 ISO 날짜로 매칭
+     · 2027-01-01 확정: 고정 종목 없음 — scan(4단계: 거래대금 1,000억+ · 정배열/200일선 돌파 · 외인·기관 순매수 · 주도종목)을 통과한 당일 종목 최대 maxStocks개를 stocks에 채우고 총 seed를 균등 배분(미달 시 현금 대기). exclude(장기 보유분)는 제외 */
   const PAPER_TRADE = {
     period: "2027-01-04(월) ~ 2027-01-08(금)",
     totalDays: 5,
@@ -3297,6 +3302,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     dayNotes: {"2027-01-04":"개장식 10:00 개장"},
     doneDays: 0,
     seed: 10000000,
+    maxStocks: 4,
     perStock: 2500000,
     costPct: 0.20,
     balance: 10000000,
@@ -3304,13 +3310,19 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     wins: 0,
     losses: 0,
     rule: "시가 매수 · +1% 익절 / -1% 손절 / 종가 청산 (양방향 터치 시 손절 우선) · 왕복 비용 0.20% 차감",
-    updated: "2027-01-01 (금) 실험 시작 대기",
-    stocks: [
-      {name:"한국콜마", code:"161890.KS", tag:"눌림+호재", reason:"20일 시그마 −1.73σ 과매도 눌림 · 나이스신용평가 장기등급 A 전망 ‘긍정적’ 상향(12/23) · 4Q 영업익 개선 전망"},
-      {name:"코스맥스", code:"192820.KS", tag:"눌림+호재", reason:"20일 시그마 −1.07σ 눌림 · 국내 ODM 최초 ‘3억불 수출의 탑’ · 평택 공장 605억 증축(2027.1월 말 완료 예정)"},
-      {name:"아모레퍼시픽", code:"090430.KS", tag:"눌림+호재", reason:"20일 시그마 −1.12σ 눌림 · 3Q 누적 영업익 3,593억(+26.8%) · 우수한 재무안정성"},
-      {name:"에스피지", code:"058610.KQ", tag:"로봇 비교군", reason:"흑자 로봇 핵심부품(감속기) 비교군 — 과열 구간(+1.03σ)에서의 시가 단타 반응 비교용"}
+    updated: "2027-01-01 (금) 종목 선정을 동적 스캔 4단계로 개편 · 실험 시작 대기",
+    /* 2027-01-01 사용자 확정 — 고정 종목 없이 매일 아래 4단계 스캔을 통과한 '당일 터지는 종목'을 동적으로 선정한다(최대 4종목).
+       고정 후보(한국콜마·코스맥스·아모레퍼시픽·에스피지)도 이 4조건을 통과하는 날에만 편입된다. */
+    scan: [
+      {step:1, name:"거래대금", key:"1,000억 원 이상", tag:"필수 조건", desc:"당일 거래대금이 1,000억 원 이상 터진 종목 — 오전 계획 때는 직전 거래일 거래대금과 초반 흐름으로 확인"},
+      {step:2, name:"차트 위치", key:"정배열 · 200일선 돌파/상회", tag:"필수 조건", desc:"5일선 > 20일선 > 60일선 정배열 여부와 200일 이동평균선 돌파·상회 여부를 확인"},
+      {step:3, name:"수급", key:"외국인 · 기관 순매수", tag:"필수 조건", desc:"외국인·기관 순매수 확인 — 동시 순매도면 제외"},
+      {step:4, name:"주도종목", key:"당일 시장 주도주", tag:"필수 조건", desc:"당일 시장 테마·섹터를 이끄는 대장·주도주인지 파악"}
     ],
+    exclude: ["삼성전자", "SK하이닉스"],
+    alloc: "조건 통과 종목 최대 4개에 총 1,000만 원 균등 배분(4종목이면 종목당 250만 원) · 조건 충족 종목이 적으면 그만큼만 진입하고 남은 금액은 현금 대기",
+    /* stocks — 고정 종목 없음. 매일 09:05 스캔을 통과한 당일 종목(최대 maxStocks)이 채워진다: {name, code, tag, reason} */
+    stocks: [],
     reports: []
   };
 
@@ -5671,11 +5683,12 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     return h + '</article>';
   }
 
-  /* PAPER_TRADE → #inv-paper (요약 KPI · 규칙 · 대상 종목 · 날짜별 결과 정리표 · 날짜별 상세 카드) */
+  /* PAPER_TRADE → #inv-paper (요약 KPI · 규칙 · 동적 스캔 4단계 선정 기준 · 오늘 선정 종목 · 날짜별 결과 정리표 · 날짜별 상세 카드) */
   function renderPaperTrade(){
     const P = PAPER_TRADE;
     const kp = el("ptKpis");
     if(!kp) return;
+    const picks = P.stocks || [];
     const pe = el("ptPeriod");
     if(pe) pe.textContent = P.period + " · 매일 09:05 진입 계획 / 15:45 하루 보고서";
     const up = el("ptUpdated");
@@ -5684,18 +5697,31 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     const cumCls = cum > 0 ? "up" : cum < 0 ? "down" : "";
     kp.innerHTML =
       '<div class="pt-kpi accent"><span class="lbl">진행률</span><span class="val">' + (P.doneDays || 0) + ' / ' + (P.totalDays || 0) + '일</span><span class="sub">' + escHTML(P.period) + '</span></div>' +
-      '<div class="pt-kpi"><span class="lbl">가상 시드</span><span class="val">' + ptMan(P.seed) + '</span><span class="sub">종목당 ' + ptMan(P.perStock) + ' · ' + (P.stocks || []).length + '종목</span></div>' +
+      '<div class="pt-kpi"><span class="lbl">가상 시드</span><span class="val">' + ptMan(P.seed) + '</span><span class="sub">' + (picks.length ? '종목당 ' + ptMan(Math.floor((Number(P.seed) || 0) / picks.length)) + ' · ' + picks.length + '종목' : '최대 ' + (P.maxStocks || 4) + '종목 균등 배분 · 미달 시 현금 대기') + '</span></div>' +
       '<div class="pt-kpi"><span class="lbl">누적 잔고</span><span class="val">' + ptMan(P.balance) + '</span><span class="sub ' + cumCls + '">' + ptPct(cum) + '</span></div>' +
       '<div class="pt-kpi"><span class="lbl">승 / 패</span><span class="val">' + (P.wins || 0) + '승 ' + (P.losses || 0) + '패</span><span class="sub">확정 거래 기준</span></div>' +
       '<div class="pt-kpi"><span class="lbl">왕복 비용</span><span class="val">' + (Number(P.costPct) || 0).toFixed(2) + '%</span><span class="sub">매수+매도 합산 차감</span></div>';
     const rl = el("ptRule");
     if(rl) rl.innerHTML = '<b>규칙</b> — ' + escHTML(P.rule) + '<span class="warnline">※ 실제 매매가 아닌 공개 시세 기반 가상 모의 기록입니다. 2027-01-04(월)는 증시 개장식으로 10:00 개장합니다.</span>';
+    /* ① 종목 선정 — 동적 스캔 4단계 규칙 카드 */
+    const sc = el("ptScan");
+    if(sc) sc.innerHTML = (P.scan || []).map(function(x){
+      return '<article class="pt-stock"><div class="pt-stock-top"><div><div class="nm">' + escHTML((x.step ? x.step + "단계 · " : "") + (x.name || "")) + '</div><div class="code">' + escHTML(x.key || "") + '</div></div>' +
+        '<span class="chip ' + ptTone(x.tag) + '">' + escHTML(x.tag || "조건") + '</span></div>' +
+        '<p class="reason">' + escHTML(x.desc || "") + '</p></article>';
+    }).join("");
+    const sn = el("ptScanNote");
+    if(sn){
+      const ex = (P.exclude || []).join(" · ");
+      sn.textContent = (ex ? "제외 — 장기 보유분 " + ex + " · " : "") + (P.alloc || "");
+    }
+    /* ② 오늘 선정 종목 — 스캔 통과 종목(최대 maxStocks)이 채워지기 전에는 안내 문구 */
     const st = el("ptStocks");
-    if(st) st.innerHTML = (P.stocks || []).map(function(s){
+    if(st) st.innerHTML = picks.length ? picks.map(function(s){
       return '<article class="pt-stock"><div class="pt-stock-top"><div><div class="nm">' + escHTML(s.name) + '</div><div class="code">' + escHTML(s.code) + '</div></div>' +
         '<span class="chip ' + ptTone(s.tag) + '">' + escHTML(s.tag) + '</span></div>' +
         '<p class="reason">' + escHTML(s.reason) + '</p></article>';
-    }).join("");
+    }).join("") : '<p class="card-note pt-empty">아직 선정된 종목이 없습니다 — 2027-01-04(월) 09:05 첫 스캔에서 위 4조건을 통과한 당일 종목(최대 ' + (P.maxStocks || 4) + '개)이 여기에 채워집니다.</p>';
 
     /* 보고서를 날짜 슬롯(ISO)별로 묶는다 — 표와 상세 카드가 같은 묶음을 쓴다 */
     const dates = ptSchedDates(P);
