@@ -367,6 +367,7 @@ h3{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0}
 .chip.decision{border-color:rgba(200,169,106,.36);color:var(--gold-soft);background:rgba(200,169,106,.1)}
 .chip.health{border-color:rgba(111,191,155,.3);color:var(--emerald);background:rgba(111,191,155,.07)}
 .chip.gold{border-color:rgba(200,169,106,.4);color:var(--gold-soft);background:rgba(200,169,106,.1)}
+.chip.emerald{border-color:rgba(111,191,155,.34);color:var(--emerald);background:rgba(111,191,155,.08)}
 
 /* ── upcoming ───────────────────────────── */
 .up{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -1276,6 +1277,7 @@ details.more .work-grid{padding-bottom:14px}
 .cul-cards{display:grid;gap:11px}
 @media(min-width:780px){.cul-cards{grid-template-columns:1fr 1fr}}
 .cul-card{border:1px solid var(--line);border-radius:15px;padding:14px 15px;background:linear-gradient(175deg,var(--raise),var(--card-2));display:flex;flex-direction:column;gap:5px}
+.cul-reg{color:var(--gold);font-weight:700;font-size:12.5px;letter-spacing:-.01em;margin-right:1px}
 .cul-card.hot{border-color:rgba(200,169,106,.45);background:linear-gradient(175deg,rgba(200,169,106,.11),var(--card-2))}
 .cul-card.past{opacity:.62}
 .cul-name{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
@@ -1299,6 +1301,24 @@ details.more .work-grid{padding-bottom:14px}
 .place-btns{display:flex;gap:8px;flex-wrap:wrap}
 .place-btns .copy-btn{padding:8px 13px;border-radius:10px;font-size:12px;font-weight:650;letter-spacing:0}
 .place-btns .copy-btn.done{color:var(--emerald);border-color:rgba(21,128,61,.45);background:rgba(21,128,61,.12)}
+/* ── 보관함 장소: 좋았음 토글 · 삭제 · 복원 · 토스트 ── */
+.place-btns .love-btn{padding:8px 12px;border-radius:10px;font-family:inherit;font-size:12px;font-weight:650;letter-spacing:0;border:1px solid var(--line);background:var(--fill);color:var(--text-2);cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s,background-color .2s}
+.place-btns .love-btn:hover{border-color:rgba(200,169,106,.45);color:var(--gold-soft)}
+.place-btns .love-btn.on{color:#8a5a00;border-color:rgba(217,158,50,.55);background:rgba(240,186,84,.2);font-weight:700}
+[data-theme="dark"] .place-btns .love-btn.on{color:#FFD79A;border-color:rgba(240,186,84,.5);background:rgba(240,186,84,.14)}
+.place-btns .del-place{margin-left:auto;padding:8px 10px;border-radius:10px;font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:0;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
+.place-btns .del-place:hover{color:var(--pl-bad);border-color:rgba(185,28,28,.28);background:rgba(185,28,28,.06)}
+.restore-all{display:inline-block;margin:-2px 0 12px;padding:6px 12px;border-radius:999px;border:1px dashed var(--line-strong);background:var(--fill);color:var(--text-2);font-family:inherit;font-size:11.5px;font-weight:650;cursor:pointer;transition:border-color .2s,color .2s}
+.restore-all:hover{color:var(--gold-soft);border-color:rgba(200,169,106,.5)}
+.restore-all[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 28px);padding:10px 14px;border-radius:999px;background:rgba(24,24,27,.93);color:#fff;font-size:12.5px;font-weight:600;line-height:1.4;box-shadow:0 12px 30px -14px rgba(0,0,0,.55)}
+.toast .toast-msg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:56vw}
+.toast[hidden]{display:none}
+.toast-undo{border:0;background:rgba(255,255,255,.16);color:#FFE3A8;font-family:inherit;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.toast-undo[hidden]{display:none}
+[data-theme="dark"] .toast{background:rgba(240,236,226,.96);color:#18181b}
+[data-theme="dark"] .toast-undo{background:rgba(24,24,27,.1);color:#7a4f00}
+@media(max-width:899px){.toast{bottom:calc(78px + env(safe-area-inset-bottom))}}
 .place mark{background:rgba(200,169,106,.24);color:inherit;border-radius:3px;padding:0 1px}
 [data-theme="dark"] .place mark{background:rgba(200,169,106,.28);color:#F4E9D6}
 
@@ -1313,7 +1333,7 @@ details.more .work-grid{padding-bottom:14px}
 .good-n{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.42}
 .good mark{background:rgba(200,169,106,.24);color:inherit;border-radius:3px;padding:0 1px}
 [data-theme="dark"] .good mark{background:rgba(200,169,106,.28);color:#F4E9D6}
-.good-meta{font-size:12px;color:var(--gold-soft);font-weight:650;white-space:nowrap}
+.good-meta{font-size:12px;color:var(--gold-soft);font-weight:650;white-space:normal;min-width:0;overflow-wrap:anywhere}
 .good-d{font-size:13px;color:var(--text-2);line-height:1.58;margin:5px 0 0}
 .good-link{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:650;color:var(--emerald);text-decoration:underline;text-underline-offset:2px}
 [data-theme="dark"] .good-link{color:#9FD8BF}
@@ -1846,6 +1866,52 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
 .pt-tbl tr:last-child th,.pt-tbl tr:last-child td{border-bottom:0}
 .pt-empty{margin:0}
 @media(max-width:480px){.pt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pt-kpi{padding:11px 11px}.pt-kpi .val{font-size:17px}}
+/* ── 모의매매 날짜별 결과 정리표 · 날짜별 상세 카드 ── */
+.pt-sumtbl{min-width:680px}
+.pt-sumtbl th,.pt-sumtbl td{vertical-align:top}
+.pt-sumtbl thead th.c-st,.pt-sumtbl td.c-st{text-align:left}
+.pt-sumtbl tbody th.c-date{text-align:left;white-space:nowrap}
+.pt-sd-d{display:block;font-weight:750;color:var(--text);font-variant-numeric:tabular-nums;font-size:12.5px}
+.pt-sd-note{display:block;margin-top:2px;font-size:10px;font-weight:600;color:var(--gold-soft);letter-spacing:-.01em;white-space:nowrap}
+.pt-st{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;line-height:1.45}
+.pt-st.done{color:var(--emerald);border-color:rgba(111,191,155,.36);background:rgba(111,191,155,.09)}
+.pt-st.prog{color:var(--gold-soft);border-color:rgba(200,169,106,.42);background:rgba(200,169,106,.1)}
+.pt-st.wait{color:var(--muted);background:var(--fill)}
+.pt-pnl{display:flex;flex-direction:column;align-items:flex-end;gap:1px;line-height:1.35}
+.pt-pnl b{font-weight:750;font-size:12.5px}
+.pt-pnl span{font-size:11px;opacity:.85}
+.pt-pnl.up b,.pt-pnl.up span{color:var(--up)}
+.pt-pnl.dn b,.pt-pnl.dn span{color:var(--down)}
+.pt-pnl.flat b{color:var(--text-2)}
+.pt-bal{font-weight:650;color:var(--text);font-variant-numeric:tabular-nums}
+.pt-wl{font-weight:650;color:var(--text-2);font-variant-numeric:tabular-nums}
+.pt-dash{color:var(--muted)}
+.pt-sm{white-space:normal !important;min-width:190px}
+.pt-sm-in{display:flex;flex-wrap:wrap;gap:2px 0;line-height:1.5}
+.pt-sm-i{white-space:nowrap;font-size:11.5px;color:var(--text-2)}
+.pt-sm-i b{font-weight:650;font-variant-numeric:tabular-nums;margin-left:3px}
+.pt-sm-i.up b{color:var(--up)}
+.pt-sm-i.dn b{color:var(--down)}
+.pt-sm-sep{color:var(--muted);margin:0 6px}
+.pt-reports{display:grid;gap:12px}
+.pt-day{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:14px 15px;display:grid;gap:12px;min-width:0;box-shadow:var(--shadow)}
+.pt-day-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
+.pt-day-date{font-size:13.5px;font-weight:750;color:var(--gold-soft);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pt-day-body{display:grid;gap:14px;min-width:0}
+.pt-day .pt-rep{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
+.pt-day-body > .pt-rep + .pt-rep{padding-top:14px;border-top:1px dashed var(--line-soft)}
+/* ── 카드 안 접기/펼치기 미니 차트 (보유 · 스크리닝 · 지수) ── */
+.ma-toggle{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;appearance:none;-webkit-appearance:none;background:var(--fill);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-family:inherit;font-size:11.5px;font-weight:650;letter-spacing:-.01em;line-height:1.45;color:var(--text-2);cursor:pointer;transition:border-color .18s,color .18s,background-color .18s}
+.ma-toggle::before{content:"";width:0;height:0;border-left:4px solid currentColor;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;opacity:.7;transition:transform .18s}
+.ma-toggle:hover{border-color:rgba(200,169,106,.42);color:var(--gold-soft)}
+.ma-toggle.on{border-color:rgba(200,169,106,.5);color:var(--gold-soft);background:rgba(200,169,106,.1)}
+.ma-toggle.on::before{transform:rotate(90deg)}
+.ma-inline{display:flex;flex-direction:column;gap:6px;margin-top:2px;padding-top:9px;border-top:1px solid var(--line-soft);min-width:0}
+.ma-inline[hidden]{display:none}
+.idx-card .ma-toggle{margin-top:11px}
+.idx-card .ma-inline{margin-top:0}
+.wcard .ma-inline{margin-top:0}
+.stock .ma-inline{margin-top:0}
 
 </style>
 <script>
@@ -1924,11 +1990,11 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
   <div class="seg" id="segCulture" role="tablist" aria-label="문화 하위 보기" hidden>
     <button type="button" role="tab" class="on" data-seg="culture" data-val="all" aria-selected="true">전체</button>
     <button type="button" role="tab" data-seg="culture" data-val="home" aria-selected="false">근처</button>
-    <button type="button" role="tab" data-seg="culture" data-val="artists" aria-selected="false">아티스트</button>
-    <button type="button" role="tab" data-seg="culture" data-val="festival" aria-selected="false">축제</button>
     <button type="button" role="tab" data-seg="culture" data-val="art" aria-selected="false">전시</button>
     <button type="button" role="tab" data-seg="culture" data-val="classic" aria-selected="false">클래식·재즈</button>
     <button type="button" role="tab" data-seg="culture" data-val="musical" aria-selected="false">연극·뮤지컬</button>
+    <button type="button" role="tab" data-seg="culture" data-val="festival" aria-selected="false">축제</button>
+    <button type="button" role="tab" data-seg="culture" data-val="artists" aria-selected="false">아티스트</button>
   </div>
   <div class="seg" id="segEnglish" role="tablist" aria-label="영어 노트 하위 보기" hidden>
     <button type="button" role="tab" class="on" data-seg="english" data-val="notes" aria-selected="true">전체 노트</button>
@@ -2204,7 +2270,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     <div class="subview" id="inv-index" data-sub="invest" data-val="index" hidden>
     <div class="sec-head" style="margin-top:26px">
       <div><h2>지수 읽기 — 의미와 액션</h2><p class="sec-sub">12.31 미장 마감 · 01.01(금) 08:15 · 한·미 증시·KRX 금 휴장 · 숫자보다 해석, 해석보다 액션</p></div>
-      <span class="num">01 / 01</span>
+      <span class="num">01 / 02</span>
     </div>
     <div class="idx-grid" id="indexCards"></div>
     <p class="card-note" style="margin:-4px 0 14px">※ 지수는 미국이 2026-12-31 정규장 마감, 국내는 2026-12-30 정규장 마감 기준이고, 1/1(금)은 신정으로 한·미 증시·KRX 금 휴장입니다.</p>
@@ -2261,12 +2327,32 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
         분야 추천은 공개 시세·수급 구조로 정리한 관찰 메모이며, 종목 추천이나 매수 신호가 아닙니다.
       </p>
     </section>
+
+    <div class="sec-head" style="margin-top:26px">
+      <div><h2>지수 5 · 20 · 60선 차트</h2><p class="sec-sub">코스피·코스닥·나스닥·S&amp;P 500 4개 — 5일선(두께 1) · 20일선(두께 2) · 60일선(두께 3) 세 개만</p></div>
+      <span class="num">02 / 02</span>
+    </div>
+    <div class="ma-legend" aria-label="이동평균선 범례">
+      <span class="ma-lg"><span class="ma-sw s5"></span>5일선 <span class="th">(두께 1)</span></span>
+      <span class="ma-lg"><span class="ma-sw s20"></span>20일선 <span class="th">(두께 2)</span></span>
+      <span class="ma-lg"><span class="ma-sw s60"></span>60일선 <span class="th">(두께 3)</span></span>
+      <span class="ma-cdlg"><i class="up"></i>양봉(상승) <i class="dn"></i>음봉(하락)</span>
+    </div>
+    <div class="ma-ctl">
+      <div class="chips" id="maRangeIndex" role="group" aria-label="지수 차트 기간">
+        <button class="filter on" data-r="3m" type="button">3개월</button>
+        <button class="filter" data-r="6m" type="button">6개월</button>
+      </div>
+    </div>
+    <p class="card-note ma-basis" id="maBasisIndex"></p>
+    <div class="ma-grid" id="maGridIndex"></div>
+    <p class="card-note ma-foot" id="maFootIndex"></p>
     </div>
 
     <div class="subview" id="inv-paper" data-sub="invest" data-val="paper" hidden>
     <div class="sec-head" style="margin-top:26px">
       <div><h2>국장 모의매매</h2><p class="sec-sub" id="ptPeriod">2027-01-04(월) ~ 2027-01-08(금) · 매일 09:05 진입 계획 / 15:45 하루 보고서</p></div>
-      <span class="num">01 / 03</span>
+      <span class="num">01 / 04</span>
     </div>
     <p class="card-note" id="ptUpdated" style="margin:-6px 0 12px"></p>
     <div class="pt-kpis" id="ptKpis"></div>
@@ -2274,13 +2360,19 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
 
     <div class="sec-head" style="margin-top:26px">
       <div><h2>대상 4종목</h2><p class="sec-sub">종목당 250만 원 · 시가 매수 가정 · 선정 근거</p></div>
-      <span class="num">02 / 03</span>
+      <span class="num">02 / 04</span>
     </div>
     <div class="pt-stocks" id="ptStocks"></div>
 
     <div class="sec-head" style="margin-top:26px">
-      <div><h2>일별 진입 계획 · 하루 보고서</h2><p class="sec-sub">09:05 진입 계획 → 15:45 하루 보고서 순으로 최신이 위에 쌓입니다</p></div>
-      <span class="num">03 / 03</span>
+      <div><h2>날짜별 결과 정리표</h2><p class="sec-sub">5거래일 고정 행 — 하루 보고서가 들어오면 당일 손익·누적 잔고·승/패·종목별 요약이 자동으로 채워집니다</p></div>
+      <span class="num">03 / 04</span>
+    </div>
+    <div id="ptSummary"></div>
+
+    <div class="sec-head" style="margin-top:26px">
+      <div><h2>일별 상세 보고서</h2><p class="sec-sub">같은 날짜의 09:05 진입 계획과 15:45 하루 보고서·복기를 한 날짜 카드로 묶어 최신 날짜가 위에 옵니다</p></div>
+      <span class="num">04 / 04</span>
     </div>
     <div class="pt-reports" id="ptReports"></div>
     </div>
@@ -2309,6 +2401,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
           <button class="filter" data-cat="food" type="button">맛집·카페</button>
           <button class="filter" data-cat="wine" type="button">와인</button>
           <button class="filter" data-cat="stay" type="button">숙소·여행</button>
+          <button class="filter" data-cat="loved" type="button" id="placeLovedFilter">★ 좋았음 (0)</button>
         </div>
         <div class="search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
@@ -2325,6 +2418,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
         <button class="filter area" data-area="parking" type="button">주차 가능</button>
       </div>
       <p class="count" id="placeCount"></p>
+      <button class="restore-all" id="placeRestoreAll" type="button" hidden></button>
       <div class="places" id="placeGrid"></div>
     </div>
 
@@ -2333,38 +2427,12 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
       <h1>보관함 <span class="card-note" style="font-size:14px;letter-spacing:0">· 물건</span></h1>
       <p class="lede">와인 취향과 다시 살 물건, 시향해 볼 향수. 가격은 확인한 시점 기준입니다.</p>
 
-      <section class="wine" style="margin-top:22px" id="wineCard">
-        <div class="wine-top">
-          <div>
-            <p class="eyebrow" style="margin-bottom:6px">Taste Note</p>
-            <h3>영주 님의 와인 취향</h3>
-            <p class="sub">달지 않은 드라이 · 알코올 냄새 없음 · 향긋한 과실향</p>
-          </div>
-          <span class="pill gold"><i></i>아로마틱 품종</span>
-        </div>
-        <div class="taste">
-          <span class="chip">리치</span><span class="chip">장미</span><span class="chip">복숭아</span><span class="chip">청사과</span><span class="chip">자몽·라임</span>
-        </div>
-        <div class="wine-grid">
-          <div class="wine-b"><div class="n">울프베르거 게뷔르츠트라미너</div><div class="d">유일한 인생 와인. 잔을 따르자마자 터지는 리치·장미 향.</div></div>
-          <div class="wine-b"><div class="n">쌩 클레어 버블스</div><div class="d">청량한 기포와 청사과. 냉장고 상시 대기용.</div></div>
-          <div class="wine-b"><div class="n">배비치 블랙라벨 소비뇽 블랑</div><div class="d">생자몽·라임 과즙. 데일리 화이트 1픽.</div></div>
-          <div class="wine-b"><div class="n">덕혼 디코이 멜롯</div><div class="d">타닌 거의 없는 비단결 레드. 고기 요리와.</div></div>
-          <div class="wine-b"><div class="n">코노수르 피노누아</div><div class="d">맑은 체리·딸기 향의 편안한 데일리 레드.</div></div>
-          <div class="wine-b"><div class="n">피할 스타일</div><div class="d">오크·가죽·흙내음 강한 레드, 미네랄 쌉싸름한 화이트.</div></div>
-        </div>
-        <p class="tip">
-          <svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2"/><circle cx="12" cy="12" r="4"/></svg>
-          화이트·스파클링은 7~10°C로 1~2시간 칠링하면 알코올 기운이 닫히고 과일 향만 남습니다.
-        </p>
-      </section>
-
       <div class="tools" style="margin-top:20px">
         <div class="chips" id="goodsFilters" role="group" aria-label="물건 분류 필터">
           <button class="filter on" data-g="all" type="button">전체</button>
-          <button class="filter" data-g="perfume" type="button">향수 · 시향</button>
           <button class="filter" data-g="wine-stock" type="button">와인 · 상시</button>
           <button class="filter" data-g="wine-pool" type="button">와인 · 추천</button>
+          <button class="filter" data-g="perfume" type="button">향수 · 시향</button>
           <button class="filter" data-g="food" type="button">식재료</button>
         </div>
         <div class="search">
@@ -3033,6 +3101,7 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     <span>2027-01-01 (금) 08:15 스냅샷 · 공개 정보 기준 · v2.7.1</span>
   </footer>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg" class="toast-msg"></span><button class="toast-undo" id="toastUndo" type="button" hidden>되돌리기</button></div>
 <script>
 (function(){
   "use strict";
@@ -3215,10 +3284,13 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
   /* ───────── ②-c 주식 · 국장 시가 모의자동매매 ─────────
      공개 시세 기반 가상 모의 기록 — 실계좌·실보유 금액/수량·평단·실명 없음. 매일 아침 자동 업데이트가 이 객체만 갱신한다.
      · period/totalDays/doneDays/balance/cumPct/wins/losses/updated 를 그날 종가 기준으로 교체
-     · reports 에는 {date, weekday, kind:"plan"|"daily", headline, balanceAfter?, dayPct?, summary, rows?:[{name, entry, exit, pct, netKrw, note}], review?} 를 시간순으로 push (렌더는 역순 = 최신이 위) */
+     · reports 에는 {date, weekday, kind:"plan"|"daily", headline, balanceAfter?, dayPct?, summary, rows?:[{name, entry, exit, pct, netKrw, note}], review?} 를 시간순으로 push (렌더는 역순 = 최신이 위)
+     · scheduleDates = 5거래일 고정 슬롯(날짜별 결과 정리표 행), dayNotes = 날짜별 작은 메모(예: 개장식 10:00 개장), reports[].date 와 ISO 날짜로 매칭 */
   const PAPER_TRADE = {
     period: "2027-01-04(월) ~ 2027-01-08(금)",
     totalDays: 5,
+    scheduleDates: ["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"],
+    dayNotes: {"2027-01-04":"개장식 10:00 개장"},
     doneDays: 0,
     seed: 10000000,
     perStock: 2500000,
@@ -3299,46 +3371,42 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
     next:"2027-01-04 (월) 12:00",
     groups:[
       {id:"local", name:"집·직장 근처 (안양·군포)", tag:"최우선", items:[
-        {name:"2027 신년음악회", when:"2027-01-16 (토) 17:00", where:"군포문화예술회관 수리홀", addr:"경기 군포시 고산로 599 군포문화예술회관", parking:"자체 주차장 322대(지상 74·지하 248, 08:00~22:00) · 무료로 안내(방문 전 회관 확인 권장)", point:"군포프라임필·서울발레시어터 협연 (지휘 송안훈)", price:"전석 20,000원", hot:true},
-        {name:"평촌아트홀 1월 동향", when:"2027-01", where:"평촌아트홀", addr:"경기 안양시 동안구 평촌대로 76 평촌아트홀", parking:"자체 지상 99면(협소) · 공연 관람 4시간 2,000원(사전 정산) · 일반 30분 700원(09:00~21:00)", point:"성인 클래식·재즈 신규 공지 없음 (아동극 사과가 쿵! 1/16~17 · 미녀와 야수 1/24)", price:"공연별 상이"}
+        {name:"[군포] 2027 신년음악회", when:"2027-01-16 (토) 17:00", where:"군포문화예술회관 수리홀", addr:"경기 군포시 고산로 599 군포문화예술회관", parking:"자체 주차장 322대(지상 74·지하 248, 08:00~22:00) · 무료로 안내(방문 전 회관 확인 권장)", point:"군포프라임필·서울발레시어터 협연 (지휘 송안훈)", price:"전석 20,000원", hot:true},
+        {name:"[평촌] 평촌아트홀 1월 동향", when:"2027-01", where:"평촌아트홀", addr:"경기 안양시 동안구 평촌대로 76 평촌아트홀", parking:"자체 지상 99면(협소) · 공연 관람 4시간 2,000원(사전 정산) · 일반 30분 700원(09:00~21:00)", point:"성인 클래식·재즈 신규 공지 없음 (아동극 사과가 쿵! 1/16~17 · 미녀와 야수 1/24)", price:"공연별 상이"}
       ]},
       {id:"musical", name:"연극·뮤지컬", tag:"공연", items:[
-        {name:"오페라의 유령 40주년 스페셜 시즌", when:"~2027-02-28", where:"블루스퀘어 우리은행홀", addr:"서울 용산구 이태원로 294 블루스퀘어", parking:"건물 지하 B3(07:00~24:00, 24시~07시 출차 불가) · 상시 만차 · 공연 관람 4시간 평일 6,000원·주말 7,500원(티켓 QR, 입차 20분 후) · 일반 10분 1,000원", point:"전 회차 오픈 완료(취소표 공략), 수·금 14:30 마티네", price:"VIP 19만 ~ A 9만", hot:true},
-        {name:"레베카 8번째 시즌", when:"~2027-03-14", where:"충무아트센터 대극장", addr:"서울 중구 퇴계로 387 충무아트센터", parking:"자체 주차장 협소(지하 3·4층·옥외 약 187대, 05:00~23:50) · 공연 관람 4시간 5,000원 · 일반 10분 1,000원(카드만) · 만차 잦아 신당사거리 공영 등 인근 권장", point:"4차(~2/19) 판매 중, 1/19~24 커튼콜 데이", price:"VIP 18만 ~ A 9만"},
-        {name:"시카고", when:"~2027-03-14", where:"LG아트센터 서울", addr:"서울 강서구 마곡중앙로 136 LG아트센터 서울", parking:"건물 지하 2·3층 약 350대(10:00~23:00) · 상시 만차 · 공연 관람 5시간 평일 5,000원·주말 7,500원(티켓 바코드, 입차 10분 후) · 만차 시 마곡광장 공영(마곡중앙5로 9, 5분 170원)", point:"3차(~2/21) 판매 중, 1/8 최정원·1/9 윤공주 벨마 교차", price:"VIP·OP 17만 ~ A 8만"},
-        {name:"해밀턴 첫 내한", when:"2027-01-21 ~ 03-20", where:"세종문화회관 대극장", addr:"서울 종로구 세종대로 175 세종문화회관", parking:"자체 주차장 없음 — 세종로 공영주차장(24시간) · 기본 5분 430원 · 공연 관람 4시간권 8,000원(입차 95분 후 적용·정산 후 15분 내 출차) · 차고 1.8m 제한", point:"2차(~3/1) 오픈 완료, 3월 회차 공지 대기", price:"VIP 22만 ~ B 7만", hot:true},
-        {name:"모차르트! 8번째 시즌", when:"2027-01-16 ~ 03-14", where:"예술의전당 오페라극장", addr:"서울 서초구 남부순환로 2406 예술의전당 오페라하우스", parking:"자체 주차장(오페라 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 공연 관람 5시간 6,000원(주말 9,000원) · 주말 상시 만차", point:"1차(1/16~31) 판매 중", price:"R 18만 ~ B 9만"}
+        {name:"[서울] 오페라의 유령 40주년 스페셜 시즌", when:"~2027-02-28", where:"블루스퀘어 우리은행홀", addr:"서울 용산구 이태원로 294 블루스퀘어", parking:"건물 지하 B3(07:00~24:00, 24시~07시 출차 불가) · 상시 만차 · 공연 관람 4시간 평일 6,000원·주말 7,500원(티켓 QR, 입차 20분 후) · 일반 10분 1,000원", point:"전 회차 오픈 완료(취소표 공략), 수·금 14:30 마티네", price:"VIP 19만 ~ A 9만", hot:true},
+        {name:"[서울] 레베카 8번째 시즌", when:"~2027-03-14", where:"충무아트센터 대극장", addr:"서울 중구 퇴계로 387 충무아트센터", parking:"자체 주차장 협소(지하 3·4층·옥외 약 187대, 05:00~23:50) · 공연 관람 4시간 5,000원 · 일반 10분 1,000원(카드만) · 만차 잦아 신당사거리 공영 등 인근 권장", point:"4차(~2/19) 판매 중, 1/19~24 커튼콜 데이", price:"VIP 18만 ~ A 9만"},
+        {name:"[서울] 시카고", when:"~2027-03-14", where:"LG아트센터 서울", addr:"서울 강서구 마곡중앙로 136 LG아트센터 서울", parking:"건물 지하 2·3층 약 350대(10:00~23:00) · 상시 만차 · 공연 관람 5시간 평일 5,000원·주말 7,500원(티켓 바코드, 입차 10분 후) · 만차 시 마곡광장 공영(마곡중앙5로 9, 5분 170원)", point:"3차(~2/21) 판매 중, 1/8 최정원·1/9 윤공주 벨마 교차", price:"VIP·OP 17만 ~ A 8만"},
+        {name:"[서울] 해밀턴 첫 내한", when:"2027-01-21 ~ 03-20", where:"세종문화회관 대극장", addr:"서울 종로구 세종대로 175 세종문화회관", parking:"자체 주차장 없음 — 세종로 공영주차장(24시간) · 기본 5분 430원 · 공연 관람 4시간권 8,000원(입차 95분 후 적용·정산 후 15분 내 출차) · 차고 1.8m 제한", point:"2차(~3/1) 오픈 완료, 3월 회차 공지 대기", price:"VIP 22만 ~ B 7만", hot:true},
+        {name:"[서울] 모차르트! 8번째 시즌", when:"2027-01-16 ~ 03-14", where:"예술의전당 오페라극장", addr:"서울 서초구 남부순환로 2406 예술의전당 오페라하우스", parking:"자체 주차장(오페라 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 공연 관람 5시간 6,000원(주말 9,000원) · 주말 상시 만차", point:"1차(1/16~31) 판매 중", price:"R 18만 ~ B 9만"}
       ]},
       {id:"classic", name:"클래식 (첼로 우선)", tag:"공연", items:[
-        {name:"김지은 귀국 첼로 독주회", when:"2027-01-07 (목)", where:"세종체임버홀", addr:"서울 종로구 세종대로 175 세종문화회관 세종체임버홀", parking:"자체 주차장 없음 — 세종로 공영주차장(24시간) · 기본 5분 430원 · 공연 관람 4시간권 8,000원(입차 95분 후 적용·정산 후 15분 내 출차) · 차고 1.8m 제한", point:"첼로 독주회", price:"20,000원"},
-        {name:"금호 영 위너스 박상혁 (첼로)", when:"2027-01-09 (토)", where:"금호아트홀 연세", addr:"서울 서대문구 연세로 50 연세대학교 백양누리 B1 금호아트홀 연세", parking:"연세대 정문 지하주차장(B2 K구역) · 공연 티켓 제시 시 3시간 3,000원(5시간 5,000원) · 카카오T 주차패스는 출차 전 해제", point:"첼로 리사이틀", price:"20,000원"},
-        {name:"원진경 첼로 독주회", when:"2027-01-10 (일) 20:00", where:"예술의전당 리사이틀홀", addr:"서울 서초구 남부순환로 2406 예술의전당 음악당", parking:"자체 주차장(음악당 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 공연 관람 5시간 6,000원(주말 9,000원) · 주말 상시 만차", point:"드보르자크·베토벤·슈만·쇼팽", price:"30,000원", hot:true},
-        {name:"첼리스트 이호찬 브람스 전곡 리사이틀Ⅰ", when:"2027-01-14 (목) 19:30", where:"예술의전당 IBK챔버홀", addr:"서울 서초구 남부순환로 2406 예술의전당 음악당", parking:"자체 주차장(음악당 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 공연 관람 5시간 6,000원(주말 9,000원) · 주말 상시 만차", point:"브람스 전곡 시리즈 1", price:"R 55,000 / S 33,000원", hot:true}
+        {name:"[서울] 김지은 귀국 첼로 독주회", when:"2027-01-07 (목)", where:"세종체임버홀", addr:"서울 종로구 세종대로 175 세종문화회관 세종체임버홀", parking:"자체 주차장 없음 — 세종로 공영주차장(24시간) · 기본 5분 430원 · 공연 관람 4시간권 8,000원(입차 95분 후 적용·정산 후 15분 내 출차) · 차고 1.8m 제한", point:"첼로 독주회", price:"20,000원"},
+        {name:"[서울] 금호 영 위너스 박상혁 (첼로)", when:"2027-01-09 (토)", where:"금호아트홀 연세", addr:"서울 서대문구 연세로 50 연세대학교 백양누리 B1 금호아트홀 연세", parking:"연세대 정문 지하주차장(B2 K구역) · 공연 티켓 제시 시 3시간 3,000원(5시간 5,000원) · 카카오T 주차패스는 출차 전 해제", point:"첼로 리사이틀", price:"20,000원"},
+        {name:"[서울] 원진경 첼로 독주회", when:"2027-01-10 (일) 20:00", where:"예술의전당 리사이틀홀", addr:"서울 서초구 남부순환로 2406 예술의전당 음악당", parking:"자체 주차장(음악당 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 공연 관람 5시간 6,000원(주말 9,000원) · 주말 상시 만차", point:"드보르자크·베토벤·슈만·쇼팽", price:"30,000원", hot:true},
+        {name:"[서울] 첼리스트 이호찬 브람스 전곡 리사이틀Ⅰ", when:"2027-01-14 (목) 19:30", where:"예술의전당 IBK챔버홀", addr:"서울 서초구 남부순환로 2406 예술의전당 음악당", parking:"자체 주차장(음악당 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 공연 관람 5시간 6,000원(주말 9,000원) · 주말 상시 만차", point:"브람스 전곡 시리즈 1", price:"R 55,000 / S 33,000원", hot:true}
       ]},
       {id:"jazz", name:"재즈 & 고정 아티스트", tag:"고정", items:[
-        {name:"야누스 잼데이 (말로 보컬)", when:"2027-01-03 (일) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"말로 보컬 참여 잼데이", price:"20,000원 내외", hot:true},
-        {name:"말로 밴드 라이브", when:"2027-01-07 (목) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"말로 밴드 정규 라이브", price:"20,000원 내외", hot:true},
-        {name:"라틴 키친 루나 (고상지)", when:"2027-01-17 (일) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"반도네온 고상지 참여", price:"20,000원 내외", hot:true},
-        {name:"재즈파크 빅밴드 with 말로", when:"2027-01-25 (월) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"빅밴드 협연", price:"20,000원 내외"},
-        {name:"British GROOVE: Lee Jones 내한", when:"2027-01-15 (금)", where:"재즈클럽 그루브", addr:"서울 서초구 신반포로47길 52 동구빌딩 B1", parking:"자체 약 5대뿐 · 17시 이후 발렛 10,000원(주차비 포함) · 인근 잠원동 방음언덕 공영주차장(잠원동 89-5, 약 500m)", point:"영국 재즈기타리스트 내한", price:"공연장 문의"}
+        {name:"[서울] 야누스 잼데이 (말로 보컬)", when:"2027-01-03 (일) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"말로 보컬 참여 잼데이", price:"20,000원 내외", hot:true},
+        {name:"[서울] 말로 밴드 라이브", when:"2027-01-07 (목) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"말로 밴드 정규 라이브", price:"20,000원 내외", hot:true},
+        {name:"[서울] 라틴 키친 루나 (고상지)", when:"2027-01-17 (일) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"반도네온 고상지 참여", price:"20,000원 내외", hot:true},
+        {name:"[서울] 재즈파크 빅밴드 with 말로", when:"2027-01-25 (월) 20:00", where:"재즈클럽 야누스", addr:"서울 중구 세종대로21길 53 2층", parking:"자체 무료주차 없음 · 광화문빌딩 앞 공영(당주동 145, 5분 500원) · 신문로 공영(24h) · 그랑서울 주차장(종로 33)", point:"빅밴드 협연", price:"20,000원 내외"},
+        {name:"[서울] British GROOVE: Lee Jones 내한", when:"2027-01-15 (금)", where:"재즈클럽 그루브", addr:"서울 서초구 신반포로47길 52 동구빌딩 B1", parking:"자체 약 5대뿐 · 17시 이후 발렛 10,000원(주차비 포함) · 인근 잠원동 방음언덕 공영주차장(잠원동 89-5, 약 500m)", point:"영국 재즈기타리스트 내한", price:"공연장 문의"}
       ]},
       {id:"exhibition", name:"전국 미술관 전시", tag:"전시", items:[
-        {name:"서도호의 현장들", when:"~2027-01-10 (일) 마감 임박", where:"국립현대미술관 서울", addr:"서울 종로구 삼청로 30 국립현대미술관 서울", parking:"지하 2·3층 384대(08:00~23:00) · 최초 1시간 4,200원, 이후 10분당 700원, 1일 최대 30,000원 · 유료 전시 관람 시 1시간 감면 · 차고 2.3m 제한", point:"1/2 재개관, 수·토 18~21시 야간 무료", price:"8,000원", hot:true},
-        {name:"조르조 모란디", when:"~2027-03-01", where:"더현대 서울 ALT.1", addr:"서울 영등포구 여의대로 108 더현대 서울 6층 ALT.1", parking:"지하 3~6층(차고 2.1m 제한) · 최초 30분 무료 후 10분당 2,000원 · ALT.1 전시 티켓 소지 시 2시간 무료(구매 합산 최대 4시간)", point:"20세기 정물 거장 특별전, H.Point 25% 할인", price:"성인 24,000원"},
-        {name:"고야의 판화 / 피카소에서 키키 스미스까지", when:"~2027-02-14 / ~03-14", where:"대구미술관", addr:"대구 수성구 미술관로 40 대구미술관", parking:"바로 앞 외환들 공영주차장 643면 · 무료(24시간) · 미술관 자체 주차장 요금은 현장 확인", point:"지방 주요 기획전", price:"미술관 안내"},
-        {name:"우피치미술관 특별전: 보티첼리", when:"2027-01-22 ~ 05-30", where:"예술의전당 한가람미술관", addr:"서울 서초구 남부순환로 2406 예술의전당 한가람미술관", parking:"자체 주차장(오페라 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 전시 관람 3시간 4,000원(주말 6,000원) · 주말 상시 만차", point:"재개관 특별전, 얼리버드 16,000원(~1/21)", price:"성인 25,000원", hot:true},
-        {name:"새로운 지평: 모네에서 몬드리안까지", when:"2027-01-28 ~ 05-30", where:"예술의전당 한가람미술관", addr:"서울 서초구 남부순환로 2406 예술의전당 한가람미술관", parking:"자체 주차장(오페라 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 전시 관람 3시간 4,000원(주말 6,000원) · 주말 상시 만차", point:"보이만스 판뵈닝언 소장품", price:"성인 25,000원"}
+        {name:"[서울] 서도호의 현장들", when:"~2027-01-10 (일) 마감 임박", where:"국립현대미술관 서울", addr:"서울 종로구 삼청로 30 국립현대미술관 서울", parking:"지하 2·3층 384대(08:00~23:00) · 최초 1시간 4,200원, 이후 10분당 700원, 1일 최대 30,000원 · 유료 전시 관람 시 1시간 감면 · 차고 2.3m 제한", point:"1/2 재개관, 수·토 18~21시 야간 무료", price:"8,000원", hot:true},
+        {name:"[서울] 조르조 모란디", when:"~2027-03-01", where:"더현대 서울 ALT.1", addr:"서울 영등포구 여의대로 108 더현대 서울 6층 ALT.1", parking:"지하 3~6층(차고 2.1m 제한) · 최초 30분 무료 후 10분당 2,000원 · ALT.1 전시 티켓 소지 시 2시간 무료(구매 합산 최대 4시간)", point:"20세기 정물 거장 특별전, H.Point 25% 할인", price:"성인 24,000원"},
+        {name:"[서울] 우피치미술관 특별전: 보티첼리", when:"2027-01-22 ~ 05-30", where:"예술의전당 한가람미술관", addr:"서울 서초구 남부순환로 2406 예술의전당 한가람미술관", parking:"자체 주차장(오페라 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 전시 관람 3시간 4,000원(주말 6,000원) · 주말 상시 만차", point:"재개관 특별전, 얼리버드 16,000원(~1/21)", price:"성인 25,000원", hot:true},
+        {name:"[서울] 새로운 지평: 모네에서 몬드리안까지", when:"2027-01-28 ~ 05-30", where:"예술의전당 한가람미술관", addr:"서울 서초구 남부순환로 2406 예술의전당 한가람미술관", parking:"자체 주차장(오페라 주차장) · 일반 10분 1,000원(주말·공휴일 1,500원) · 전시 관람 3시간 4,000원(주말 6,000원) · 주말 상시 만차", point:"보이만스 판뵈닝언 소장품", price:"성인 25,000원"},
+        {name:"[대구] 고야의 판화 / 피카소에서 키키 스미스까지", when:"~2027-02-14 / ~03-14", where:"대구미술관", addr:"대구 수성구 미술관로 40 대구미술관", parking:"바로 앞 외환들 공영주차장 643면 · 무료(24시간) · 미술관 자체 주차장 요금은 현장 확인", point:"지방 주요 기획전", price:"미술관 안내"}
       ]}
     ]
   };
 
   /* 물건(보관함 · 물건 서브뷰) — 와인 취향·추천 보관함 + 시향해 볼 향수 + 장소 보관함의 온라인 구매처. 지어낸 항목 없음. */
   const GOODS = [
-    {id:"perfume", sec:"시향해 볼 향수", sub:"매장에서 직접 시향한 뒤 결정할 후보 — 가격은 2026.12 확인 기준", items:[
-      {n:"샤넬 레 젝스클루시프 드 샤넬 1957 오 드 빠르펭", meta:"시향 후보 · 화이트 머스크 · 75ml 42만 원 / 200ml 74.5만 원", d:"베르가못·네롤리·아이리스 위에 화이트 머스크가 맑고 포근하게 깔리는 호텔 침구·흰 비누 계열. 좋아하는 디올 쟈도르 퍼퓸 도(깨끗한 꽃비누향)와 방향이 잘 맞아 시향 목록에 올림. 지속력은 보통 8~10시간 이상, 체취를 많이 타서 착향 뒤 잔향까지 확인하고 결정. 일부 백화점 익스클루시브 매장 판매."},
-      {n:"로에베 아이레 수틸레사 오 드 뚜왈렛 (EDT)", meta:"시향 후보 · 맑은 샴푸향·머스크 · 50ml 정가 17.2만 원 (온라인 14~15만 원대)", d:"배·만다린과 은방울꽃·머스크가 어우러진 맑고 깨끗한 고급 샴푸향·살냄새 계열. EDT 특성상 지속력은 약 2~4시간으로 짧고 가벼워, 디올 쟈도르 퍼퓸 도의 지속력을 좋아하면 금방 날아간다고 느낄 수 있음. 한겨울 잔향까지 원하면 엘릭시르(EDP, 50ml 정가 28.2만 원)도 매장에서 같이 비교 시향 추천."}
-    ]},
-    {id:"wine-stock", sec:"와인 · 상시 구매", sub:"2026.11 이마트 와인장터 행사가 기준", items:[
+    {id:"wine-stock", sec:"와인 · 상시 구매", sub:"영주 님의 와인 취향 — 달지 않은 드라이 · 알코올 냄새 없음 · 향긋한 과실향 · 아로마틱 품종(키워드: 리치 / 장미 / 복숭아 / 청사과 / 자몽·라임) · 2026.11 이마트 와인장터 행사가 기준 · 화이트·스파클링은 7~10°C로 1~2시간 칠링하면 알코올 기운이 닫히고 과일 향만 남깁니다", items:[
       {n:"울프베르거 게뷔르츠트라미너", meta:"인생 와인 · 아로마틱 품종", d:"2019 스타일. 잔을 따르자마자 터지는 리치·장미꽃·복숭아 향 — 집에서 마신 10여 병 중 유일하게 대만족(\"울프베르거만 좋았다\")."},
       {n:"쌩 클레어 비카스 초이스 버블스 (2병)", meta:"뉴질랜드 스파클링 · 16,660원×2", d:"소비뇽 블랑 베이스. 청량한 기포와 청사과·열대과일 — 냉장고 상시 쟁여두는 시원한 치트키(2병 33,320원)."},
       {n:"배비치 블랙라벨 소비뇽블랑", meta:"뉴질랜드 말보로 · 18,700원", d:"생자몽·라임 과즙 폭탄, 달지 않고 알코올 냄새 완벽 차단 — 데일리 화이트 1등."},
@@ -3358,6 +3426,10 @@ button.sj-ucol:hover{border-color:rgba(200,169,106,.45)}
       {n:"켄달 잭슨 빈트너스 리저브 샤르도네", meta:"부드러운 화이트 · 3만 원대", d:"'오바마 와인' — 구운 사과와 바닐라 향."},
       {n:"코노수르 싱글빈야드 피노누아", meta:"부드러운 레드 · 2만 원대", d:"코노수르 상위 등급 — 맑고 투명한 체리 향."},
       {n:"브레드 앤 버터 피노누아", meta:"부드러운 레드 · 3만 원대", d:"바닐라·버터·딸기잼 향으로 알코올 향을 싹 감쌈."}
+    ]},
+    {id:"perfume", sec:"시향해 볼 향수", sub:"매장에서 직접 시향한 뒤 결정할 후보 — 가격은 2026.12 확인 기준", items:[
+      {n:"샤넬 레 젝스클루시프 드 샤넬 1957 오 드 빠르펭", meta:"시향 후보 · 화이트 머스크 · 75ml 42만 원 / 200ml 74.5만 원", d:"베르가못·네롤리·아이리스 위에 화이트 머스크가 맑고 포근하게 깔리는 호텔 침구·흰 비누 계열. 좋아하는 디올 쟈도르 퍼퓸 도(깨끗한 꽃비누향)와 방향이 잘 맞아 시향 목록에 올림. 지속력은 보통 8~10시간 이상, 체취를 많이 타서 착향 뒤 잔향까지 확인하고 결정. 일부 백화점 익스클루시브 매장 판매."},
+      {n:"로에베 아이레 수틸레사 오 드 뚜왈렛 (EDT)", meta:"시향 후보 · 맑은 샴푸향·머스크 · 50ml 정가 17.2만 원 (온라인 14~15만 원대)", d:"배·만다린과 은방울꽃·머스크가 어우러진 맑고 깨끗한 고급 샴푸향·살냄새 계열. EDT 특성상 지속력은 약 2~4시간으로 짧고 가벼워, 디올 쟈도르 퍼퓸 도의 지속력을 좋아하면 금방 날아간다고 느낄 수 있음. 한겨울 잔향까지 원하면 엘릭시르(EDP, 50ml 정가 28.2만 원)도 매장에서 같이 비교 시향 추천."}
     ]},
     {id:"food", sec:"식재료 · 온라인 구매처", sub:"장소 보관함에 저장해 둔 온라인 식재료", items:[
       {n:"수빙고 — 강레오 셰프 초급속 냉동 수산물", meta:"우리의식탁 협업", d:"특허 '하이브리드 아이스' 초급속 냉동 기술 — 해동 후에도 드립 없이 원물 맛·식감 유지. 제주 순살 만능갈치, 무늬오징어(횟감), 고등어. 우리의식탁 및 네이버 쇼핑·오픈마켓 검색 구매.", link:"https://wtable.co.kr/products/56487", linkLabel:"우리의식탁에서 보기"}
@@ -4872,7 +4944,9 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
           '<div class="ir"><span class="irk">내 종목</span><span class="irv">' + r.impact + '</span></div>' +
           '<div class="ir act"><span class="irk">액션</span><span class="irv">' + r.act + '</span></div>' +
           '<div class="ir why"><span class="irk">왜</span><span class="irv">' + r.why + '</span></div>' +
-        '</div></article>';
+        '</div>' +
+        maInlineChart(maForIndex(r.k)) +
+        '</article>';
     }).join("");
   }
 
@@ -5054,7 +5128,8 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         '<div class="verdict ' + v.cls + '"><span class="vb">' + v.badge + '</span><span class="vt">' + (s.read || v.why) + "</span></div>" +
         '<div class="nums">' + numChips(s) + "</div>" +
         avgGauge(s) + sigGauge(s) +
-        '<div class="pnl-row"><span class="basis">' + s.basis + "</span></div></article>";
+        '<div class="pnl-row"><span class="basis">' + s.basis + "</span></div>" +
+        maInlineChart(maLookup(s.sym)) + "</article>";
     }).join("")
       : '<div class="empty" style="grid-column:1/-1"><b>조건에 맞는 보유 종목이 없습니다</b>필터를 ‘전체’로 돌리면 9종목을 모두 봅니다.</div>';
 
@@ -5072,7 +5147,8 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
           (w.n < 20 ? ' · ' + w.n + '일' : '') + '</span></div>' +
           '<div class="g-track">' + sigBands() + '<span class="g-mark" style="left:' + posPct(w.z, Z_SCALE) + '%"></span></div></div>' +
         '<div class="nums">' + numChips(w) + "</div>" +
-        '<div class="wnote">' + (w.read || d.txt) + "</div></article>";
+        '<div class="wnote">' + (w.read || d.txt) + "</div>" +
+        maInlineChart(maLookup(w.sym)) + "</article>";
     }).join("");
     el("watchGrid").style.display = wlist.length ? "" : "none";
   }
@@ -5091,10 +5167,12 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
   MA_DATA.forEach(function(e){ MA_BY_SYM[e.sym] = e; });
   const maState = {cat:"all", range:"3m"};            /* 보유 종목(#inv-hold) 차트 상태 */
   const maStateScreen = {cat:"watch", range:"3m"};    /* 스크리닝(#inv-screen) 차트 상태 */
-  /* 차트 블록 2곳(보유 종목 · 스크리닝)이 같은 렌더링·이벤트 로직을 공유한다. DOM id는 서로 겹치지 않는다. */
+  const maStateIndex = {cat:"index", range:"3m"};     /* 지수(#inv-index) 차트 상태 — cat 고정(index) */
+  /* 차트 블록 3곳(보유 종목 · 스크리닝 · 지수)이 같은 렌더링·이벤트 로직을 공유한다. DOM id는 서로 겹치지 않는다. */
   const MA_BLOCKS = [
     {key:"hold", gridId:"maGrid", filterId:"maFilters", rangeId:"maRange", basisId:"maBasis", footId:"maFoot", state:maState},
-    {key:"screen", gridId:"maGridScreen", filterId:"maFiltersScreen", rangeId:"maRangeScreen", basisId:"maBasisScreen", footId:"maFootScreen", state:maStateScreen}
+    {key:"screen", gridId:"maGridScreen", filterId:"maFiltersScreen", rangeId:"maRangeScreen", basisId:"maBasisScreen", footId:"maFootScreen", state:maStateScreen},
+    {key:"index", gridId:"maGridIndex", filterId:null, rangeId:"maRangeIndex", basisId:"maBasisIndex", footId:"maFootIndex", state:maStateIndex}
   ];
   function maBlock(key){ for(let i = 0; i < MA_BLOCKS.length; i++){ if(MA_BLOCKS[i].key === key) return MA_BLOCKS[i]; } return MA_BLOCKS[0]; }
   function maSymKey(s){ return String(s).toUpperCase().replace(/\.(KS|KQ)$/, ""); }
@@ -5182,6 +5260,83 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       '<div class="ma-plot" data-sym="' + escHTML(e.sym) + '" role="img" aria-label="' + escHTML(e.name) + ' 일봉 5일선 20일선 60일선 차트"></div>' +
       '</article>';
   }
+
+  /* 종목 sym → MA_DATA 항목 매칭: 미국 티커·국내 코드(접미사 .KS/.KQ 있거나 없거나)·코인 BTC → BTC-USD */
+  function maLookup(sym){
+    if(sym == null) return null;
+    const k = maSymKey(sym);
+    if(MA_BY_SYM[k]) return MA_BY_SYM[k];
+    if(MA_BY_SYM[k + ".KS"]) return MA_BY_SYM[k + ".KS"];
+    if(MA_BY_SYM[k + ".KQ"]) return MA_BY_SYM[k + ".KQ"];
+    if(k === "BTC" && MA_BY_SYM["BTC-USD"]) return MA_BY_SYM["BTC-USD"];
+    return null;
+  }
+  /* 지수 읽기 카드 키(INDEX_READ.k) → 지수 일봉(MA_DATA cat === "index") 매칭. SOX·VIX는 일봉 없음 */
+  const MA_INDEX_MAP = {KOSPI:"^KS11", KOSDAQ:"^KQ11", NASDAQ:"^IXIC", "S&P500":"^GSPC"};
+  function maForIndex(k){
+    const s = MA_INDEX_MAP[k];
+    return s && MA_BY_SYM[s] ? MA_BY_SYM[s] : null;
+  }
+
+  /* 카드 안 접기/펼치기 미니 차트 — 보유 종목 · 스크리닝 · 지수 카드 하단에 붙는다.
+     버튼(.ma-toggle) 다음 형제가 .ma-inline 컨테이너이고, 열림 상태에서 drawOneMA()로 그린다. */
+  function maInlineChart(e){
+    if(!e) return "";
+    const rows = e.rows, i = rows.length - 1, px = rows[i][4];
+    const s5 = maSeries(rows, 5), s20 = maSeries(rows, 20), s60 = maSeries(rows, 60);
+    const st = maArrangement(px, s5[i], s20[i], s60[i]);
+    return '<button class="ma-toggle" type="button" aria-expanded="false" aria-label="' + escHTML(e.name) + ' 5·20·60선 차트 보기">차트 보기</button>' +
+      '<div class="ma-inline" data-range="3m" hidden>' +
+        '<div class="ma-meta"><span class="ma-asof">기준 ' + escHTML(e.asof) + '</span><span class="ma-badge mb-' + st.cls + '">' + st.label + '</span></div>' +
+        '<div class="ma-vals">' +
+          '<span class="mv mv5"><i></i>5일 <b>' + maFormat(s5[i], e.kind) + '</b></span>' +
+          '<span class="mv mv20"><i></i>20일 <b>' + maFormat(s20[i], e.kind) + '</b></span>' +
+          '<span class="mv mv60"><i></i>60일 <b>' + maFormat(s60[i], e.kind) + '</b></span>' +
+        '</div>' +
+        '<div class="ma-read">' + maReadHTML(e, i, s5, s20, s60) + '</div>' +
+        '<div class="ma-plot" data-sym="' + escHTML(e.sym) + '" role="img" aria-label="' + escHTML(e.name) + ' 일봉 5일선 20일선 60일선 차트"></div>' +
+      '</div>';
+  }
+
+  function maDrawInline(box){
+    if(!box || box.hidden) return;
+    const plot = box.querySelector(".ma-plot");
+    if(!plot) return;
+    const e = MA_BY_SYM[plot.dataset.sym];
+    if(!e) return;
+    const W = Math.floor(plot.clientWidth);
+    if(W < 80) return; /* 숨김·폭 부족 상태 */
+    drawOneMA(plot, e, W, box.dataset.range || "3m");
+  }
+
+  function maInlinePick(ev){
+    const plot = ev.target && ev.target.closest ? ev.target.closest(".ma-inline .ma-plot") : null;
+    if(!plot || !plot._maGeom) return;
+    const g = plot._maGeom;
+    const r = plot.getBoundingClientRect();
+    const idx = Math.max(g.i0, Math.min(g.N - 1, g.i0 + Math.floor((ev.clientX - r.left - g.padL) / g.step)));
+    maShowAt(plot, g, idx);
+  }
+
+  /* 보유 종목(#stockGrid) · 스크리닝(#watchGrid) · 지수(#indexCards) 카드 토글 — 한 번만 위임 바인딩 */
+  ["stockGrid", "watchGrid", "indexCards"].forEach(function(gid){
+    const grid = el(gid);
+    if(!grid) return;
+    grid.addEventListener("pointermove", maInlinePick);
+    grid.addEventListener("pointerdown", maInlinePick);
+    grid.addEventListener("click", function(ev){
+      const btn = ev.target && ev.target.closest ? ev.target.closest(".ma-toggle") : null;
+      if(!btn || !grid.contains(btn)) return;
+      const box = btn.nextElementSibling && btn.nextElementSibling.classList && btn.nextElementSibling.classList.contains("ma-inline") ? btn.nextElementSibling : null;
+      if(!box) return;
+      const open = box.hidden;
+      box.hidden = !open;
+      btn.classList.toggle("on", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "차트 닫기" : "차트 보기";
+      if(open) maDrawInline(box);
+    });
+  });
 
   function drawOneMA(plot, e, W, range){
     const rows = e.rows, N = rows.length, H = 168;
@@ -5315,6 +5470,7 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
   /* 블록별 차트 목록 — 보유: cat 필터(all/index/kr/us/coin), 스크리닝: WATCH 매칭 우선(없으면 관심 그룹) + 카테고리 필터 */
   function maListFor(block){
     const cat = block.state.cat;
+    if(block.key === "index") return MA_DATA.filter(function(e){ return e.cat === "index"; });
     if(block.key === "screen"){
       if(cat === "watch"){
         const matched = MA_DATA.filter(function(e){ return MA_WATCH_SYMS[maSymKey(e.sym)]; });
@@ -5378,7 +5534,10 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       clearTimeout(rzT);
       rzT = setTimeout(function(){
         if(!panels.invest.classList.contains("on")) return;
-        if(subState.invest === "hold" || subState.invest === "screen") drawMACharts(maBlock(subState.invest));
+        if(subState.invest === "hold" || subState.invest === "screen" || subState.invest === "index") drawMACharts(maBlock(subState.invest));
+        document.querySelectorAll("#stockGrid .ma-inline, #watchGrid .ma-inline, #indexCards .ma-inline").forEach(function(box){
+          if(!box.hidden && box.offsetParent !== null) maDrawInline(box);
+        });
       }, 160);
     });
   })();
@@ -5402,7 +5561,109 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     if(tag === "로봇 비교군") return "gold";
     return "emerald";
   }
-  /* PAPER_TRADE → #inv-paper (요약 KPI · 규칙 · 대상 종목 · 일별 보고서). reports 는 최신순으로 그린다. */
+  /* ── 모의매매 날짜별 정리 헬퍼 ── */
+  const PT_WD = ["일","월","화","수","목","금","토"];
+  function ptParseISO(v){
+    const m = String(v == null ? "" : v).match(/(\d{4})\s*[-.\/]\s*(\d{1,2})\s*[-.\/]\s*(\d{1,2})/);
+    if(!m) return "";
+    return m[1] + "-" + (m[2].length < 2 ? "0" + m[2] : m[2]) + "-" + (m[3].length < 2 ? "0" + m[3] : m[3]);
+  }
+  function ptWeekday(iso){
+    const y = +iso.slice(0,4), m = +iso.slice(5,7), d = +iso.slice(8,10);
+    return PT_WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  }
+  function ptDateShort(iso){
+    return (+iso.slice(5,7)) + "/" + (+iso.slice(8,10)) + "(" + ptWeekday(iso) + ")";
+  }
+  function ptDateLong(iso){
+    return iso + " (" + ptWeekday(iso) + ")";
+  }
+  /* 5거래일 고정 슬롯 — scheduleDates 우선, 없으면 days, 없으면 period(시작~끝)의 평일로 채운다 */
+  function ptSchedDates(P){
+    const out = [];
+    function push(v){
+      const iso = ptParseISO(v);
+      if(iso && out.indexOf(iso) === -1) out.push(iso);
+    }
+    if(P.scheduleDates && P.scheduleDates.length) P.scheduleDates.forEach(push);
+    else if(P.days && P.days.length) P.days.forEach(function(d){ push(typeof d === "string" ? d : (d && (d.date || d.d || d.day)) || ""); });
+    if(!out.length && P.period){
+      const all = String(P.period).match(/\d{4}-\d{1,2}-\d{1,2}/g) || [];
+      const a = all.length ? ptParseISO(all[0]) : "", b = all.length > 1 ? ptParseISO(all[all.length - 1]) : "";
+      const d0 = a ? new Date(a + "T00:00:00Z") : null, d1 = b ? new Date(b + "T00:00:00Z") : null;
+      if(d0 && d1 && !isNaN(d0.getTime()) && !isNaN(d1.getTime())){
+        for(let t = d0.getTime(); t <= d1.getTime(); t += 86400000){
+          const dt = new Date(t), wd = dt.getUTCDay();
+          if(wd !== 0 && wd !== 6) out.push(dt.toISOString().slice(0, 10));
+        }
+      }
+    }
+    return out;
+  }
+  /* 보고서의 날짜 표기(2027-01-04 · 1/4 · 01-04 등) → 슬롯 ISO 날짜 */
+  function ptReportISO(r, dates){
+    const iso = ptParseISO(r && r.date);
+    if(iso) return iso;
+    const m = String(r && r.date != null ? r.date : "").match(/(\d{1,2})\s*[\/.\-월]\s*(\d{1,2})/);
+    if(m){
+      const md = (m[1].length < 2 ? "0" + m[1] : m[1]) + "-" + (m[2].length < 2 ? "0" + m[2] : m[2]);
+      for(let i = 0; i < dates.length; i++){ if(dates[i].slice(5) === md) return dates[i]; }
+      return (dates.length ? dates[0].slice(0,4) : "2027") + "-" + md;
+    }
+    return "";
+  }
+  /* daily 보고서 → 당일 손익(원·%)·잔고·승/패·종목별 요약. 금액이 없으면 balanceAfter 차이로 보완한다 */
+  function ptDayStat(r, prevBal){
+    const rows = r.rows || [];
+    let w = 0, l = 0, netSum = 0, hasNet = false;
+    const parts = [];
+    rows.forEach(function(x){
+      const net = x.netKrw == null ? null : Number(x.netKrw);
+      const pc = x.pct == null ? null : Number(x.pct);
+      const netOk = net != null && isFinite(net);
+      const pcOk = pc != null && isFinite(pc);
+      if(netOk){ hasNet = true; netSum += net; }
+      const v = pcOk ? pc : (netOk ? net : null);
+      if(v != null){ if(v > 0) w++; else if(v < 0) l++; }
+      const cls = v == null ? "" : v > 0 ? "up" : v < 0 ? "dn" : "";
+      const val = pcOk ? ptPct(pc) : (netOk ? (net > 0 ? "+" : net < 0 ? "−" : "") + Math.abs(net).toLocaleString("ko-KR") + "원" : "—");
+      if(x.name) parts.push('<span class="pt-sm-i ' + cls + '">' + escHTML(x.name) + '<b>' + escHTML(val) + '</b></span>');
+    });
+    const balN = (r.balanceAfter != null && isFinite(Number(r.balanceAfter))) ? Number(r.balanceAfter) : null;
+    let krw = (r.dayKrw != null && isFinite(Number(r.dayKrw))) ? Number(r.dayKrw) : (hasNet ? netSum : null);
+    if(krw == null && balN != null && prevBal != null) krw = balN - prevBal;
+    let pct = (r.dayPct != null && isFinite(Number(r.dayPct))) ? Number(r.dayPct) : null;
+    if(pct == null && krw != null && prevBal) pct = krw / prevBal * 100;
+    return {krw: krw, pct: pct, bal: balN, w: w, l: l, parts: parts};
+  }
+  /* 하루 보고서 1건 → 상세 카드 본문(09:05 계획 / 15:45 하루 보고서 · 표 · 복기) */
+  function ptReportHTML(r){
+    const isPlan = r.kind === "plan";
+    let h = '<article class="pt-rep"><div class="pt-rep-head">' +
+      '<span class="chip ' + (isPlan ? "gold" : "emerald") + '">' + (isPlan ? "09:05 진입 계획" : "15:45 하루 보고서") + '</span>' +
+      (r.balanceAfter != null ? '<span class="pt-rep-wd">잔고 ' + escHTML(ptMan(r.balanceAfter)) + (r.dayPct != null ? ' (' + escHTML(ptPct(r.dayPct)) + ')' : '') + '</span>' : '') +
+      '</div>' +
+      '<h3>' + (r.headline || "") + '</h3>' +
+      (r.summary ? '<p class="pt-rep-sum">' + r.summary + '</p>' : '');
+    if(r.rows && r.rows.length){
+      h += '<div class="pt-table-wrap"><table class="pt-tbl"><thead><tr><th>종목</th><th>진입</th><th>청산</th><th>수익률</th><th>손익(원)</th><th>메모</th></tr></thead><tbody>' +
+        r.rows.map(function(x){
+          const pc = x.pct == null ? null : Number(x.pct);
+          const cls = pc == null ? "" : pc > 0 ? "pos" : pc < 0 ? "neg" : "";
+          const net = x.netKrw == null ? null : Number(x.netKrw);
+          return '<tr><th>' + escHTML(x.name || "") + '</th>' +
+            '<td>' + escHTML(x.entry == null ? "—" : x.entry) + '</td>' +
+            '<td>' + escHTML(x.exit == null ? "—" : x.exit) + '</td>' +
+            '<td class="' + cls + '">' + (pc == null ? "—" : escHTML(ptPct(pc))) + '</td>' +
+            '<td class="' + cls + '">' + (net == null ? "—" : escHTML((net > 0 ? "+" : net < 0 ? "−" : "") + Math.abs(net).toLocaleString("ko-KR"))) + '</td>' +
+            '<td>' + escHTML(x.note || "") + '</td></tr>';
+        }).join("") + '</tbody></table></div>';
+    }
+    if(r.review) h += '<p class="pt-rep-review"><b>복기</b> — ' + r.review + '</p>';
+    return h + '</article>';
+  }
+
+  /* PAPER_TRADE → #inv-paper (요약 KPI · 규칙 · 대상 종목 · 날짜별 결과 정리표 · 날짜별 상세 카드) */
   function renderPaperTrade(){
     const P = PAPER_TRADE;
     const kp = el("ptKpis");
@@ -5427,44 +5688,105 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         '<span class="chip ' + ptTone(s.tag) + '">' + escHTML(s.tag) + '</span></div>' +
         '<p class="reason">' + escHTML(s.reason) + '</p></article>';
     }).join("");
+
+    /* 보고서를 날짜 슬롯(ISO)별로 묶는다 — 표와 상세 카드가 같은 묶음을 쓴다 */
+    const dates = ptSchedDates(P);
+    const reps = P.reports || [];
+    const groups = {}, order = [];
+    reps.forEach(function(r){
+      const iso = ptReportISO(r, dates);
+      const key = iso || ("raw:" + String(r.date || ""));
+      if(!groups[key]){ groups[key] = {iso: iso, label: iso ? ptDateLong(iso) : String(r.date || "날짜 미상"), items: []}; order.push(key); }
+      groups[key].items.push(r);
+    });
+
+    /* ③ 날짜별 결과 정리표 — 5거래일 고정 행 */
+    const sumWrap = el("ptSummary");
+    if(sumWrap){
+      const notes = P.dayNotes || {};
+      const seed = Number(P.seed) || 0;
+      let runBal = seed, hasRun = false, anyDone = false, totalW = 0, totalL = 0;
+      let rowsHTML = "";
+      dates.forEach(function(iso){
+        const items = (groups[iso] || {}).items || [];
+        const daily = items.filter(function(r){ return r.kind === "daily"; }).pop();
+        const plan = items.filter(function(r){ return r.kind !== "daily"; })[0];
+        let stCls = "wait", stTxt = "대기";
+        let pnlHTML = '<span class="pt-dash">—</span>', balHTML = '<span class="pt-dash">—</span>';
+        let wlHTML = '<span class="pt-dash">—</span>', smHTML = '<span class="pt-dash">—</span>';
+        if(daily){
+          stCls = "done"; stTxt = "완료"; anyDone = true;
+          const prevBal = hasRun ? runBal : (seed || null);
+          const d = ptDayStat(daily, prevBal);
+          if(d.krw != null){
+            const cls = d.krw > 0 ? "up" : d.krw < 0 ? "dn" : "flat";
+            pnlHTML = '<div class="pt-pnl ' + cls + '"><b>' + escHTML((d.krw > 0 ? "+" : d.krw < 0 ? "−" : "") + Math.abs(d.krw).toLocaleString("ko-KR") + "원") + '</b>' +
+              (d.pct != null ? '<span>' + escHTML(ptPct(d.pct)) + '</span>' : '') + '</div>';
+          } else if(d.pct != null){
+            const cls = d.pct > 0 ? "up" : d.pct < 0 ? "dn" : "flat";
+            pnlHTML = '<div class="pt-pnl ' + cls + '"><b>' + escHTML(ptPct(d.pct)) + '</b></div>';
+          }
+          const dayBal = d.bal != null ? d.bal : (d.krw != null && prevBal != null ? prevBal + d.krw : null);
+          if(dayBal != null){ balHTML = '<span class="pt-bal">' + escHTML(ptMan(dayBal)) + '</span>'; runBal = dayBal; hasRun = true; }
+          if(d.w + d.l > 0){ wlHTML = '<span class="pt-wl">' + d.w + '승 ' + d.l + '패</span>'; totalW += d.w; totalL += d.l; }
+          if(d.parts.length) smHTML = '<div class="pt-sm-in">' + d.parts.join('<span class="pt-sm-sep">·</span>') + '</div>';
+        } else if(plan){
+          stCls = "prog"; stTxt = "진행 중 (계획 반영)";
+        }
+        const note = notes[iso] || (iso === "2027-01-04" ? "개장식 10:00 개장" : "");
+        rowsHTML += '<tr data-date="' + escHTML(iso) + '">' +
+          '<th class="c-date"><span class="pt-sd-d">' + escHTML(ptDateShort(iso)) + '</span>' + (note ? '<span class="pt-sd-note">' + escHTML(note) + '</span>' : '') + '</th>' +
+          '<td class="c-st"><span class="pt-st ' + stCls + '">' + escHTML(stTxt) + '</span></td>' +
+          '<td>' + pnlHTML + '</td>' +
+          '<td>' + balHTML + '</td>' +
+          '<td>' + wlHTML + '</td>' +
+          '<td class="pt-sm">' + smHTML + '</td></tr>';
+      });
+      if(!dates.length) rowsHTML = '<tr><td colspan="6" class="pt-dash">표시할 거래일이 없습니다.</td></tr>';
+      sumWrap.innerHTML = '<div class="pt-table-wrap"><table class="pt-tbl pt-sumtbl" id="ptSummaryTable">' +
+        '<thead><tr><th class="c-date">날짜</th><th class="c-st">상태</th><th>당일 손익(원 / %)</th><th>누적 잔고</th><th>승/패</th><th>종목별 요약</th></tr></thead>' +
+        '<tbody>' + rowsHTML + '</tbody></table></div>' +
+        (anyDone ? '<p class="card-note" style="margin:8px 0 0">※ 5거래일 합계 ' + totalW + '승 ' + totalL + '패 — 가상 모의 기록(실계좌 아님).</p>' : '');
+    }
+
+    /* ④ 일별 상세 보고서 — 같은 날짜의 계획·하루 보고서를 한 날짜 카드에 묶어 최신 날짜가 위 */
     const rp = el("ptReports");
     if(!rp) return;
-    const reps = (P.reports || []).slice().reverse(); /* 최신이 위 */
     if(!reps.length){
-      rp.innerHTML = '<div class="empty pt-empty"><b>아직 보고서가 없습니다</b>첫 거래일 2027-01-04(월) 09:05 진입 계획 보고 · 15:45 하루 보고서가 여기에 자동 누적됩니다.</div>';
+      rp.innerHTML = '<div class="empty pt-empty"><b>아직 보고서가 없습니다</b>첫 거래일 2027-01-04(월) 09:05 진입 계획 보고 · 15:45 하루 보고서가 여기에 날짜별로 자동 누적됩니다.</div>';
       return;
     }
-    rp.innerHTML = reps.map(function(r){
-      const isPlan = r.kind === "plan";
-      let h = '<article class="pt-rep"><div class="pt-rep-head">' +
-        '<span class="pt-rep-date">' + escHTML(r.date || "") + '</span>' +
-        (r.weekday ? '<span class="pt-rep-wd">' + escHTML(r.weekday) + '</span>' : '') +
-        '<span class="chip ' + (isPlan ? "gold" : "emerald") + '">' + (isPlan ? "09:05 진입 계획" : "15:45 하루 보고서") + '</span>' +
-        (r.balanceAfter != null ? '<span class="pt-rep-wd">잔고 ' + escHTML(ptMan(r.balanceAfter)) + (r.dayPct != null ? ' (' + escHTML(ptPct(r.dayPct)) + ')' : '') + '</span>' : '') +
-        '</div>' +
-        '<h3>' + (r.headline || "") + '</h3>' +
-        (r.summary ? '<p class="pt-rep-sum">' + r.summary + '</p>' : '');
-      if(r.rows && r.rows.length){
-        h += '<div class="pt-table-wrap"><table class="pt-tbl"><thead><tr><th>종목</th><th>진입</th><th>청산</th><th>수익률</th><th>손익(원)</th><th>메모</th></tr></thead><tbody>' +
-          r.rows.map(function(x){
-            const pc = x.pct == null ? null : Number(x.pct);
-            const cls = pc == null ? "" : pc > 0 ? "pos" : pc < 0 ? "neg" : "";
-            const net = x.netKrw == null ? null : Number(x.netKrw);
-            return '<tr><th>' + escHTML(x.name || "") + '</th>' +
-              '<td>' + escHTML(x.entry == null ? "—" : x.entry) + '</td>' +
-              '<td>' + escHTML(x.exit == null ? "—" : x.exit) + '</td>' +
-              '<td class="' + cls + '">' + (pc == null ? "—" : escHTML(ptPct(pc))) + '</td>' +
-              '<td class="' + cls + '">' + (net == null ? "—" : escHTML((net > 0 ? "+" : net < 0 ? "−" : "") + Math.abs(net).toLocaleString("ko-KR"))) + '</td>' +
-              '<td>' + escHTML(x.note || "") + '</td></tr>';
-          }).join("") + '</tbody></table></div>';
+    const gList = order.map(function(k){ return groups[k]; });
+    gList.sort(function(a, b){
+      const ka = a.iso || "9999", kb = b.iso || "9999";
+      if(ka === kb) return 0;
+      return ka < kb ? 1 : -1;
+    });
+    rp.innerHTML = gList.map(function(g){
+      const items = g.items.slice().sort(function(a, b){
+        return (a.kind === "plan" ? 0 : 1) - (b.kind === "plan" ? 0 : 1);
+      });
+      const daily = items.filter(function(r){ return r.kind === "daily"; }).pop();
+      let head = '<span class="pt-day-date">' + escHTML(g.label) + '</span>' +
+        '<span class="pt-st ' + (daily ? "done" : "prog") + '">' + (daily ? "완료" : "진행 중 (계획 반영)") + '</span>';
+      if(daily && daily.balanceAfter != null){
+        head += '<span class="pt-rep-wd">잔고 ' + escHTML(ptMan(daily.balanceAfter)) + (daily.dayPct != null ? ' (' + escHTML(ptPct(daily.dayPct)) + ')' : '') + '</span>';
       }
-      if(r.review) h += '<p class="pt-rep-review"><b>복기</b> — ' + r.review + '</p>';
-      return h + '</article>';
+      return '<section class="pt-day" data-date="' + escHTML(g.iso || "") + '">' +
+        '<div class="pt-day-head">' + head + '</div>' +
+        '<div class="pt-day-body">' + items.map(ptReportHTML).join("") + '</div></section>';
     }).join("");
   }
 
   /* ───────── ③ 문화 ───────── */
   /* 장소명에서 괄호·보조 문구를 떼어낸 깔끔한 이름 — 지도 검색·주소 복사 대체값에 쓴다 */
+  /* 문화 카드 제목 — 맨 앞 [지역] 표기를 금색 태그로, 정렬은 수도권(평촌·군포·서울·경기) 위 · 지방 아래 */
+  const CUL_CAPITAL = /^(평촌|군포|서울|경기|안양|과천|수원|성남|분당|판교|인천|고양|용인|광교|부천|하남|광명|의왕|송파|강남)$/;
+  function culRegionOf(name){ const m = String(name || "").match(/^\[([^\]]+)\]/); return m ? m[1] : ""; }
+  function culRegionTier(name){ const r = culRegionOf(name); return r ? (CUL_CAPITAL.test(r) ? 0 : 1) : 2; }
+  function culNameHTML(name){
+    return String(name || "").replace(/^\[([^\]]+)\]\s*/, '<span class="cul-reg">[$1]</span> ');
+  }
   function culCleanVenue(where){
     if(!where) return "";
     const s = String(where).replace(/\s*\(.*?\)\s*/g, " ").split("·")[0].trim();
@@ -5486,9 +5808,10 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     el("cultureMeta").innerHTML = "기준 <b>" + C.updated + "</b> · " + C.source + " · " + C.next;
     const groups = (sub === "all") ? C.groups : C.groups.filter(function(g){ return subIds.indexOf(g.id) !== -1; });
     el("cultureList").innerHTML = groups.map(function(g){
-      const cards = g.items.map(function(it){
+      const items = g.items.slice().sort(function(a, b){ return culRegionTier(a.name) - culRegionTier(b.name); });
+      const cards = items.map(function(it){
         let h = '<article class="cul-card' + (it.hot ? " hot" : "") + (it.past ? " past" : "") + '">' +
-          '<div class="cul-name">' + it.name + '</div>' +
+          '<div class="cul-name">' + culNameHTML(it.name) + '</div>' +
           (it.who ? '<div class="cul-who">' + it.who + '</div>' : '') +
           '<div class="cul-meta-row">' +
             (it.when ? '<span class="cul-when">' + it.when + '</span>' : '') +
@@ -5610,12 +5933,49 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
     return "https://map.naver.com/p/search/" + encodeURIComponent(p.q || p.n);
   }
 
+  /* ── 보관함 장소: 삭제·좋았음 표시(기기 localStorage만, PLACES 원본은 그대로) ── */
+  const PLACE_DEL_KEY = "mandol_deleted_places_v1";
+  const PLACE_LOVE_KEY = "mandol_loved_places_v1";
+  function placeKey(p){ return p && p.n ? String(p.n) : ""; }
+  function lsReadList(key){
+    try{
+      const a = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(a) ? a.map(String) : [];
+    }catch(e){ return []; }
+  }
+  function lsWriteList(key, arr){
+    try{ localStorage.setItem(key, JSON.stringify(arr)); }catch(e){}
+  }
+  let deletedPlaces = lsReadList(PLACE_DEL_KEY);
+  let lovedPlaces = lsReadList(PLACE_LOVE_KEY);
+  const toastState = {timer: null, undo: null};
+  function hideToast(){
+    if(toastState.timer){ clearTimeout(toastState.timer); toastState.timer = null; }
+    const t = el("toast");
+    if(t) t.hidden = true;
+    toastState.undo = null;
+  }
+  function showToast(msg, undoFn){
+    const t = el("toast"), m = el("toastMsg"), u = el("toastUndo");
+    if(!t) return;
+    if(toastState.timer){ clearTimeout(toastState.timer); toastState.timer = null; }
+    if(m) m.textContent = msg;
+    toastState.undo = undoFn || null;
+    if(u) u.hidden = !undoFn;
+    t.hidden = false;
+    toastState.timer = setTimeout(hideToast, undoFn ? 5200 : 2600);
+  }
+  function placeIsDeleted(p){ return deletedPlaces.indexOf(placeKey(p)) !== -1; }
+  function placeIsLoved(p){ return lovedPlaces.indexOf(placeKey(p)) !== -1; }
+
   function placeCardHTML(p, tokens){
     const cat = CATNAME[p.cats[0]] || "장소";
     const addr = p.addr || "";
     const copyVal = addr || (p.q || p.n);
     const copyLabel = addr ? "주소 복사" : "검색어 복사";
-    return '<article class="place">' +
+    const key = placeKey(p);
+    const loved = placeIsLoved(p);
+    return '<article class="place" data-place="' + escHTML(key) + '">' +
       '<div class="cat">' + cat + '</div>' +
       '<div class="nm">' + markHTML(p.n, tokens) + '</div>' +
       '<div class="area">' + markHTML(p.area, tokens) + '</div>' +
@@ -5626,21 +5986,37 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         '<svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>' +
         '네이버 지도</a>' +
         '<button class="copy-btn addr-btn" type="button" data-copy="' + escHTML(copyVal) + '" data-label="' + copyLabel + '">' + copyLabel + '</button>' +
+        '<button class="love-btn' + (loved ? " on" : "") + '" type="button" data-love="' + escHTML(key) + '" aria-pressed="' + (loved ? "true" : "false") + '">' + (loved ? "★ 좋았음" : "☆ 좋았음") + '</button>' +
+        '<button class="del-place" type="button" data-del="' + escHTML(key) + '" title="목록에서 숭김 — 복원할 수 있음">삭제</button>' +
       '</div></article>';
+  }
+
+  function syncPlaceMeta(){
+    const loveBtn = el("placeLovedFilter");
+    if(loveBtn) loveBtn.textContent = "★ 좋았음 (" + lovedPlaces.length + ")";
+    const ra = el("placeRestoreAll");
+    if(ra){
+      ra.hidden = deletedPlaces.length === 0;
+      ra.textContent = "삭제한 " + deletedPlaces.length + "곳 복원";
+    }
   }
 
   function renderPlaces(){
     const tokens = placeTokens();
     const list = PLACES.filter(function(p){
       if(p.cats.indexOf("culture") !== -1) return false; /* 공연·전시 5곳은 문화 탭으로 이동 */
-      const inCat = state.cat === "all" || p.cats.indexOf(state.cat) !== -1;
+      if(placeIsDeleted(p)) return false; /* 기기에서 삭제한 장소는 숨김 */
+      const inCat = state.cat === "all" || (state.cat === "loved" ? placeIsLoved(p) : p.cats.indexOf(state.cat) !== -1);
       return inCat && areaMatch(p) && placeMatch(p, tokens);
     });
-    el("placeCount").textContent = list.length + "곳";
+    el("placeCount").textContent = list.length + "곳" + (deletedPlaces.length ? " · 삭제 " + deletedPlaces.length + "곳" : "");
     syncClearBtn();
+    syncPlaceMeta();
 
     if(!list.length){
-      el("placeGrid").innerHTML = '<div class="empty" style="grid-column:1/-1"><b>검색 결과가 없습니다</b>지역 칩을 「전체 지역」으로 바꾸거나 더 짧은 낱말·초성(예: 부산 소바, ㅌㄹㅋ)으로 찾아보세요.</div>';
+      el("placeGrid").innerHTML = state.cat === "loved"
+        ? '<div class="empty" style="grid-column:1/-1"><b>좋았음으로 표시한 장소가 없습니다</b>카드의 ☆ 좋았음 버튼을 누르면 여기에 모입니다.</div>'
+        : '<div class="empty" style="grid-column:1/-1"><b>검색 결과가 없습니다</b>지역 칩을 「전체 지역」으로 바꾸거나 더 짧은 낱말·초성(예: 부산 소바, ㅌㄹㅋ)으로 찾아보세요.</div>';
       return;
     }
     el("placeGrid").innerHTML = list.map(function(p){ return placeCardHTML(p, tokens); }).join("");
@@ -5654,6 +6030,57 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
       renderPlaces();
     });
   });
+
+  /* 장소 카드 — 좋었음 토글 · 삭제(바로) 와 토스트 되돌리기 · 삭제한 곳 모두 복원 */
+  (function bindPlaceActions(){
+    const grid = el("placeGrid");
+    if(grid) grid.addEventListener("click", function(e){
+      const love = e.target.closest ? e.target.closest(".love-btn") : null;
+      if(love){
+        const name = love.getAttribute("data-love") || "";
+        if(!name) return;
+        const i = lovedPlaces.indexOf(name);
+        const on = i === -1;
+        if(on) lovedPlaces.push(name); else lovedPlaces.splice(i, 1);
+        lsWriteList(PLACE_LOVE_KEY, lovedPlaces);
+        renderPlaces();
+        showToast(on ? "★ 좋았음에 담았어요" : "좋았음에서 뺐어요");
+        return;
+      }
+      const del = e.target.closest ? e.target.closest(".del-place") : null;
+      if(del){
+        const name = del.getAttribute("data-del") || "";
+        if(!name) return;
+        if(deletedPlaces.indexOf(name) === -1){ deletedPlaces.push(name); lsWriteList(PLACE_DEL_KEY, deletedPlaces); }
+        renderPlaces();
+        showToast("삭제했어요 — " + name, function(){
+          const j = deletedPlaces.indexOf(name);
+          if(j !== -1){ deletedPlaces.splice(j, 1); lsWriteList(PLACE_DEL_KEY, deletedPlaces); }
+          renderPlaces();
+        });
+        return;
+      }
+    });
+    const u = el("toastUndo");
+    if(u) u.addEventListener("click", function(){
+      const fn = toastState.undo;
+      hideToast();
+      if(typeof fn === "function") fn();
+    });
+    const ra = el("placeRestoreAll");
+    if(ra) ra.addEventListener("click", function(){
+      if(!deletedPlaces.length) return;
+      const prev = deletedPlaces.slice();
+      deletedPlaces = [];
+      lsWriteList(PLACE_DEL_KEY, deletedPlaces);
+      renderPlaces();
+      showToast(prev.length + "곳을 복원했어요", function(){
+        deletedPlaces = prev.slice();
+        lsWriteList(PLACE_DEL_KEY, deletedPlaces);
+        renderPlaces();
+      });
+    });
+  })();
   document.querySelectorAll("#placeAreaFilters .filter").forEach(function(btn){
     btn.addEventListener("click", function(){
       document.querySelectorAll("#placeAreaFilters .filter").forEach(function(b){ b.classList.remove("on"); });
@@ -8566,7 +8993,7 @@ function ganjiKo(n) { return GANJI_KO[mod(n, 60)]; }
         v.hidden = (v.dataset.sub === tab) ? (v.dataset.val !== subState[tab]) : true;
       });
     }
-    if(tab === "invest" && (subState.invest === "hold" || subState.invest === "screen")) renderMACharts(subState.invest);
+    if(tab === "invest" && (subState.invest === "hold" || subState.invest === "screen" || subState.invest === "index")) renderMACharts(subState.invest);
     if(tab === "culture") renderCulture();
     if(tab === "places"){
       el("view-spots").hidden = subState.places !== "spots";
